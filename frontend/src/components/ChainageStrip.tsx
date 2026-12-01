@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { AlertTriangle, CheckCircle2, Clock } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Clock, Radio } from "lucide-react";
 import { formatMm } from "../lib/api";
 
 export interface ChainageSegmentNode {
@@ -48,6 +48,7 @@ export function ChainageStrip({
   onSelect: (segmentId: number) => void;
 }) {
   const [hoveredSeg, setHoveredSeg] = useState<ChainageSegmentNode | null>(null);
+  const [isScanning, setIsScanning] = useState(false);
 
   const byTrack = segments.reduce<Record<string, ChainageSegmentNode[]>>((acc, seg) => {
     (acc[seg.track_code] = acc[seg.track_code] || []).push(seg);
@@ -62,6 +63,23 @@ export function ChainageStrip({
 
   return (
     <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="text-[11px] font-medium text-slate-500">
+          Interactive dual-track 100 m geometry strip · click any block to inspect
+        </span>
+        <button
+          type="button"
+          onClick={() => setIsScanning((prev) => !prev)}
+          className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold transition ${
+            isScanning
+              ? "border-[#2376E8]/40 bg-[#2376E8]/10 text-[#2376E8] shadow-sm"
+              : "border-slate-200/80 bg-white/80 text-slate-700 hover:bg-white"
+          }`}
+        >
+          <Radio className={`h-3.5 w-3.5 ${isScanning ? "animate-rail-pulse text-[#2376E8]" : "text-slate-500"}`} />
+          <span>{isScanning ? "Stop Corridor Scan" : "Scan Corridor"}</span>
+        </button>
+      </div>
       {trackKeys.map((track) => {
         const list = [...byTrack[track]].sort((a, b) => a.start_chainage_m - b.start_chainage_m);
         return (
@@ -84,7 +102,15 @@ export function ChainageStrip({
             </div>
 
             {/* Dual-rail schematic wrapper */}
-            <div className="relative py-1">
+            <div className="relative overflow-hidden py-1">
+              {isScanning ? (
+                <div
+                  aria-hidden="true"
+                  className="animate-lidar-x pointer-events-none absolute inset-y-0 z-20 w-14 -skew-x-6 bg-gradient-to-r from-transparent via-[#2376E8]/25 to-transparent"
+                >
+                  <div className="mx-auto h-full w-0.5 bg-[#2376E8] shadow-[0_0_12px_#2376E8]" />
+                </div>
+              ) : null}
               {/* Top & bottom sleeper rail lines */}
               <div
                 aria-hidden="true"
@@ -162,7 +188,7 @@ export function ChainageStrip({
         </div>
 
         {activePreview ? (
-          <div className="flex flex-wrap items-center gap-3 rounded-md bg-slate-900 px-3 py-1 text-[11px] text-slate-100">
+          <div className="liquid-glass-dark animate-fade-up flex flex-wrap items-center gap-3 rounded-xl px-3 py-1.5 text-[11px] text-slate-100 shadow-md">
             <span className="font-mono font-semibold text-blue-300">{activePreview.segment_code}</span>
             <span className="tabular-nums">
               Latest: <strong>{formatMm(activePreview.observed_longitudinal_mm)}</strong>

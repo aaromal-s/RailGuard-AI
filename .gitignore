@@ -20,7 +20,8 @@ test-results/
 .pgdata/
 *.log
 
-# Generated binary model artifacts & private data
+# Generated binary model artifacts & private/large datasets
 artifacts/*
 !artifacts/.gitkeep
 data/private/
+dataset/

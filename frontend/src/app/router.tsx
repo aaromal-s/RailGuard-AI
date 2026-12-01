@@ -17,6 +17,7 @@ import { WorkOrdersPage } from "../features/maintenance/WorkOrdersPage";
 import { WorkOrderDetailPage } from "../features/maintenance/WorkOrderDetailPage";
 import { TrendsPage } from "../features/analytics/TrendsPage";
 import { ModelsPage } from "../features/analytics/ModelsPage";
+import { PredictionsPage } from "../features/analytics/PredictionsPage";
 import { AdminPage } from "../features/admin/AdminPage";
 
 const queryClient = new QueryClient({
@@ -67,22 +68,19 @@ export function AppRouter() {
                   <Route index element={<Navigate to="/app/overview" replace />} />
                   <Route path="overview" element={<OverviewPage />} />
                   <Route path="network" element={<NetworkPage />} />
+                  <Route path="segments" element={<NetworkPage />} />
                   <Route path="segments/:id" element={<SegmentDetailPage />} />
+                  <Route path="predictions" element={<PredictionsPage />} />
                   <Route path="inspections" element={<InspectionsPage />} />
                   <Route path="inspections/:importId" element={<ImportDetailPage />} />
                   <Route path="maintenance/queue" element={<MaintenanceQueuePage />} />
                   <Route path="maintenance/work-orders" element={<WorkOrdersPage />} />
                   <Route path="maintenance/work-orders/:id" element={<WorkOrderDetailPage />} />
+                  <Route path="analytics" element={<ModelsPage />} />
                   <Route path="analytics/trends" element={<TrendsPage />} />
                   <Route path="analytics/models" element={<ModelsPage />} />
-                  <Route
-                    path="admin"
-                    element={
-                      <ProtectedRoute roles={["admin"]}>
-                        <AdminPage />
-                      </ProtectedRoute>
-                    }
-                  />
+                  <Route path="admin" element={<AdminPage />} />
+                  <Route path="settings" element={<AdminPage />} />
                 </Route>
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
