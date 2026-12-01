@@ -1,0 +1,3 @@
+source_system,source_record_id,segment_code,inspected_at,measurement_basis,gauge_deviation_mm,longitudinal_level_abs_max_mm,alignment_deviation_mm,cross_level_mm,twist_mm,twist_base_m,segment_length_m,quality_flag,source_label
+TRV-CAR-02,LIVE-CLEAN-001,CORR-01-UP-0300,2026-12-01T09:00:00Z,EN_13848_D1_25M_CHORD,4.8,11.4,7.2,4.9,4.6,3.0,100.0,OK,
+TRV-CAR-02,LIVE-CLEAN-002,CORR-01-DOWN-0200,2026-12-01T09:00:00Z,EN_13848_D1_25M_CHORD,9.6,17.8,12.6,8.4,7.9,3.0,100.0,OK,

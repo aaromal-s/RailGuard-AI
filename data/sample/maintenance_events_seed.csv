@@ -1,0 +1,18 @@
+segment_code,activity_type,geometry_changed,completed_at,available_at,notes
+CORR-01-UP-0100,Mechanized Tamping & Ballast Profiling,True,2026-06-27T00:00:00+00:00,2026-06-27T06:00:00+00:00,Scheduled corrective tamping after High longitudinal-level excursion.
+CORR-01-UP-0200,Mechanized Tamping & Ballast Profiling,True,2026-01-31T00:00:00+00:00,2026-01-31T06:00:00+00:00,Scheduled corrective tamping after High longitudinal-level excursion.
+CORR-01-UP-0300,Mechanized Tamping & Ballast Profiling,True,2026-06-26T00:00:00+00:00,2026-06-26T06:00:00+00:00,Scheduled corrective tamping after High longitudinal-level excursion.
+CORR-01-UP-0500,Mechanized Tamping & Ballast Profiling,True,2026-08-23T00:00:00+00:00,2026-08-23T06:00:00+00:00,Scheduled corrective tamping after High longitudinal-level excursion.
+CORR-01-UP-0600,Mechanized Tamping & Ballast Profiling,True,2026-07-26T00:00:00+00:00,2026-07-26T06:00:00+00:00,Scheduled corrective tamping after High longitudinal-level excursion.
+CORR-01-UP-0700,Mechanized Tamping & Ballast Profiling,True,2026-03-02T00:00:00+00:00,2026-03-02T06:00:00+00:00,Scheduled corrective tamping after High longitudinal-level excursion.
+CORR-01-UP-1000,Mechanized Tamping & Ballast Profiling,True,2026-03-31T00:00:00+00:00,2026-03-31T06:00:00+00:00,Scheduled corrective tamping after High longitudinal-level excursion.
+CORR-01-UP-1100,Mechanized Tamping & Ballast Profiling,True,2026-06-26T00:00:00+00:00,2026-06-26T06:00:00+00:00,Scheduled corrective tamping after High longitudinal-level excursion.
+CORR-01-DOWN-0200,Mechanized Tamping & Ballast Profiling,True,2026-01-31T00:00:00+00:00,2026-01-31T06:00:00+00:00,Scheduled corrective tamping after High longitudinal-level excursion.
+CORR-01-DOWN-0300,Mechanized Tamping & Ballast Profiling,True,2026-03-30T00:00:00+00:00,2026-03-30T06:00:00+00:00,Scheduled corrective tamping after High longitudinal-level excursion.
+CORR-01-DOWN-0400,Spot Tamping & Alignment Correction,True,2026-11-27T00:00:00+00:00,2026-11-27T04:00:00+00:00,Post-inspection repair; awaiting follow-up geometry run.
+CORR-01-DOWN-0700,Mechanized Tamping & Ballast Profiling,True,2026-01-02T00:00:00+00:00,2026-01-02T06:00:00+00:00,Scheduled corrective tamping after High longitudinal-level excursion.
+CORR-01-DOWN-0700,Mechanized Tamping & Ballast Profiling,True,2026-08-22T00:00:00+00:00,2026-08-22T06:00:00+00:00,Scheduled corrective tamping after High longitudinal-level excursion.
+CORR-01-DOWN-0800,Mechanized Tamping & Ballast Profiling,True,2026-03-30T00:00:00+00:00,2026-03-30T06:00:00+00:00,Scheduled corrective tamping after High longitudinal-level excursion.
+CORR-01-DOWN-0900,Mechanized Tamping & Ballast Profiling,True,2026-07-25T00:00:00+00:00,2026-07-25T06:00:00+00:00,Scheduled corrective tamping after High longitudinal-level excursion.
+CORR-01-DOWN-1000,Mechanized Tamping & Ballast Profiling,True,2026-04-30T00:00:00+00:00,2026-04-30T06:00:00+00:00,Scheduled corrective tamping after High longitudinal-level excursion.
+CORR-01-DOWN-1100,Mechanized Tamping & Ballast Profiling,True,2026-06-27T00:00:00+00:00,2026-06-27T06:00:00+00:00,Scheduled corrective tamping after High longitudinal-level excursion.

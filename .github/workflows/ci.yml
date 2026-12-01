@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  backend-and-ml-tests:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: rail_track_test_db
+          POSTGRES_USER: rail_user
+          POSTGRES_PASSWORD: rail_pass
+        ports:
+          - "5432:5432"
+        options: >-
+          --health-cmd "pg_isready -U rail_user -d rail_track_test_db"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DATABASE_URL: postgresql+psycopg://rail_user:rail_pass@127.0.0.1:5432/rail_track_test_db
+      APP_ENV: test
+      DEMO_MODE: "true"
+      PYTHONPATH: ${{ github.workspace }}
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Generate demo dataset & train baseline artifacts
+        run: |
+          python -m scripts.generate_demo_data
+          python -m scripts.bootstrap_training
+      - name: Run database migrations
+        run: |
+          python -m alembic -c backend/alembic.ini upgrade head
+      - name: Run pytest suite
+        run: |
+          pytest -v
+
+  frontend-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install & build frontend
+        working-directory: frontend
+        run: |
+          npm install
+          npm run build

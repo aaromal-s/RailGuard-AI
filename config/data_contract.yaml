@@ -1,0 +1,61 @@
+schema_version: "1.0.0"
+canonical_csv_columns:
+  - source_system
+  - source_record_id
+  - segment_code
+  - inspected_at
+  - measurement_basis
+  - gauge_deviation_mm
+  - longitudinal_level_abs_max_mm
+  - alignment_deviation_mm
+  - cross_level_mm
+  - twist_mm
+  - twist_base_m
+  - segment_length_m
+  - quality_flag
+  - source_label
+
+required_columns:
+  - source_system
+  - source_record_id
+  - segment_code
+  - inspected_at
+  - measurement_basis
+  - longitudinal_level_abs_max_mm
+
+optional_measurement_columns:
+  - gauge_deviation_mm
+  - alignment_deviation_mm
+  - cross_level_mm
+  - twist_mm
+  - twist_base_m
+  - segment_length_m
+
+supported_measurement_bases:
+  - EN_13848_D1_25M_CHORD
+  - EN_13848_D2_70M_CHORD
+  - MANUAL_TROLLEY_10M
+
+plausible_ranges_mm:
+  # Plausible extreme values are preserved; values outside physical bounds are rejected,
+  # and extreme but physically possible values are flagged for review.
+  gauge_deviation_mm:
+    hard_min: -35.0
+    hard_max: 45.0
+    review_abs_threshold: 18.0
+  longitudinal_level_abs_max_mm:
+    hard_min: 0.0
+    hard_max: 80.0
+    review_threshold: 28.0
+  alignment_deviation_mm:
+    hard_min: -60.0
+    hard_max: 60.0
+    review_abs_threshold: 22.0
+  cross_level_mm:
+    hard_min: -50.0
+    hard_max: 50.0
+    review_abs_threshold: 20.0
+  twist_mm:
+    hard_min: -40.0
+    hard_max: 40.0
+    review_abs_threshold: 16.0

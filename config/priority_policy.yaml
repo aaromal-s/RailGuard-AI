@@ -1,0 +1,47 @@
+policy_version: "priority-policy-v1.0"
+description: >
+  Transparent severity-first maintenance prioritization policy.
+  Sorts by verified (or latest predicted) severity grade descending, then by
+  fresh forecasted worsening (mm) descending at the configured horizon on the
+  required measurement basis, then by comparable traffic exposure descending,
+  then by stable segment_code ascending.
+
+severity_order:
+  High: 4
+  Moderate: 3
+  Low: 2
+  Normal: 1
+
+defaults:
+  corridor_code: "CORR-01"
+  segment_length_m: 100.0
+  forecast_horizon_days: 30
+  horizon_window_min_days: 23
+  horizon_window_max_days: 37
+  required_measurement_basis: "EN_13848_D1_25M_CHORD"
+  min_corridor_panel_coverage: 0.60
+  min_corridor_consecutive_periods: 12
+
+grading_rule_thresholds_mm:
+  # Documented rule-based grading thresholds used for synthetic demo label baseline comparison
+  longitudinal_level_abs_max_mm:
+    Normal_max: 6.0
+    Low_max: 10.0
+    Moderate_max: 15.0
+    # > 15.0 -> High
+  alignment_deviation_mm:
+    Normal_max: 5.0
+    Low_max: 8.0
+    Moderate_max: 12.0
+  gauge_deviation_abs_max_mm:
+    Normal_max: 4.0
+    Low_max: 7.0
+    Moderate_max: 11.0
+  cross_level_abs_max_mm:
+    Normal_max: 4.0
+    Low_max: 7.0
+    Moderate_max: 11.0
+  twist_abs_max_mm:
+    Normal_max: 3.5
+    Low_max: 6.0
+    Moderate_max: 9.5

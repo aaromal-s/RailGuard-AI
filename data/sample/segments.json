@@ -1,0 +1,602 @@
+[
+  {
+    "corridor_code": "CORR-01",
+    "track_code": "UP",
+    "segment_code": "CORR-01-UP-0000",
+    "start_chainage_m": 0.0,
+    "end_chainage_m": 100.0,
+    "length_m": 100.0,
+    "track_type": "Ballasted",
+    "traffic_exposure_value": 14.0,
+    "traffic_exposure_unit": "MGT/year",
+    "traffic_exposure_period": "annualized_2026",
+    "geometry_geojson": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          -0.115,
+          51.505
+        ],
+        [
+          -0.1139,
+          51.50585
+        ]
+      ]
+    }
+  },
+  {
+    "corridor_code": "CORR-01",
+    "track_code": "UP",
+    "segment_code": "CORR-01-UP-0100",
+    "start_chainage_m": 100.0,
+    "end_chainage_m": 200.0,
+    "length_m": 100.0,
+    "track_type": "Ballasted",
+    "traffic_exposure_value": 18.2,
+    "traffic_exposure_unit": "MGT/year",
+    "traffic_exposure_period": "annualized_2026",
+    "geometry_geojson": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          -0.1139,
+          51.50585
+        ],
+        [
+          -0.1128,
+          51.5067
+        ]
+      ]
+    }
+  },
+  {
+    "corridor_code": "CORR-01",
+    "track_code": "UP",
+    "segment_code": "CORR-01-UP-0200",
+    "start_chainage_m": 200.0,
+    "end_chainage_m": 300.0,
+    "length_m": 100.0,
+    "track_type": "Ballasted",
+    "traffic_exposure_value": 22.4,
+    "traffic_exposure_unit": "MGT/year",
+    "traffic_exposure_period": "annualized_2026",
+    "geometry_geojson": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          -0.1128,
+          51.5067
+        ],
+        [
+          -0.1117,
+          51.50755
+        ]
+      ]
+    }
+  },
+  {
+    "corridor_code": "CORR-01",
+    "track_code": "UP",
+    "segment_code": "CORR-01-UP-0300",
+    "start_chainage_m": 300.0,
+    "end_chainage_m": 400.0,
+    "length_m": 100.0,
+    "track_type": "Ballasted",
+    "traffic_exposure_value": 26.6,
+    "traffic_exposure_unit": "MGT/year",
+    "traffic_exposure_period": "annualized_2026",
+    "geometry_geojson": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          -0.1117,
+          51.50755
+        ],
+        [
+          -0.1106,
+          51.5084
+        ]
+      ]
+    }
+  },
+  {
+    "corridor_code": "CORR-01",
+    "track_code": "UP",
+    "segment_code": "CORR-01-UP-0400",
+    "start_chainage_m": 400.0,
+    "end_chainage_m": 500.0,
+    "length_m": 100.0,
+    "track_type": "Slab",
+    "traffic_exposure_value": 30.8,
+    "traffic_exposure_unit": "MGT/year",
+    "traffic_exposure_period": "annualized_2026",
+    "geometry_geojson": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          -0.1106,
+          51.5084
+        ],
+        [
+          -0.1095,
+          51.50925
+        ]
+      ]
+    }
+  },
+  {
+    "corridor_code": "CORR-01",
+    "track_code": "UP",
+    "segment_code": "CORR-01-UP-0500",
+    "start_chainage_m": 500.0,
+    "end_chainage_m": 600.0,
+    "length_m": 100.0,
+    "track_type": "Slab",
+    "traffic_exposure_value": 35.0,
+    "traffic_exposure_unit": "MGT/year",
+    "traffic_exposure_period": "annualized_2026",
+    "geometry_geojson": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          -0.1095,
+          51.50925
+        ],
+        [
+          -0.1084,
+          51.5101
+        ]
+      ]
+    }
+  },
+  {
+    "corridor_code": "CORR-01",
+    "track_code": "UP",
+    "segment_code": "CORR-01-UP-0600",
+    "start_chainage_m": 600.0,
+    "end_chainage_m": 700.0,
+    "length_m": 100.0,
+    "track_type": "Ballasted",
+    "traffic_exposure_value": 14.0,
+    "traffic_exposure_unit": "MGT/year",
+    "traffic_exposure_period": "annualized_2026",
+    "geometry_geojson": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          -0.1084,
+          51.5101
+        ],
+        [
+          -0.1073,
+          51.51095
+        ]
+      ]
+    }
+  },
+  {
+    "corridor_code": "CORR-01",
+    "track_code": "UP",
+    "segment_code": "CORR-01-UP-0700",
+    "start_chainage_m": 700.0,
+    "end_chainage_m": 800.0,
+    "length_m": 100.0,
+    "track_type": "Ballasted",
+    "traffic_exposure_value": 18.2,
+    "traffic_exposure_unit": "MGT/year",
+    "traffic_exposure_period": "annualized_2026",
+    "geometry_geojson": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          -0.1073,
+          51.51095
+        ],
+        [
+          -0.1062,
+          51.5118
+        ]
+      ]
+    }
+  },
+  {
+    "corridor_code": "CORR-01",
+    "track_code": "UP",
+    "segment_code": "CORR-01-UP-0800",
+    "start_chainage_m": 800.0,
+    "end_chainage_m": 900.0,
+    "length_m": 100.0,
+    "track_type": "Ballasted",
+    "traffic_exposure_value": 22.4,
+    "traffic_exposure_unit": "MGT/year",
+    "traffic_exposure_period": "annualized_2026",
+    "geometry_geojson": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          -0.1062,
+          51.5118
+        ],
+        [
+          -0.1051,
+          51.51265
+        ]
+      ]
+    }
+  },
+  {
+    "corridor_code": "CORR-01",
+    "track_code": "UP",
+    "segment_code": "CORR-01-UP-0900",
+    "start_chainage_m": 900.0,
+    "end_chainage_m": 1000.0,
+    "length_m": 100.0,
+    "track_type": "Ballasted",
+    "traffic_exposure_value": 26.6,
+    "traffic_exposure_unit": "MGT/year",
+    "traffic_exposure_period": "annualized_2026",
+    "geometry_geojson": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          -0.1051,
+          51.51265
+        ],
+        [
+          -0.104,
+          51.5135
+        ]
+      ]
+    }
+  },
+  {
+    "corridor_code": "CORR-01",
+    "track_code": "UP",
+    "segment_code": "CORR-01-UP-1000",
+    "start_chainage_m": 1000.0,
+    "end_chainage_m": 1100.0,
+    "length_m": 100.0,
+    "track_type": "Ballasted",
+    "traffic_exposure_value": 30.8,
+    "traffic_exposure_unit": "MGT/year",
+    "traffic_exposure_period": "annualized_2026",
+    "geometry_geojson": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          -0.104,
+          51.5135
+        ],
+        [
+          -0.1029,
+          51.51435
+        ]
+      ]
+    }
+  },
+  {
+    "corridor_code": "CORR-01",
+    "track_code": "UP",
+    "segment_code": "CORR-01-UP-1100",
+    "start_chainage_m": 1100.0,
+    "end_chainage_m": 1200.0,
+    "length_m": 100.0,
+    "track_type": "Ballasted",
+    "traffic_exposure_value": 35.0,
+    "traffic_exposure_unit": "MGT/year",
+    "traffic_exposure_period": "annualized_2026",
+    "geometry_geojson": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          -0.1029,
+          51.51435
+        ],
+        [
+          -0.1018,
+          51.5152
+        ]
+      ]
+    }
+  },
+  {
+    "corridor_code": "CORR-01",
+    "track_code": "DOWN",
+    "segment_code": "CORR-01-DOWN-0000",
+    "start_chainage_m": 0.0,
+    "end_chainage_m": 100.0,
+    "length_m": 100.0,
+    "track_type": "Ballasted",
+    "traffic_exposure_value": 16.5,
+    "traffic_exposure_unit": "MGT/year",
+    "traffic_exposure_period": "annualized_2026",
+    "geometry_geojson": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          -0.11508,
+          51.50512
+        ],
+        [
+          -0.11398,
+          51.50597
+        ]
+      ]
+    }
+  },
+  {
+    "corridor_code": "CORR-01",
+    "track_code": "DOWN",
+    "segment_code": "CORR-01-DOWN-0100",
+    "start_chainage_m": 100.0,
+    "end_chainage_m": 200.0,
+    "length_m": 100.0,
+    "track_type": "Ballasted",
+    "traffic_exposure_value": 20.7,
+    "traffic_exposure_unit": "MGT/year",
+    "traffic_exposure_period": "annualized_2026",
+    "geometry_geojson": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          -0.11398,
+          51.50597
+        ],
+        [
+          -0.11288,
+          51.50682
+        ]
+      ]
+    }
+  },
+  {
+    "corridor_code": "CORR-01",
+    "track_code": "DOWN",
+    "segment_code": "CORR-01-DOWN-0200",
+    "start_chainage_m": 200.0,
+    "end_chainage_m": 300.0,
+    "length_m": 100.0,
+    "track_type": "Ballasted",
+    "traffic_exposure_value": 24.9,
+    "traffic_exposure_unit": "MGT/year",
+    "traffic_exposure_period": "annualized_2026",
+    "geometry_geojson": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          -0.11288,
+          51.50682
+        ],
+        [
+          -0.11178,
+          51.50767
+        ]
+      ]
+    }
+  },
+  {
+    "corridor_code": "CORR-01",
+    "track_code": "DOWN",
+    "segment_code": "CORR-01-DOWN-0300",
+    "start_chainage_m": 300.0,
+    "end_chainage_m": 400.0,
+    "length_m": 100.0,
+    "track_type": "Ballasted",
+    "traffic_exposure_value": 29.1,
+    "traffic_exposure_unit": "MGT/year",
+    "traffic_exposure_period": "annualized_2026",
+    "geometry_geojson": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          -0.11178,
+          51.50767
+        ],
+        [
+          -0.11068,
+          51.50852
+        ]
+      ]
+    }
+  },
+  {
+    "corridor_code": "CORR-01",
+    "track_code": "DOWN",
+    "segment_code": "CORR-01-DOWN-0400",
+    "start_chainage_m": 400.0,
+    "end_chainage_m": 500.0,
+    "length_m": 100.0,
+    "track_type": "Slab",
+    "traffic_exposure_value": 33.3,
+    "traffic_exposure_unit": "MGT/year",
+    "traffic_exposure_period": "annualized_2026",
+    "geometry_geojson": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          -0.11068,
+          51.50852
+        ],
+        [
+          -0.10958,
+          51.50937
+        ]
+      ]
+    }
+  },
+  {
+    "corridor_code": "CORR-01",
+    "track_code": "DOWN",
+    "segment_code": "CORR-01-DOWN-0500",
+    "start_chainage_m": 500.0,
+    "end_chainage_m": 600.0,
+    "length_m": 100.0,
+    "track_type": "Slab",
+    "traffic_exposure_value": 37.5,
+    "traffic_exposure_unit": "MGT/year",
+    "traffic_exposure_period": "annualized_2026",
+    "geometry_geojson": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          -0.10958,
+          51.50937
+        ],
+        [
+          -0.10848,
+          51.51022
+        ]
+      ]
+    }
+  },
+  {
+    "corridor_code": "CORR-01",
+    "track_code": "DOWN",
+    "segment_code": "CORR-01-DOWN-0600",
+    "start_chainage_m": 600.0,
+    "end_chainage_m": 700.0,
+    "length_m": 100.0,
+    "track_type": "Ballasted",
+    "traffic_exposure_value": 16.5,
+    "traffic_exposure_unit": "MGT/year",
+    "traffic_exposure_period": "annualized_2026",
+    "geometry_geojson": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          -0.10848,
+          51.51022
+        ],
+        [
+          -0.10738,
+          51.51107
+        ]
+      ]
+    }
+  },
+  {
+    "corridor_code": "CORR-01",
+    "track_code": "DOWN",
+    "segment_code": "CORR-01-DOWN-0700",
+    "start_chainage_m": 700.0,
+    "end_chainage_m": 800.0,
+    "length_m": 100.0,
+    "track_type": "Ballasted",
+    "traffic_exposure_value": 20.7,
+    "traffic_exposure_unit": "MGT/year",
+    "traffic_exposure_period": "annualized_2026",
+    "geometry_geojson": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          -0.10738,
+          51.51107
+        ],
+        [
+          -0.10628,
+          51.51192
+        ]
+      ]
+    }
+  },
+  {
+    "corridor_code": "CORR-01",
+    "track_code": "DOWN",
+    "segment_code": "CORR-01-DOWN-0800",
+    "start_chainage_m": 800.0,
+    "end_chainage_m": 900.0,
+    "length_m": 100.0,
+    "track_type": "Ballasted",
+    "traffic_exposure_value": 24.9,
+    "traffic_exposure_unit": "MGT/year",
+    "traffic_exposure_period": "annualized_2026",
+    "geometry_geojson": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          -0.10628,
+          51.51192
+        ],
+        [
+          -0.10518,
+          51.51277
+        ]
+      ]
+    }
+  },
+  {
+    "corridor_code": "CORR-01",
+    "track_code": "DOWN",
+    "segment_code": "CORR-01-DOWN-0900",
+    "start_chainage_m": 900.0,
+    "end_chainage_m": 1000.0,
+    "length_m": 100.0,
+    "track_type": "Ballasted",
+    "traffic_exposure_value": 29.1,
+    "traffic_exposure_unit": "MGT/year",
+    "traffic_exposure_period": "annualized_2026",
+    "geometry_geojson": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          -0.10518,
+          51.51277
+        ],
+        [
+          -0.10408,
+          51.51362
+        ]
+      ]
+    }
+  },
+  {
+    "corridor_code": "CORR-01",
+    "track_code": "DOWN",
+    "segment_code": "CORR-01-DOWN-1000",
+    "start_chainage_m": 1000.0,
+    "end_chainage_m": 1100.0,
+    "length_m": 100.0,
+    "track_type": "Ballasted",
+    "traffic_exposure_value": 33.3,
+    "traffic_exposure_unit": "MGT/year",
+    "traffic_exposure_period": "annualized_2026",
+    "geometry_geojson": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          -0.10408,
+          51.51362
+        ],
+        [
+          -0.10298,
+          51.51447
+        ]
+      ]
+    }
+  },
+  {
+    "corridor_code": "CORR-01",
+    "track_code": "DOWN",
+    "segment_code": "CORR-01-DOWN-1100",
+    "start_chainage_m": 1100.0,
+    "end_chainage_m": 1200.0,
+    "length_m": 100.0,
+    "track_type": "Ballasted",
+    "traffic_exposure_value": 37.5,
+    "traffic_exposure_unit": "MGT/year",
+    "traffic_exposure_period": "annualized_2026",
+    "geometry_geojson": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          -0.10298,
+          51.51447
+        ],
+        [
+          -0.10188,
+          51.51532
+        ]
+      ]
+    }
+  }
+]

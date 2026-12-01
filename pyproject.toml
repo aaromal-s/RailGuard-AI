@@ -1,0 +1,13 @@
+[project]
+name = "rail-track-defect-system"
+version = "0.1.0"
+description = "AI-Based Adaptive Railway Track Defect Severity Assessment and Predictive Maintenance Prioritization System"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::FutureWarning",
+]

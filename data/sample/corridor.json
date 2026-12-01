@@ -1,0 +1,7 @@
+{
+  "code": "CORR-01",
+  "name": "Northbound Academic Freight & Passenger Corridor",
+  "description": "2.4 km double-track instrumented test corridor (100 m reference segments, EN 13848 D1 25 m chord basis).",
+  "default_segment_length_m": 100.0,
+  "default_horizon_days": 30
+}

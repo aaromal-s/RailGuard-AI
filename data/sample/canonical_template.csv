@@ -1,0 +1,2 @@
+source_system,source_record_id,segment_code,inspected_at,measurement_basis,gauge_deviation_mm,longitudinal_level_abs_max_mm,alignment_deviation_mm,cross_level_mm,twist_mm,twist_base_m,segment_length_m,quality_flag,source_label
+TRV-CAR-02,EXAMPLE-001,CORR-01-UP-0000,2026-12-01T09:00:00Z,EN_13848_D1_25M_CHORD,2.5,6.4,3.8,2.1,2.4,3.0,100.0,OK,

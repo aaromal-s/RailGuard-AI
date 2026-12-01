@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+playwright-report/
+test-results/
+
+# Local environment & runtime data
+.env
+.pgdata/
+*.log
+
+# Generated binary model artifacts & private data
+artifacts/*
+!artifacts/.gitkeep
+data/private/
