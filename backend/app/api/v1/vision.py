@@ -1,17 +1,20 @@
 from __future__ import annotations
 
+import functools
 import io
 import json
+import os
 from pathlib import Path
 from typing import Any
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Response, UploadFile, status
 from PIL import Image
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from backend.app.api.deps import get_current_user, require_roles
 from backend.app.core.config import get_settings
-from backend.app.db.models import User
+from backend.app.db.models import AuditEvent, User
 from backend.app.db.session import get_db
 from backend.app.services.audit import log_audit_event
 from ml.vision.dataset_analyzer import VISION_CLASS_MAP, analyze_vision_dataset, get_dataset_root
@@ -57,11 +60,11 @@ def get_vision_dataset_metrics(user: User = Depends(get_current_user)):
     return {"dataset_report": report, "version_tag": None}
 
 
-@router.get("/vision/samples")
-def list_vision_samples(user: User = Depends(get_current_user)):
+@functools.lru_cache(maxsize=1)
+def _collect_vision_samples() -> tuple[bool, tuple[dict[str, Any], ...]]:
     root = get_dataset_root()
     if not root.exists():
-        return {"available": False, "samples": []}
+        return False, ()
 
     samples: list[dict[str, Any]] = []
     covered_classes: set[int] = set()
@@ -72,35 +75,51 @@ def list_vision_samples(user: User = Depends(get_current_user)):
         lbl_dir = root / split / "labels"
         if not img_dir.exists() or not lbl_dir.exists():
             continue
-        for lp in sorted(lbl_dir.glob("*.txt")):
-            img_p = img_dir / f"{lp.stem}.jpg"
-            if not img_p.exists():
-                continue
-            boxes = _read_ground_truth_boxes(root, split, lp.stem)
-            if not boxes:
-                continue
-            cids = {b["class_id"] for b in boxes}
-            if split == "train" and 0 not in cids:
-                continue
-            if split == "test" and len(samples) >= 7 and not (cids - covered_classes):
-                continue
-            if cids - covered_classes or len(samples) < 4:
-                covered_classes |= cids
-                samples.append(
-                    {
-                        "split": split,
-                        "filename": img_p.name,
-                        "image_url": f"/api/v1/vision/samples/{split}/{img_p.name}",
-                        "ground_truth_count": len(boxes),
-                        "classes": sorted({b["category"] for b in boxes}),
-                    }
-                )
-            if len(samples) >= 8:
-                break
+        scanned = 0
+        with os.scandir(lbl_dir) as entries:
+            for entry in entries:
+                if not entry.name.endswith(".txt"):
+                    continue
+                scanned += 1
+                stem = entry.name[:-4]
+                img_p = img_dir / f"{stem}.jpg"
+                if not img_p.exists():
+                    continue
+                if split == "train":
+                    raw_lbl = Path(entry.path).read_text(encoding="utf-8")
+                    if not any(ln.startswith("0 ") for ln in raw_lbl.splitlines()):
+                        if scanned >= 1500:
+                            break
+                        continue
+                boxes = _read_ground_truth_boxes(root, split, stem)
+                if not boxes:
+                    continue
+                cids = {b["class_id"] for b in boxes}
+                if split == "test" and len(samples) >= 7 and not (cids - covered_classes):
+                    continue
+                if cids - covered_classes or len(samples) < 4:
+                    covered_classes |= cids
+                    samples.append(
+                        {
+                            "split": split,
+                            "filename": img_p.name,
+                            "image_url": f"/api/v1/vision/samples/{split}/{img_p.name}",
+                            "ground_truth_count": len(boxes),
+                            "classes": sorted({b["category"] for b in boxes}),
+                        }
+                    )
+                if len(samples) >= 8:
+                    break
         if len(samples) >= 8:
             break
 
-    return {"available": True, "samples": samples}
+    return True, tuple(samples)
+
+
+@router.get("/vision/samples")
+def list_vision_samples(user: User = Depends(get_current_user)):
+    available, samples = _collect_vision_samples()
+    return {"available": available, "samples": list(samples)}
 
 
 @router.get("/vision/samples/{split}/{filename}")
@@ -192,3 +211,31 @@ async def detect_image_defects(
         "defects": result["detections"],
         "ground_truth_boxes": gt_boxes,
     }
+
+
+@router.get("/vision/recent-by-segment")
+def get_recent_vision_by_segment(
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    events = db.scalars(
+        select(AuditEvent)
+        .where(AuditEvent.action == "vision_defect_detection_run")
+        .order_by(AuditEvent.created_at.desc(), AuditEvent.id.desc())
+        .limit(100)
+    ).all()
+    latest_by_segment: dict[str, dict[str, Any]] = {}
+    for ev in events:
+        seg_code = ev.entity_id
+        if seg_code in latest_by_segment:
+            continue
+        details = ev.details_json or {}
+        latest_by_segment[seg_code] = {
+            "segment_code": seg_code,
+            "overall_condition": details.get("overall_condition", "Warning"),
+            "detections_count": details.get("detections_count", 0),
+            "source": details.get("source"),
+            "inspected_at": details.get("inspected_at"),
+            "run_at": ev.created_at,
+        }
+    return {"items": latest_by_segment}

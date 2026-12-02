@@ -48,9 +48,9 @@ export function LandingAndSignInPage() {
   };
 
   return (
-    <div className="grid min-h-screen bg-[#F3F6FA] lg:grid-cols-12">
+    <div className="grid min-h-screen bg-[#070B14] lg:grid-cols-12">
       {/* Left Split: Railway Infrastructure Hero */}
-      <div className="relative flex flex-col justify-between overflow-hidden bg-[#101D30] p-8 text-white lg:col-span-7 lg:p-12">
+      <div className="relative flex flex-col justify-between overflow-hidden bg-[#0F172A] p-8 text-white lg:col-span-7 lg:p-12">
         <img
           src="/railway-hero.jpg"
           alt="High-speed railway track corridor"
@@ -58,11 +58,11 @@ export function LandingAndSignInPage() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[#101D30]/75"
+          className="absolute inset-0 bg-[#0F172A]/75"
         />
 
         <div className="relative z-10 flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#2376E8] text-white shadow-sm">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0D9488] text-white shadow-sm">
             <Activity className="h-5 w-5" />
           </div>
           <div>
@@ -74,7 +74,7 @@ export function LandingAndSignInPage() {
         </div>
 
         <div className="relative z-10 my-10 max-w-xl space-y-4">
-          <span className="liquid-glass-dark inline-flex items-center rounded-full px-3 py-1 text-xs font-medium text-blue-200">
+          <span className="liquid-glass-dark inline-flex items-center rounded-full px-3 py-1 text-xs font-medium text-teal-200">
             EN 13848 Track Geometry · Corridor CORR-01
           </span>
           <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
@@ -107,35 +107,35 @@ export function LandingAndSignInPage() {
       <div className="relative flex items-center justify-center overflow-hidden p-6 lg:col-span-5 lg:p-12">
         <div
           aria-hidden="true"
-          className="animate-float-orb pointer-events-none -right-16 -top-12 absolute h-64 w-64 rounded-full bg-[#2376E8]/15 blur-3xl"
+          className="animate-float-orb pointer-events-none -right-16 -top-12 absolute h-64 w-64 rounded-full bg-[#0D9488]/15 blur-3xl"
         />
         <div
           aria-hidden="true"
-          className="animate-float-orb pointer-events-none -bottom-16 -left-16 absolute h-64 w-64 rounded-full bg-sky-400/15 blur-3xl [animation-delay:-3s]"
+          className="animate-float-orb pointer-events-none -bottom-16 -left-16 absolute h-64 w-64 rounded-full bg-emerald-400/15 blur-3xl [animation-delay:-3s]"
         />
         <div className="liquid-glass animate-fade-up relative z-10 w-full max-w-md rounded-2xl p-7 shadow-xl">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-base font-bold text-slate-900">
-              <Lock className="h-4 w-4 text-[#2376E8]" />
+            <div className="flex items-center gap-2 text-base font-bold text-slate-100">
+              <Lock className="h-4 w-4 text-[#14B8A6]" />
               <span>Sign in to RailGuard AI</span>
             </div>
-            <span className="rounded bg-slate-100 px-2 py-0.5 font-mono text-[10px] font-semibold text-slate-600">
+            <span className="rounded bg-slate-800/80 px-2 py-0.5 font-mono text-[10px] font-semibold text-slate-400">
               v1.0
             </span>
           </div>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-slate-400">
             Enter your credentials to access the track operations workspace.
           </p>
 
           {error ? (
-            <div className="mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-800">
+            <div className="mt-4 rounded-lg border border-red-500/35 bg-red-950/50 px-3 py-2 text-xs text-red-300">
               {error}
             </div>
           ) : null}
 
           <form onSubmit={handleSubmit} className="mt-5 space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-700" htmlFor="login-email">
+              <label className="block text-xs font-semibold text-slate-300" htmlFor="login-email">
                 Email address
               </label>
               <input
@@ -145,12 +145,12 @@ export function LandingAndSignInPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="inspector@railtrack.demo"
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#2376E8] focus:outline-none focus:ring-2 focus:ring-[#2376E8]/20"
+                className="mt-1 w-full rounded-lg border border-slate-700 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none focus:ring-2 focus:ring-[#0D9488]/20"
               />
             </div>
             <div>
               <div className="flex items-center justify-between">
-                <label className="block text-xs font-semibold text-slate-700" htmlFor="login-password">
+                <label className="block text-xs font-semibold text-slate-300" htmlFor="login-password">
                   Password
                 </label>
                 <button
@@ -159,7 +159,7 @@ export function LandingAndSignInPage() {
                     setForgotSent(false);
                     setForgotOpen(true);
                   }}
-                  className="text-xs font-medium text-[#2376E8] hover:underline"
+                  className="text-xs font-medium text-[#14B8A6] hover:underline"
                 >
                   Forgot password?
                 </button>
@@ -171,13 +171,13 @@ export function LandingAndSignInPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••••••"
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#2376E8] focus:outline-none focus:ring-2 focus:ring-[#2376E8]/20"
+                className="mt-1 w-full rounded-lg border border-slate-700 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none focus:ring-2 focus:ring-[#0D9488]/20"
               />
             </div>
             <button
               type="submit"
               disabled={submitting}
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#2376E8] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1b64ca] disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#0D9488] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0F766E] disabled:opacity-60"
             >
               <span>{submitting ? "Signing in..." : "Sign in"}</span>
               <ArrowRight className="h-4 w-4" />
@@ -185,16 +185,16 @@ export function LandingAndSignInPage() {
           </form>
 
           {demoMode ? (
-            <div className="mt-6 border-t border-slate-200 pt-4">
+            <div className="mt-6 border-t border-slate-800 pt-4">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
                   Demo Sample-Data Role Entry
                 </span>
-                <code className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] text-slate-600">
+                <code className="rounded bg-slate-800/80 px-1.5 py-0.5 text-[10px] text-slate-400">
                   RailDemo!2026
                 </code>
               </div>
-              <p className="mt-1 text-[11px] text-slate-500">
+              <p className="mt-1 text-[11px] text-slate-400">
                 Uses seeded synthetic academic records for CORR-01.
               </p>
               <div className="mt-3 grid gap-2">
@@ -202,10 +202,10 @@ export function LandingAndSignInPage() {
                   type="button"
                   disabled={submitting}
                   onClick={() => handleDemo("inspector")}
-                  className="flex items-center justify-between rounded-lg border border-slate-200 bg-[#F3F6FA] px-3 py-2 text-left text-xs font-medium text-slate-800 hover:border-[#2376E8]/50 hover:bg-blue-50/50"
+                  className="flex items-center justify-between rounded-lg border border-slate-800 bg-[#070B14] px-3 py-2 text-left text-xs font-medium text-slate-200 hover:border-[#0D9488]/50 hover:bg-teal-950/50"
                 >
                   <span className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-[#2376E8]" />
+                    <CheckCircle2 className="h-4 w-4 text-[#14B8A6]" />
                     <span>
                       <strong>Inspector</strong> — Upload inspections &amp; verify grades
                     </span>
@@ -216,7 +216,7 @@ export function LandingAndSignInPage() {
                   type="button"
                   disabled={submitting}
                   onClick={() => handleDemo("planner")}
-                  className="flex items-center justify-between rounded-lg border border-slate-200 bg-[#F3F6FA] px-3 py-2 text-left text-xs font-medium text-slate-800 hover:border-amber-300 hover:bg-amber-50/50"
+                  className="flex items-center justify-between rounded-lg border border-slate-800 bg-[#070B14] px-3 py-2 text-left text-xs font-medium text-slate-200 hover:border-amber-500/35 hover:bg-amber-950/45"
                 >
                   <span className="flex items-center gap-2">
                     <Wrench className="h-4 w-4 text-amber-600" />
@@ -230,10 +230,10 @@ export function LandingAndSignInPage() {
                   type="button"
                   disabled={submitting}
                   onClick={() => handleDemo("admin")}
-                  className="flex items-center justify-between rounded-lg border border-slate-200 bg-[#F3F6FA] px-3 py-2 text-left text-xs font-medium text-slate-800 hover:border-slate-400 hover:bg-slate-100"
+                  className="flex items-center justify-between rounded-lg border border-slate-800 bg-[#070B14] px-3 py-2 text-left text-xs font-medium text-slate-200 hover:border-slate-400 hover:bg-slate-800/80"
                 >
                   <span className="flex items-center gap-2">
-                    <Shield className="h-4 w-4 text-slate-700" />
+                    <Shield className="h-4 w-4 text-slate-300" />
                     <span>
                       <strong>Administrator</strong> — Users, models &amp; settings
                     </span>
@@ -248,15 +248,15 @@ export function LandingAndSignInPage() {
 
       <Modal open={forgotOpen} title="Reset Account Password" onClose={() => setForgotOpen(false)}>
         {forgotSent ? (
-          <div className="space-y-3 text-xs text-slate-700">
-            <p className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-emerald-900">
+          <div className="space-y-3 text-xs text-slate-300">
+            <p className="rounded-lg border border-emerald-500/35 bg-emerald-950/45 p-3 text-emerald-300">
               In production deployments, a password reset link is dispatched to <strong>{forgotEmail}</strong>. For
               this academic demo, contact your administrator or use the seeded role entry buttons.
             </p>
             <button
               type="button"
               onClick={() => setForgotOpen(false)}
-              className="w-full rounded-lg bg-[#2376E8] py-2 text-xs font-semibold text-white"
+              className="w-full rounded-lg bg-[#0D9488] py-2 text-xs font-semibold text-white"
             >
               Return to Sign In
             </button>
@@ -269,7 +269,7 @@ export function LandingAndSignInPage() {
             }}
             className="space-y-3 text-xs"
           >
-            <p className="text-slate-600">
+            <p className="text-slate-400">
               Enter your institutional email address to request a credential reset from the RailGuard AI administrator.
             </p>
             <input
@@ -278,11 +278,11 @@ export function LandingAndSignInPage() {
               value={forgotEmail}
               onChange={(e) => setForgotEmail(e.target.value)}
               placeholder="name@rail-authority.org"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+              className="w-full rounded-lg border border-slate-700 px-3 py-2 text-xs"
             />
             <button
               type="submit"
-              className="w-full rounded-lg bg-[#2376E8] py-2 font-semibold text-white hover:bg-[#1b64ca]"
+              className="w-full rounded-lg bg-[#0D9488] py-2 font-semibold text-white hover:bg-[#0F766E]"
             >
               Request Reset
             </button>

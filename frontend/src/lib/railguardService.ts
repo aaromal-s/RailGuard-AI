@@ -76,6 +76,35 @@ export interface VisionDatasetMetricsResponse {
   };
 }
 
+export interface CorridorTimelineResponse {
+  corridor_code: string;
+  periods: string[];
+  snapshots: Record<
+    string,
+    {
+      summary: { normal: number; warning: number; high: number; median_mm: number };
+      segments: Record<
+        string,
+        {
+          effective_grade: string;
+          observed_longitudinal_mm: number;
+          verification_status: string;
+          forecasted_change_mm: number | null;
+        }
+      >;
+    }
+  >;
+}
+
+export interface RecentVisionSummary {
+  segment_code: string;
+  overall_condition: "Normal" | "Warning" | "Critical";
+  detections_count: number;
+  source: string | null;
+  inspected_at: string | null;
+  run_at: string;
+}
+
 export interface UncertaintyAssessment {
   modelConfidence: number;
   engineeringCertainty: "High Certainty" | "Moderate Certainty" | "Low Certainty (Review Required)";
@@ -91,6 +120,14 @@ export const railguardService = {
   getMaintenanceQueue: (qs = "") => apiRequest<MaintenanceQueueItem[]>(`/maintenance/queue${qs}`),
 
   getVisionDatasetMetrics: () => apiRequest<VisionDatasetMetricsResponse>("/vision/dataset-metrics"),
+
+  getCorridorTimeline: (corridorId: number, track?: string) =>
+    apiRequest<CorridorTimelineResponse>(
+      `/corridors/${corridorId}/timeline${track ? `?track=${encodeURIComponent(track)}` : ""}`
+    ),
+
+  getRecentVisionBySegment: () =>
+    apiRequest<{ items: Record<string, RecentVisionSummary> }>("/vision/recent-by-segment"),
 
   listVisionSamples: () => apiRequest<{ available: boolean; samples: VisionSampleItem[] }>("/vision/samples"),
 

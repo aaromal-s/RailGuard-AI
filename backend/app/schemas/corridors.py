@@ -28,6 +28,10 @@ class LatestAssessmentSummary(BaseModel):
     effective_grade: str | None = None
     verification_status: str = "unassessed"  # unassessed | awaiting_review | verified
     observed_longitudinal_mm: float | None = None
+    observed_gauge_mm: float | None = None
+    observed_alignment_mm: float | None = None
+    observed_cross_level_mm: float | None = None
+    observed_twist_mm: float | None = None
     forecast_longitudinal_mm: float | None = None
     forecasted_change_mm: float | None = None
     horizon_days: int | None = None

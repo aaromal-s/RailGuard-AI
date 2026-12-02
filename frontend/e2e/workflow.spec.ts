@@ -23,12 +23,30 @@ test.describe("RailGuard AI end-to-end verification", () => {
       await page.screenshot({ path: path.join(SCREENSHOT_DIR, "00_railguard_login.png"), fullPage: true });
     }
 
-    // 1. Inspector login & Overview
+    // 1. Inspector login & Overview (Control Room: Spatial Map, Tolerance Bands, TRV Trace, Command Palette, Drawer)
     await page.getByRole("button", { name: /Inspector/i }).click();
     await expect(page.getByRole("heading", { name: /Corridor Operations Overview/i })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Corridor Spatial Route & Defect Map/i })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /EN 13848 Tolerance Envelope & Health Index/i })).toBeVisible();
     if (SCREENSHOT_DIR) {
       await page.screenshot({ path: path.join(SCREENSHOT_DIR, "01_railguard_overview_1440.png"), fullPage: true });
     }
+    await page.getByRole("button", { name: /TRV 4-Channel Trace/i }).click();
+    await expect(page.getByRole("heading", { name: /TRV Multi-Channel Geometry Strip Chart/i })).toBeVisible();
+    if (SCREENSHOT_DIR) {
+      await page.screenshot({ path: path.join(SCREENSHOT_DIR, "07_railguard_trv_waveform.png"), fullPage: true });
+    }
+    await page.getByRole("button", { name: /Tolerance Bands/i }).click();
+    await page.keyboard.press("Control+k");
+    await expect(page.getByText(/Quick Commands/i)).toBeVisible();
+    await page.keyboard.press("Escape");
+
+    await page.locator('button[title*="CORR-01-UP-0300"]').first().click();
+    await expect(page.getByLabel("Segment quick telemetry drawer")).toBeVisible();
+    if (SCREENSHOT_DIR) {
+      await page.screenshot({ path: path.join(SCREENSHOT_DIR, "06_railguard_overview_drawer.png") });
+    }
+    await page.getByLabel("Close segment drawer").click();
 
     // 2. Inspections: CSV invalid preview + Image Inspection tab (real trained model) + clean CSV commit
     await page.getByRole("link", { name: "Inspections", exact: true }).click();
@@ -37,6 +55,7 @@ test.describe("RailGuard AI end-to-end verification", () => {
     await page.locator("button:has(img)").first().click();
     await page.getByRole("button", { name: /Run Detection/i }).click();
     await expect(page.getByText(/HistGradientBoostingClassifier \(vision-v1\.0\.0\)/i)).toBeVisible({ timeout: 15_000 });
+    await page.getByRole("button", { name: "1.75×" }).click();
     if (SCREENSHOT_DIR) {
       await page.screenshot({ path: path.join(SCREENSHOT_DIR, "05_railguard_vision_detection.png"), fullPage: true });
     }

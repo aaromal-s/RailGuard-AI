@@ -60,20 +60,20 @@ export function ImportDetailPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm">
         <div className="flex items-center gap-3">
           <Link
             to={`/app/inspections${buildQueryString()}`}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
+            className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900/70 px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:bg-slate-800/80"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>All Imports</span>
           </Link>
           <div>
-            <h1 className="text-xl font-bold tracking-tight text-slate-900">
+            <h1 className="text-xl font-bold tracking-tight text-slate-100">
               Import #{imp.id} · {imp.filename}
             </h1>
-            <p className="text-xs text-slate-600 tabular-nums">
+            <p className="text-xs text-slate-400 tabular-nums">
               Staged {formatUtcDate(imp.created_at, true)} · Status: <strong>{imp.status}</strong>
             </p>
           </div>
@@ -83,7 +83,7 @@ export function ImportDetailPage() {
           {imp.issues.length > 0 ? (
             <a
               href={`/api/v1/inspection-imports/${imp.id}/errors.csv`}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-[#0D1424] px-3 py-1.5 text-xs font-semibold text-slate-200 hover:bg-slate-900/70"
             >
               <Download className="h-3.5 w-3.5 text-blue-600" />
               <span>Download Error &amp; Warning CSV</span>
@@ -108,7 +108,7 @@ export function ImportDetailPage() {
       </div>
 
       {/* Pipeline Stepper */}
-      <div className="grid grid-cols-2 gap-2 rounded-xl border border-slate-200 bg-white p-3 text-xs sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2 rounded-xl border border-slate-800 bg-[#0D1424] p-3 text-xs sm:grid-cols-4">
         {[
           { step: "1. Upload & Validate", done: true },
           { step: "2. Review Preview", done: true },
@@ -118,7 +118,7 @@ export function ImportDetailPage() {
           <div
             key={st.step}
             className={`flex items-center gap-2 rounded-lg px-3 py-2 font-semibold ${
-              st.done ? "bg-emerald-50 text-emerald-800" : "bg-slate-50 text-slate-500"
+              st.done ? "bg-emerald-950/45 text-emerald-300" : "bg-slate-900/70 text-slate-400"
             }`}
           >
             <CheckCircle2 className={`h-4 w-4 ${st.done ? "text-emerald-600" : "text-slate-300"}`} />
@@ -129,31 +129,31 @@ export function ImportDetailPage() {
 
       {/* Summary KPIs */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-        <div className="rounded-xl border border-slate-200 bg-white p-3.5 shadow-sm">
-          <div className="text-[11px] text-slate-500">Total Rows</div>
+        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-3.5 shadow-sm">
+          <div className="text-[11px] text-slate-400">Total Rows</div>
           <div className="mt-1 text-xl font-extrabold tabular-nums">{imp.total_rows}</div>
         </div>
-        <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3.5 shadow-sm">
-          <div className="text-[11px] text-emerald-700">Accepted</div>
-          <div className="mt-1 text-xl font-extrabold tabular-nums text-emerald-900">{imp.accepted_rows}</div>
+        <div className="rounded-xl border border-emerald-500/35 bg-emerald-950/45 p-3.5 shadow-sm">
+          <div className="text-[11px] text-emerald-400">Accepted</div>
+          <div className="mt-1 text-xl font-extrabold tabular-nums text-emerald-300">{imp.accepted_rows}</div>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-3.5 shadow-sm">
-          <div className="text-[11px] text-slate-500">Duplicates (Skipped)</div>
+        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-3.5 shadow-sm">
+          <div className="text-[11px] text-slate-400">Duplicates (Skipped)</div>
           <div className="mt-1 text-xl font-extrabold tabular-nums">{imp.duplicate_rows}</div>
         </div>
-        <div className="rounded-xl border border-amber-200 bg-amber-50/50 p-3.5 shadow-sm">
-          <div className="text-[11px] text-amber-800">Warnings (Flagged)</div>
-          <div className="mt-1 text-xl font-extrabold tabular-nums text-amber-900">{imp.warning_rows}</div>
+        <div className="rounded-xl border border-amber-500/35 bg-amber-950/45 p-3.5 shadow-sm">
+          <div className="text-[11px] text-amber-300">Warnings (Flagged)</div>
+          <div className="mt-1 text-xl font-extrabold tabular-nums text-amber-300">{imp.warning_rows}</div>
         </div>
-        <div className="rounded-xl border border-red-200 bg-red-50/50 p-3.5 shadow-sm">
-          <div className="text-[11px] text-red-700">Errors (Rejected)</div>
-          <div className="mt-1 text-xl font-extrabold tabular-nums text-red-900">{imp.error_rows}</div>
+        <div className="rounded-xl border border-red-500/35 bg-red-950/50 p-3.5 shadow-sm">
+          <div className="text-[11px] text-red-400">Errors (Rejected)</div>
+          <div className="mt-1 text-xl font-extrabold tabular-nums text-red-300">{imp.error_rows}</div>
         </div>
       </div>
 
       {/* Scoring Worker Status */}
       {imp.status === "committed" ? (
-        <div className="space-y-2 rounded-xl border border-blue-200 bg-blue-50/70 p-4 text-xs">
+        <div className="space-y-2 rounded-xl border border-sky-500/35 bg-sky-950/50 p-4 text-xs">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2 font-semibold text-blue-950">
               {scoringInProgress ? (
@@ -167,7 +167,7 @@ export function ImportDetailPage() {
                   : "Scoring queue complete for committed rows."}
               </span>
             </div>
-            <div className="flex items-center gap-3 tabular-nums text-slate-700">
+            <div className="flex items-center gap-3 tabular-nums text-slate-300">
               <span>Total jobs: {progress.total ?? 0}</span>
               <span>Completed: {progress.completed ?? 0}</span>
               <span>Pending/Leased: {(progress.pending ?? 0) + (progress.leased ?? 0)}</span>
@@ -185,9 +185,9 @@ export function ImportDetailPage() {
 
       {/* Validation Issues Table */}
       {imp.issues.length > 0 ? (
-        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-4 py-3">
-            <h2 className="text-sm font-bold text-slate-900">Validation Errors, Warnings &amp; Duplicates</h2>
+        <div className="overflow-hidden rounded-xl border border-slate-800 bg-[#0D1424] shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 px-4 py-3">
+            <h2 className="text-sm font-bold text-slate-100">Validation Errors, Warnings &amp; Duplicates</h2>
             <div className="flex gap-1.5 text-[11px]">
               {(["all", "error", "warning", "duplicate"] as const).map((f) => (
                 <button
@@ -197,7 +197,7 @@ export function ImportDetailPage() {
                   className={`rounded-full px-2.5 py-0.5 font-semibold capitalize transition ${
                     issueFilter === f
                       ? "bg-slate-900 text-white"
-                      : "border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100"
+                      : "border border-slate-800 bg-slate-900/70 text-slate-400 hover:bg-slate-800/80"
                   }`}
                 >
                   {f}
@@ -207,7 +207,7 @@ export function ImportDetailPage() {
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-600">
+              <thead className="border-b border-slate-800 bg-slate-900/70 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                 <tr>
                   <th className="px-4 py-2">CSV Row #</th>
                   <th className="px-3 py-2">Source Record ID</th>
@@ -216,28 +216,28 @@ export function ImportDetailPage() {
                   <th className="px-3 py-2">Reason</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-slate-800/80">
                 {filteredIssues.map((iss, idx) => (
                   <tr key={idx}>
                     <td className="px-4 py-2 font-semibold tabular-nums">{iss.row_number}</td>
-                    <td className="px-3 py-2 font-mono text-[11px] tabular-nums text-slate-700">
+                    <td className="px-3 py-2 font-mono text-[11px] tabular-nums text-slate-300">
                       {iss.source_record_id || "—"}
                     </td>
                     <td className="px-3 py-2">
                       <span
                         className={`rounded-full border px-2 py-0.5 text-[11px] font-semibold ${
                           iss.severity === "error"
-                            ? "border-red-200 bg-red-50 text-red-800"
+                            ? "border-red-500/35 bg-red-950/50 text-red-300"
                             : iss.severity === "warning"
-                            ? "border-amber-200 bg-amber-50 text-amber-800"
-                            : "border-slate-200 bg-slate-100 text-slate-700"
+                            ? "border-amber-500/35 bg-amber-950/45 text-amber-300"
+                            : "border-slate-800 bg-slate-800/80 text-slate-300"
                         }`}
                       >
                         {iss.severity}
                       </span>
                     </td>
-                    <td className="px-3 py-2 font-mono text-[11px] text-slate-800">{iss.field}</td>
-                    <td className="px-3 py-2 text-slate-700">{iss.reason}</td>
+                    <td className="px-3 py-2 font-mono text-[11px] text-slate-200">{iss.field}</td>
+                    <td className="px-3 py-2 text-slate-300">{iss.reason}</td>
                   </tr>
                 ))}
               </tbody>
@@ -247,13 +247,13 @@ export function ImportDetailPage() {
       ) : null}
 
       {/* Row Preview */}
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-        <div className="border-b border-slate-200 px-4 py-3">
-          <h2 className="text-sm font-bold text-slate-900">Row Preview</h2>
+      <div className="overflow-hidden rounded-xl border border-slate-800 bg-[#0D1424] shadow-sm">
+        <div className="border-b border-slate-800 px-4 py-3">
+          <h2 className="text-sm font-bold text-slate-100">Row Preview</h2>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-600">
+            <thead className="border-b border-slate-800 bg-slate-900/70 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
               <tr>
                 <th className="px-4 py-2">Row #</th>
                 <th className="px-3 py-2">Source Record ID</th>
@@ -262,7 +262,7 @@ export function ImportDetailPage() {
                 <th className="px-3 py-2">Outcome</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-slate-800/80">
               {imp.preview_rows.map((r) => (
                 <tr key={r.row_number}>
                   <td className="px-4 py-2 tabular-nums">{r.row_number}</td>

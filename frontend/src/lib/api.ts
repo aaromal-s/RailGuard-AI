@@ -57,6 +57,10 @@ export interface LatestAssessmentSummary {
   effective_grade: SeverityGrade | null;
   verification_status: "unassessed" | "awaiting_review" | "verified";
   observed_longitudinal_mm: number | null;
+  observed_gauge_mm?: number | null;
+  observed_alignment_mm?: number | null;
+  observed_cross_level_mm?: number | null;
+  observed_twist_mm?: number | null;
   forecast_longitudinal_mm: number | null;
   forecasted_change_mm: number | null;
   horizon_days: number | null;
@@ -106,6 +110,10 @@ export interface MaintenanceQueueItem {
   effective_grade: SeverityGrade | null;
   verification_status: string;
   observed_longitudinal_mm: number | null;
+  observed_gauge_mm?: number | null;
+  observed_alignment_mm?: number | null;
+  observed_cross_level_mm?: number | null;
+  observed_twist_mm?: number | null;
   forecast_longitudinal_mm: number | null;
   forecasted_change_mm: number | null;
   horizon_days: number | null;

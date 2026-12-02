@@ -31,13 +31,13 @@ export function UploadZone({
       }}
       className={`flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed p-6 text-center transition ${
         dragOver
-          ? "border-[#2376E8] bg-blue-50"
-          : "border-slate-300 bg-[#F3F6FA] hover:border-[#2376E8]/70 hover:bg-slate-50"
+          ? "border-[#0D9488] bg-sky-950/50"
+          : "border-slate-700 bg-[#070B14] hover:border-[#0D9488]/70 hover:bg-slate-900/70"
       }`}
     >
-      <UploadCloud className="h-8 w-8 text-[#2376E8]" />
-      <div className="mt-2 text-xs font-semibold text-slate-800">{label}</div>
-      <div className="mt-0.5 text-[11px] text-slate-500">{hint}</div>
+      <UploadCloud className="h-8 w-8 text-[#14B8A6]" />
+      <div className="mt-2 text-xs font-semibold text-slate-200">{label}</div>
+      <div className="mt-0.5 text-[11px] text-slate-400">{hint}</div>
       <input
         type="file"
         accept={accept}

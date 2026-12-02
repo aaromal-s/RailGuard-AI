@@ -314,3 +314,115 @@ def get_corridor_forecast(
         "forecast_series": cf.forecast_series_json,
         "backtest_metrics": cf.backtest_metrics_json,
     }
+
+
+def _classify_deviation(mm_val: float | None) -> str:
+    if mm_val is None:
+        return "Normal"
+    if mm_val >= 16.0:
+        return "High"
+    if mm_val >= 10.0:
+        return "Moderate"
+    if mm_val >= 6.0:
+        return "Low"
+    return "Normal"
+
+
+@router.get("/corridors/{corridor_id}/timeline")
+def get_corridor_timeline(
+    corridor_id: int,
+    track: str | None = Query(default=None),
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    corridor = db.get(Corridor, corridor_id)
+    if corridor is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Corridor not found")
+
+    seg_stmt = select(TrackSegment).where(TrackSegment.corridor_id == corridor_id)
+    if track:
+        seg_stmt = seg_stmt.where(TrackSegment.track_code == track)
+    segs = db.scalars(seg_stmt.order_by(TrackSegment.track_code.asc(), TrackSegment.start_chainage_m.asc())).all()
+    if not segs:
+        return {"corridor_code": corridor.code, "periods": [], "snapshots": {}}
+
+    seg_ids = [s.id for s in segs]
+    insps = db.scalars(
+        select(Inspection)
+        .where(Inspection.segment_id.in_(seg_ids))
+        .order_by(Inspection.observed_at.asc(), Inspection.id.asc())
+    ).all()
+    if not insps:
+        return {"corridor_code": corridor.code, "periods": [], "snapshots": {}}
+
+    insp_ids = [i.id for i in insps]
+    assessments_by_insp: dict[int, Assessment] = {}
+    for a in db.scalars(
+        select(Assessment).where(Assessment.inspection_id.in_(insp_ids)).order_by(Assessment.predicted_at.desc())
+    ).all():
+        assessments_by_insp.setdefault(a.inspection_id, a)
+
+    reviews_by_insp: dict[int, SeverityReview] = {}
+    for r in db.scalars(
+        select(SeverityReview).where(SeverityReview.inspection_id.in_(insp_ids)).order_by(SeverityReview.reviewed_at.desc())
+    ).all():
+        reviews_by_insp.setdefault(r.inspection_id, r)
+
+    periods = sorted({i.observed_at.strftime("%Y-%m") for i in insps})
+    # Keep at most last 18 monthly snapshots so UI scrubber stays fast & crisp
+    if len(periods) > 18:
+        periods = periods[-18:]
+
+    # Build cumulative latest inspection per segment at each monthly cutoff
+    insps_by_seg: dict[int, list[Inspection]] = {}
+    for i in insps:
+        insps_by_seg.setdefault(i.segment_id, []).append(i)
+
+    snapshots: dict[str, dict] = {}
+    for period in periods:
+        seg_map: dict[str, dict] = {}
+        counts = {"Normal": 0, "Low": 0, "Moderate": 0, "High": 0}
+        long_vals: list[float] = []
+        for seg in segs:
+            latest_for_period = None
+            for cand in insps_by_seg.get(seg.id, []):
+                if cand.observed_at.strftime("%Y-%m") <= period:
+                    latest_for_period = cand
+                else:
+                    break
+            if latest_for_period is None:
+                continue
+            a = assessments_by_insp.get(latest_for_period.id)
+            rev = reviews_by_insp.get(latest_for_period.id)
+            grade = (
+                rev.grade
+                if rev
+                else (a.predicted_grade if a else latest_for_period.source_label or _classify_deviation(latest_for_period.longitudinal_level_abs_max_mm))
+            )
+            counts[grade] = counts.get(grade, 0) + 1
+            long_vals.append(float(latest_for_period.longitudinal_level_abs_max_mm))
+            seg_map[str(seg.id)] = {
+                "effective_grade": grade,
+                "observed_longitudinal_mm": round(float(latest_for_period.longitudinal_level_abs_max_mm), 2),
+                "verification_status": "verified" if rev else "awaiting_review",
+                "forecasted_change_mm": round(float(a.forecasted_change_mm), 2) if (a and a.forecasted_change_mm is not None) else None,
+            }
+
+        sorted_vals = sorted(long_vals)
+        mid = len(sorted_vals) // 2
+        median_mm = (
+            round((sorted_vals[mid - 1] + sorted_vals[mid]) / 2.0, 2)
+            if sorted_vals and len(sorted_vals) % 2 == 0
+            else (round(sorted_vals[mid], 2) if sorted_vals else 0.0)
+        )
+        snapshots[period] = {
+            "summary": {
+                "normal": counts["Normal"],
+                "warning": counts["Low"] + counts["Moderate"],
+                "high": counts["High"],
+                "median_mm": median_mm,
+            },
+            "segments": seg_map,
+        }
+
+    return {"corridor_code": corridor.code, "periods": periods, "snapshots": snapshots}

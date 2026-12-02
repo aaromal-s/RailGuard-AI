@@ -169,12 +169,12 @@ export function ModelsPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-start justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div className="flex flex-wrap items-start justify-between gap-3 rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-xl font-bold tracking-tight text-slate-100">
             Model Performance &amp; Analytics Reports
           </h1>
-          <p className="mt-0.5 text-xs text-slate-600">
+          <p className="mt-0.5 text-xs text-slate-400">
             Active bundle <strong className="font-mono">{m.version_tag}</strong> · Source:{" "}
             <strong>{m.provenance.data_source}</strong> ({m.provenance.label_source})
           </p>
@@ -183,23 +183,23 @@ export function ModelsPage() {
         <div className="no-print flex flex-wrap items-center gap-2">
           <Link
             to={`/app/analytics/trends${qs}`}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-[#0D1424] px-3 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-900/70"
           >
-            <TrendingUp className="h-3.5 w-3.5 text-[#2376E8]" />
+            <TrendingUp className="h-3.5 w-3.5 text-[#14B8A6]" />
             <span>Corridor Trends</span>
           </Link>
           <button
             type="button"
             onClick={handleCsvExport}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-[#0D1424] px-3 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-900/70"
           >
-            <Download className="h-3.5 w-3.5 text-[#2376E8]" />
+            <Download className="h-3.5 w-3.5 text-[#14B8A6]" />
             <span>Export CSV</span>
           </button>
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#2376E8] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#1b64ca]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#0D9488] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0F766E]"
           >
             <Printer className="h-3.5 w-3.5" />
             <span>Export PDF</span>
@@ -209,52 +209,52 @@ export function ModelsPage() {
 
       {/* Key Metrics Summary */}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-xl border border-slate-200 bg-white p-3.5 text-xs shadow-sm">
-          <div className="text-slate-500">Critical-Class (High) Recall</div>
-          <div className="mt-1 text-2xl font-bold tabular-nums text-red-700">
+        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-3.5 text-xs shadow-sm">
+          <div className="text-slate-400">Critical-Class (High) Recall</div>
+          <div className="mt-1 text-2xl font-bold tabular-nums text-red-400">
             {(cls.selected_metrics.high_recall * 100).toFixed(1)}%
           </div>
-          <div className="mt-0.5 text-[11px] text-slate-500">{cls.selected_model}</div>
+          <div className="mt-0.5 text-[11px] text-slate-400">{cls.selected_model}</div>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-3.5 text-xs shadow-sm">
-          <div className="text-slate-500">Test Macro-F1</div>
-          <div className="mt-1 text-2xl font-bold tabular-nums text-[#2376E8]">
+        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-3.5 text-xs shadow-sm">
+          <div className="text-slate-400">Test Macro-F1</div>
+          <div className="mt-1 text-2xl font-bold tabular-nums text-[#14B8A6]">
             {cls.selected_metrics.macro_f1.toFixed(4)}
           </div>
-          <div className="mt-0.5 text-[11px] text-slate-500">
+          <div className="mt-0.5 text-[11px] text-slate-400">
             Rule agreement {(cls.rule_agreement_on_test * 100).toFixed(1)}%
           </div>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-3.5 text-xs shadow-sm">
-          <div className="text-slate-500">Inspection Snapshot Statistics</div>
-          <div className="mt-1 text-lg font-bold tabular-nums text-slate-900">
+        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-3.5 text-xs shadow-sm">
+          <div className="text-slate-400">Inspection Snapshot Statistics</div>
+          <div className="mt-1 text-lg font-bold tabular-nums text-slate-100">
             {m.provenance.snapshot_row_count} records
           </div>
-          <div className="mt-0.5 text-[11px] text-slate-500">
+          <div className="mt-0.5 text-[11px] text-slate-400">
             Train {m.provenance.train_rows} / Test {m.provenance.test_rows}
           </div>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-3.5 text-xs shadow-sm">
-          <div className="text-slate-500">Eligible 30d Regression Pairs</div>
-          <div className="mt-1 text-2xl font-bold tabular-nums text-slate-900">
+        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-3.5 text-xs shadow-sm">
+          <div className="text-slate-400">Eligible 30d Regression Pairs</div>
+          <div className="mt-1 text-2xl font-bold tabular-nums text-slate-100">
             {reg.eligible_pair_count}
           </div>
-          <div className="mt-0.5 text-[11px] text-slate-500">
+          <div className="mt-0.5 text-[11px] text-slate-400">
             {formatUtcDate(m.test_period_start)} → {formatUtcDate(m.test_period_end)}
           </div>
         </div>
       </div>
 
       {/* Classification Comparison Table */}
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-        <div className="border-b border-slate-200 px-4 py-3">
-          <h2 className="text-sm font-bold text-slate-900">
+      <div className="overflow-hidden rounded-xl border border-slate-800 bg-[#0D1424] shadow-sm">
+        <div className="border-b border-slate-800 px-4 py-3">
+          <h2 className="text-sm font-bold text-slate-100">
             Syllabus Units II &amp; III — Severity Classification Comparison (Test Support: {cls.test_support_total})
           </h2>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-slate-200 bg-[#F3F6FA] text-[11px] font-semibold uppercase tracking-wider text-slate-600">
+            <thead className="border-b border-slate-800 bg-[#070B14] text-[11px] font-semibold uppercase tracking-wider text-slate-400">
               <tr>
                 <th className="px-4 py-2.5">Candidate Model</th>
                 <th className="px-3 py-2.5 text-right">Val Macro F1</th>
@@ -265,15 +265,15 @@ export function ModelsPage() {
                 <th className="px-3 py-2.5 text-right">OvR ROC-AUC</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 tabular-nums">
+            <tbody className="divide-y divide-slate-800/80 tabular-nums">
               {Object.entries(cls.models).map(([name, stats]) => {
                 const isSelected = name === cls.selected_model;
                 return (
-                  <tr key={name} className={isSelected ? "bg-blue-50/70 font-semibold" : ""}>
+                  <tr key={name} className={isSelected ? "bg-sky-950/50 font-semibold" : ""}>
                     <td className="px-4 py-2.5">
                       {name}{" "}
                       {isSelected ? (
-                        <span className="ml-1 rounded-full bg-[#2376E8] px-2 py-0.5 text-[10px] text-white">
+                        <span className="ml-1 rounded-full bg-[#0D9488] px-2 py-0.5 text-[10px] text-white">
                           Selected
                         </span>
                       ) : null}
@@ -296,16 +296,16 @@ export function ModelsPage() {
 
       {/* Confusion Matrix + Permutation Importance */}
       <div className="grid gap-4 lg:grid-cols-12">
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm lg:col-span-5">
-          <h2 className="text-sm font-bold text-slate-900">Test Confusion Matrix ({cls.selected_model})</h2>
-          <p className="mt-0.5 text-[11px] text-slate-500">Rows = Verified True Grade · Columns = Predicted Grade</p>
+        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm lg:col-span-5">
+          <h2 className="text-sm font-bold text-slate-100">Test Confusion Matrix ({cls.selected_model})</h2>
+          <p className="mt-0.5 text-[11px] text-slate-400">Rows = Verified True Grade · Columns = Predicted Grade</p>
           <div className="mt-3 overflow-x-auto">
             <table className="w-full border-separate border-spacing-1 text-center text-xs tabular-nums">
               <thead>
                 <tr>
-                  <th className="p-2 text-left text-[11px] text-slate-500">True \ Pred</th>
+                  <th className="p-2 text-left text-[11px] text-slate-400">True \ Pred</th>
                   {cm.labels.map((lbl) => (
-                    <th key={lbl} className="p-2 font-semibold text-slate-700">
+                    <th key={lbl} className="p-2 font-semibold text-slate-300">
                       {lbl}
                     </th>
                   ))}
@@ -314,14 +314,14 @@ export function ModelsPage() {
               <tbody>
                 {cm.matrix.map((row, rIdx) => (
                   <tr key={cm.labels[rIdx]}>
-                    <td className="p-2 text-left font-semibold text-slate-700">{cm.labels[rIdx]}</td>
+                    <td className="p-2 text-left font-semibold text-slate-300">{cm.labels[rIdx]}</td>
                     {row.map((cell, cIdx) => {
                       const bgCls =
                         rIdx === cIdx
-                          ? "bg-[#2376E8] text-white font-bold"
+                          ? "bg-[#0D9488] text-white font-bold"
                           : cell > 0
-                          ? "bg-amber-100 text-amber-900 font-semibold"
-                          : "bg-slate-50 text-slate-400";
+                          ? "bg-amber-950/60 text-amber-300 font-semibold"
+                          : "bg-slate-900/70 text-slate-400";
                       return (
                         <td key={cIdx} className={`rounded-md p-2.5 ${bgCls}`}>
                           {cell}
@@ -335,8 +335,8 @@ export function ModelsPage() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm lg:col-span-7">
-          <h2 className="text-sm font-bold text-slate-900">
+        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm lg:col-span-7">
+          <h2 className="text-sm font-bold text-slate-100">
             Held-Out Permutation Feature Importance (Input Feature Level)
           </h2>
           <div className="mt-2 h-64 w-full">
@@ -346,11 +346,11 @@ export function ModelsPage() {
                 layout="vertical"
                 margin={{ top: 5, right: 20, left: 40, bottom: 5 }}
               >
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
                 <XAxis type="number" tick={{ fontSize: 11 }} />
                 <YAxis type="category" dataKey="label" width={180} tick={{ fontSize: 10 }} />
                 <Tooltip formatter={(val: unknown) => [Number(val).toFixed(4), "Macro F1 Drop"]} />
-                <Bar dataKey="importance_mean" fill="#2376E8" radius={[0, 4, 4, 0]} isAnimationActive={false} />
+                <Bar dataKey="importance_mean" fill="#0D9488" radius={[0, 4, 4, 0]} isAnimationActive={false} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -359,30 +359,30 @@ export function ModelsPage() {
 
       {/* Zone-wise Comparison + Regression */}
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-          <h2 className="text-sm font-bold text-slate-900">Zone-Wise Track Comparison</h2>
-          <p className="mt-0.5 text-xs text-slate-500">Mean longitudinal level (mm) &amp; critical count by track zone</p>
+        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm">
+          <h2 className="text-sm font-bold text-slate-100">Zone-Wise Track Comparison</h2>
+          <p className="mt-0.5 text-xs text-slate-400">Mean longitudinal level (mm) &amp; critical count by track zone</p>
           <div className="mt-3 h-52 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={zoneComparison}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
                 <XAxis dataKey="zone" tick={{ fontSize: 11 }} />
                 <YAxis tick={{ fontSize: 11 }} />
                 <Tooltip />
-                <Bar dataKey="avg_longitudinal_mm" name="Avg Longitudinal (mm)" fill="#2376E8" radius={[4, 4, 0, 0]} isAnimationActive={false} />
+                <Bar dataKey="avg_longitudinal_mm" name="Avg Longitudinal (mm)" fill="#0D9488" radius={[4, 4, 0, 0]} isAnimationActive={false} />
                 <Bar dataKey="critical_segments" name="Critical Segments" fill="#dc2626" radius={[4, 4, 0, 0]} isAnimationActive={false} />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-4 text-xs shadow-sm">
-          <h2 className="text-sm font-bold text-slate-900">
+        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 text-xs shadow-sm">
+          <h2 className="text-sm font-bold text-slate-100">
             Syllabus Unit IV — 30-Day Longitudinal Regression Comparison
           </h2>
           {reg.models ? (
             <table className="mt-3 w-full text-left">
-              <thead className="border-b border-slate-200 text-[11px] uppercase text-slate-500">
+              <thead className="border-b border-slate-800 text-[11px] uppercase text-slate-400">
                 <tr>
                   <th className="py-2">Model</th>
                   <th className="py-2 text-right">Val MAE (mm)</th>
@@ -390,9 +390,9 @@ export function ModelsPage() {
                   <th className="py-2 text-right">Test RMSE (mm)</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 tabular-nums">
+              <tbody className="divide-y divide-slate-800/80 tabular-nums">
                 {Object.entries(reg.models).map(([name, st]) => (
-                  <tr key={name} className={name === reg.selected_model ? "bg-blue-50/70 font-semibold" : ""}>
+                  <tr key={name} className={name === reg.selected_model ? "bg-sky-950/50 font-semibold" : ""}>
                     <td className="py-2">{name}</td>
                     <td className="py-2 text-right">{st.val_mae_mm?.toFixed(3) ?? "—"}</td>
                     <td className="py-2 text-right">{st.mae_mm?.toFixed(3) ?? "—"}</td>
@@ -404,9 +404,9 @@ export function ModelsPage() {
           ) : null}
 
           {qr && qr.policy_capture_rate !== undefined ? (
-            <div className="mt-4 rounded-lg border border-slate-200 bg-[#F3F6FA] p-3">
-              <div className="font-semibold text-slate-800">Priority Queue Replay (K={qr.capacity_k})</div>
-              <div className="mt-1 flex items-center justify-between text-[11px] text-slate-600">
+            <div className="mt-4 rounded-lg border border-slate-800 bg-[#070B14] p-3">
+              <div className="font-semibold text-slate-200">Priority Queue Replay (K={qr.capacity_k})</div>
+              <div className="mt-1 flex items-center justify-between text-[11px] text-slate-400">
                 <span>Policy capture: {(qr.policy_capture_rate * 100).toFixed(1)}%</span>
                 <span>Severity-only: {((qr.severity_only_capture_rate || 0) * 100).toFixed(1)}%</span>
               </div>
@@ -418,32 +418,32 @@ export function ModelsPage() {
       {/* Unit VI Curves */}
       {cls.learning_curve && cls.validation_curve ? (
         <div className="grid gap-4 lg:grid-cols-2">
-          <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-            <h2 className="text-sm font-bold text-slate-900">Syllabus Unit VI — Learning Curve</h2>
+          <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm">
+            <h2 className="text-sm font-bold text-slate-100">Syllabus Unit VI — Learning Curve</h2>
             <div className="mt-2 h-52 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={cls.learning_curve}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
                   <XAxis dataKey="train_rows" tick={{ fontSize: 10 }} />
                   <YAxis domain={[0.4, 1.02]} tick={{ fontSize: 10 }} />
                   <Tooltip />
-                  <Line type="monotone" dataKey="train_macro_f1" name="Train Macro F1" stroke="#101D30" strokeWidth={2} isAnimationActive={false} />
-                  <Line type="monotone" dataKey="test_macro_f1" name="Test Macro F1" stroke="#2376E8" strokeWidth={2} isAnimationActive={false} />
+                  <Line type="monotone" dataKey="train_macro_f1" name="Train Macro F1" stroke="#38BDF8" strokeWidth={2} isAnimationActive={false} />
+                  <Line type="monotone" dataKey="test_macro_f1" name="Test Macro F1" stroke="#0D9488" strokeWidth={2} isAnimationActive={false} />
                 </LineChart>
               </ResponsiveContainer>
             </div>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-            <h2 className="text-sm font-bold text-slate-900">Syllabus Unit VI — Validation Curve (max_depth)</h2>
+          <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm">
+            <h2 className="text-sm font-bold text-slate-100">Syllabus Unit VI — Validation Curve (max_depth)</h2>
             <div className="mt-2 h-52 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={cls.validation_curve}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
                   <XAxis dataKey="param_value" tick={{ fontSize: 10 }} />
                   <YAxis domain={[0.4, 1.02]} tick={{ fontSize: 10 }} />
                   <Tooltip />
-                  <Line type="monotone" dataKey="train_macro_f1" name="Train Macro F1" stroke="#101D30" strokeWidth={2} isAnimationActive={false} />
+                  <Line type="monotone" dataKey="train_macro_f1" name="Train Macro F1" stroke="#38BDF8" strokeWidth={2} isAnimationActive={false} />
                   <Line type="monotone" dataKey="val_macro_f1" name="CV Val Macro F1" stroke="#d97706" strokeWidth={2} isAnimationActive={false} />
                 </LineChart>
               </ResponsiveContainer>
@@ -453,8 +453,8 @@ export function ModelsPage() {
       ) : null}
 
       {/* EDA Diagnostics */}
-      <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-        <h2 className="text-sm font-bold text-slate-900">Syllabus Unit I — EDA Diagnostic Gallery</h2>
+      <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm">
+        <h2 className="text-sm font-bold text-slate-100">Syllabus Unit I — EDA Diagnostic Gallery</h2>
         <div className="mt-3 grid gap-4 sm:grid-cols-2">
           {[
             { file: "eda_class_distribution.png", title: "Class Distribution" },
@@ -462,12 +462,12 @@ export function ModelsPage() {
             { file: "eda_repeat_intervals.png", title: "Repeat-Visit Intervals" },
             { file: "eda_feature_correlations.png", title: "Feature Correlations" },
           ].map((plot) => (
-            <div key={plot.file} className="overflow-hidden rounded-lg border border-slate-200 bg-[#F3F6FA] p-2">
-              <div className="mb-1 text-xs font-semibold text-slate-700">{plot.title}</div>
+            <div key={plot.file} className="overflow-hidden rounded-lg border border-slate-800 bg-[#070B14] p-2">
+              <div className="mb-1 text-xs font-semibold text-slate-300">{plot.title}</div>
               <img
                 src={`/api/v1/models/active/eda/${plot.file}`}
                 alt={plot.title}
-                className="w-full rounded bg-white object-contain"
+                className="w-full rounded bg-[#0D1424] object-contain"
               />
             </div>
           ))}
@@ -476,47 +476,47 @@ export function ModelsPage() {
 
       {/* Provided Multi-Class Railway Defect Vision Dataset Analysis */}
       {visionQuery.data?.dataset_report?.available ? (
-        <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+        <div className="space-y-4 rounded-xl border border-slate-800 bg-[#0D1424] p-5 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-3">
             <div>
-              <h2 className="text-sm font-bold text-slate-900">
+              <h2 className="text-sm font-bold text-slate-100">
                 Provided Multi-Class Railway Track Defect Vision Dataset &amp; Evaluation
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-400">
                 {visionQuery.data.dataset_report.dataset_path} · {visionQuery.data.dataset_report.image_resolution} imagery
               </p>
             </div>
             {visionQuery.data.version_tag ? (
-              <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">
+              <span className="rounded-full border border-emerald-500/35 bg-emerald-950/45 px-3 py-1 text-xs font-semibold text-emerald-300">
                 {visionQuery.data.selected_model} ({visionQuery.data.version_tag})
               </span>
             ) : null}
           </div>
 
           <div className="grid gap-3 sm:grid-cols-4 text-xs">
-            <div className="rounded-lg border border-slate-200 bg-[#F3F6FA] p-3">
-              <div className="text-slate-500">Total Images / Boxes</div>
-              <div className="mt-1 text-lg font-bold tabular-nums text-slate-900">
+            <div className="rounded-lg border border-slate-800 bg-[#070B14] p-3">
+              <div className="text-slate-400">Total Images / Boxes</div>
+              <div className="mt-1 text-lg font-bold tabular-nums text-slate-100">
                 {visionQuery.data.dataset_report.total_images} / {visionQuery.data.dataset_report.total_boxes}
               </div>
             </div>
-            <div className="rounded-lg border border-slate-200 bg-[#F3F6FA] p-3">
-              <div className="text-slate-500">Held-Out Test Accuracy</div>
-              <div className="mt-1 text-lg font-bold tabular-nums text-[#2376E8]">
+            <div className="rounded-lg border border-slate-800 bg-[#070B14] p-3">
+              <div className="text-slate-400">Held-Out Test Accuracy</div>
+              <div className="mt-1 text-lg font-bold tabular-nums text-[#14B8A6]">
                 {visionQuery.data.test_accuracy !== undefined
                   ? `${(visionQuery.data.test_accuracy * 100).toFixed(1)}%`
                   : "—"}
               </div>
             </div>
-            <div className="rounded-lg border border-slate-200 bg-[#F3F6FA] p-3">
-              <div className="text-slate-500">Test Macro-F1</div>
-              <div className="mt-1 text-lg font-bold tabular-nums text-slate-900">
+            <div className="rounded-lg border border-slate-800 bg-[#070B14] p-3">
+              <div className="text-slate-400">Test Macro-F1</div>
+              <div className="mt-1 text-lg font-bold tabular-nums text-slate-100">
                 {visionQuery.data.test_macro_f1?.toFixed(4) ?? "—"}
               </div>
             </div>
-            <div className="rounded-lg border border-slate-200 bg-[#F3F6FA] p-3">
-              <div className="text-slate-500">Critical-Severity Recall</div>
-              <div className="mt-1 text-lg font-bold tabular-nums text-red-700">
+            <div className="rounded-lg border border-slate-800 bg-[#070B14] p-3">
+              <div className="text-slate-400">Critical-Severity Recall</div>
+              <div className="mt-1 text-lg font-bold tabular-nums text-red-400">
                 {visionQuery.data.critical_severity_recall !== undefined
                   ? `${(visionQuery.data.critical_severity_recall * 100).toFixed(1)}%`
                   : "—"}
@@ -532,18 +532,18 @@ export function ModelsPage() {
                   layout="vertical"
                   margin={{ top: 5, right: 20, left: 40, bottom: 5 }}
                 >
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
                   <XAxis type="number" tick={{ fontSize: 10 }} />
                   <YAxis type="category" dataKey="name" width={200} tick={{ fontSize: 10 }} />
                   <Tooltip />
-                  <Bar dataKey="total_boxes" name="Total Bounding Boxes" fill="#2376E8" radius={[0, 4, 4, 0]} isAnimationActive={false} />
+                  <Bar dataKey="total_boxes" name="Total Bounding Boxes" fill="#0D9488" radius={[0, 4, 4, 0]} isAnimationActive={false} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
           ) : null}
 
           {visionQuery.data.dataset_report.data_quality_notes ? (
-            <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
+            <div className="rounded-lg border border-amber-500/35 bg-amber-950/45 p-3 text-xs text-amber-300">
               <div className="font-semibold">Dataset Audit Findings</div>
               <ul className="mt-1 list-disc space-y-0.5 pl-4">
                 {visionQuery.data.dataset_report.data_quality_notes.map((n, i) => (

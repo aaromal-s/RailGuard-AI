@@ -212,20 +212,20 @@ export function SegmentDetailPage() {
   return (
     <div className="space-y-5">
       {/* Segment Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm">
         <div className="flex items-center gap-3">
           <Link
             to={`/app/network${buildQueryString()}`}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-[#F3F6FA] px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
+            className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-[#070B14] px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:bg-slate-800/80"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Track Segments</span>
           </Link>
           <div>
-            <h1 className="font-mono text-xl font-bold tracking-tight text-slate-900">
+            <h1 className="font-mono text-xl font-bold tracking-tight text-slate-100">
               {segment.segment_code}
             </h1>
-            <p className="text-xs text-slate-600 tabular-nums">
+            <p className="text-xs text-slate-400 tabular-nums">
               {segment.corridor_code} · Track {segment.track_code} · Chainage{" "}
               {formatChainage(segment.start_chainage_m, segment.end_chainage_m)} · {segment.track_type} · Exposure{" "}
               {segment.traffic_exposure_value ?? "—"} {segment.traffic_exposure_unit || ""}
@@ -241,40 +241,40 @@ export function SegmentDetailPage() {
 
       {/* Top Row: Severity Prediction, Adaptive Baseline & Uncertainty, Inspector Review */}
       <div className="grid gap-4 lg:grid-cols-3">
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
             Severity Prediction &amp; Confidence
           </div>
           <div className="mt-2 flex items-center gap-2">
             <SeverityBadge grade={latest.effective_grade} />
             {latest.verified_grade && latest.verified_grade !== latest.predicted_grade ? (
-              <span className="text-xs text-slate-500">
+              <span className="text-xs text-slate-400">
                 (Model predicted: <strong>{latest.predicted_grade}</strong>)
               </span>
             ) : null}
           </div>
           <dl className="mt-3 space-y-1.5 text-xs">
             <div className="flex justify-between">
-              <dt className="text-slate-500">Model confidence (top prob)</dt>
-              <dd className="font-bold tabular-nums text-slate-900">
+              <dt className="text-slate-400">Model confidence (top prob)</dt>
+              <dd className="font-bold tabular-nums text-slate-100">
                 {(uncertainty.modelConfidence * 100).toFixed(1)}%
               </dd>
             </div>
             <div className="flex justify-between">
-              <dt className="text-slate-500">Engineering certainty</dt>
-              <dd className="font-semibold text-slate-800">{uncertainty.engineeringCertainty}</dd>
+              <dt className="text-slate-400">Engineering certainty</dt>
+              <dd className="font-semibold text-slate-200">{uncertainty.engineeringCertainty}</dd>
             </div>
             <div className="flex justify-between">
-              <dt className="text-slate-500">Sensor reliability</dt>
-              <dd className="font-medium text-slate-800">{uncertainty.sensorReliability}</dd>
+              <dt className="text-slate-400">Sensor reliability</dt>
+              <dd className="font-medium text-slate-200">{uncertainty.sensorReliability}</dd>
             </div>
             <div className="flex justify-between">
-              <dt className="text-slate-500">Model version</dt>
-              <dd className="font-mono font-semibold text-slate-800">{latest.model_version_tag || "—"}</dd>
+              <dt className="text-slate-400">Model version</dt>
+              <dd className="font-mono font-semibold text-slate-200">{latest.model_version_tag || "—"}</dd>
             </div>
           </dl>
           {Object.keys(latest.class_probabilities || {}).length > 0 ? (
-            <div className="mt-3 space-y-1 border-t border-slate-100 pt-2">
+            <div className="mt-3 space-y-1 border-t border-slate-800/80 pt-2">
               {["High", "Moderate", "Low", "Normal"].map((cls) => {
                 const p = latest.class_probabilities[cls] ?? 0;
                 const barColor =
@@ -285,11 +285,11 @@ export function SegmentDetailPage() {
                     : "bg-emerald-600";
                 return (
                   <div key={cls} className="flex items-center gap-2 text-[11px]">
-                    <span className="w-16 text-slate-600">{cls}</span>
-                    <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-100">
+                    <span className="w-16 text-slate-400">{cls}</span>
+                    <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-800/80">
                       <div className={`h-full rounded-full ${barColor}`} style={{ width: `${Math.round(p * 100)}%` }} />
                     </div>
-                    <span className="w-9 text-right tabular-nums text-slate-700">{(p * 100).toFixed(0)}%</span>
+                    <span className="w-9 text-right tabular-nums text-slate-300">{(p * 100).toFixed(0)}%</span>
                   </div>
                 );
               })}
@@ -297,39 +297,39 @@ export function SegmentDetailPage() {
           ) : null}
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
             Adaptive Baseline &amp; 30-Day Horizon
           </div>
-          <div className="mt-2 grid grid-cols-3 gap-2 rounded-lg bg-[#F3F6FA] p-2.5 text-xs">
+          <div className="mt-2 grid grid-cols-3 gap-2 rounded-lg bg-[#070B14] p-2.5 text-xs">
             <div>
-              <div className="text-[10px] text-slate-500">Baseline</div>
-              <div className="text-sm font-bold tabular-nums text-slate-900">
+              <div className="text-[10px] text-slate-400">Baseline</div>
+              <div className="text-sm font-bold tabular-nums text-slate-100">
                 {baseline.baselineMm.toFixed(1)} mm
               </div>
             </div>
             <div>
-              <div className="text-[10px] text-slate-500">Latest</div>
-              <div className="text-sm font-bold tabular-nums text-slate-900">
+              <div className="text-[10px] text-slate-400">Latest</div>
+              <div className="text-sm font-bold tabular-nums text-slate-100">
                 {formatMm(latest.observed_longitudinal_mm)}
               </div>
             </div>
             <div>
-              <div className="text-[10px] text-slate-500">30d Forecast</div>
-              <div className="text-sm font-bold tabular-nums text-[#2376E8]">
+              <div className="text-[10px] text-slate-400">30d Forecast</div>
+              <div className="text-sm font-bold tabular-nums text-[#14B8A6]">
                 {formatMm(latest.forecast_longitudinal_mm)}
               </div>
             </div>
           </div>
-          <div className="mt-2.5 rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-xs">
-            <div className="font-semibold text-slate-800">
+          <div className="mt-2.5 rounded-lg border border-slate-800 bg-slate-900/70 p-2.5 text-xs">
+            <div className="font-semibold text-slate-200">
               {baseline.statusLabel} ({baseline.deviationFromBaselineMm >= 0 ? "+" : ""}
               {baseline.deviationFromBaselineMm.toFixed(2)} mm vs {segment.track_type} baseline)
             </div>
-            <p className="mt-1 text-[11px] text-slate-600">{latest.forecast_status_reason}</p>
+            <p className="mt-1 text-[11px] text-slate-400">{latest.forecast_status_reason}</p>
           </div>
           {uncertainty.uncertaintyWarnings.length > 0 ? (
-            <div className="mt-2.5 space-y-1 rounded-lg border border-amber-200 bg-amber-50 p-2.5 text-[11px] text-amber-900">
+            <div className="mt-2.5 space-y-1 rounded-lg border border-amber-500/35 bg-amber-950/45 p-2.5 text-[11px] text-amber-300">
               <div className="flex items-center gap-1 font-semibold">
                 <ShieldAlert className="h-3.5 w-3.5" />
                 <span>Engineering Uncertainty Warnings</span>
@@ -346,42 +346,42 @@ export function SegmentDetailPage() {
                 value={reinspReason}
                 onChange={(e) => setReinspReason(e.target.value)}
                 placeholder="Reason for reinspection..."
-                className="flex-1 rounded-md border border-slate-300 px-2 py-1 text-xs"
+                className="flex-1 rounded-md border border-slate-700 px-2 py-1 text-xs"
               />
               <button
                 type="button"
                 onClick={() => reinspectionMutation.mutate()}
                 disabled={reinspectionMutation.isPending}
-                className="inline-flex items-center gap-1 rounded-md bg-[#101D30] px-2.5 py-1 text-xs font-medium text-white"
+                className="inline-flex items-center gap-1 rounded-md bg-slate-800 border border-slate-700 px-2.5 py-1 text-xs font-medium text-white"
               >
                 <RefreshCw className="h-3 w-3" />
                 <span>Request Reinspection</span>
               </button>
             </div>
           ) : null}
-          {reinspMsg ? <p className="mt-1 text-[11px] text-emerald-700">{reinspMsg}</p> : null}
+          {reinspMsg ? <p className="mt-1 text-[11px] text-emerald-400">{reinspMsg}</p> : null}
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
             Priority &amp; Inspector Verification
           </div>
-          <p className="mt-2 rounded-lg bg-[#F3F6FA] p-2.5 text-xs text-slate-700">
+          <p className="mt-2 rounded-lg bg-[#070B14] p-2.5 text-xs text-slate-300">
             {latest.priority_reason || "Not yet prioritized."}
           </p>
-          <div className="mt-1.5 font-mono text-[11px] text-slate-500">
+          <div className="mt-1.5 font-mono text-[11px] text-slate-400">
             Policy: {latest.priority_policy_version || "—"}
           </div>
 
           {canReview && latest.inspection_id ? (
-            <form onSubmit={handleReviewSubmit} className="mt-3 space-y-2 border-t border-slate-100 pt-3">
-              <div className="text-xs font-semibold text-slate-800">Confirm or Correct Severity Grade</div>
+            <form onSubmit={handleReviewSubmit} className="mt-3 space-y-2 border-t border-slate-800/80 pt-3">
+              <div className="text-xs font-semibold text-slate-200">Confirm or Correct Severity Grade</div>
               <div className="flex items-center gap-2">
                 <select
                   aria-label="Verified severity grade"
                   value={reviewGrade}
                   onChange={(e) => setReviewGrade(e.target.value as SeverityGrade)}
-                  className="rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold"
+                  className="rounded-md border border-slate-700 bg-[#0D1424] px-2.5 py-1.5 text-xs font-semibold"
                 >
                   <option value="Normal">Normal</option>
                   <option value="Low">Low</option>
@@ -391,7 +391,7 @@ export function SegmentDetailPage() {
                 <button
                   type="submit"
                   disabled={reviewMutation.isPending}
-                  className="inline-flex items-center gap-1.5 rounded-md bg-[#2376E8] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#1b64ca] disabled:opacity-60"
+                  className="inline-flex items-center gap-1.5 rounded-md bg-[#0D9488] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0F766E] disabled:opacity-60"
                 >
                   <CheckCircle2 className="h-3.5 w-3.5" />
                   <span>{needsCorrectionReason ? "Submit Correction" : "Confirm Grade"}</span>
@@ -404,14 +404,14 @@ export function SegmentDetailPage() {
                   value={correctionReason}
                   onChange={(e) => setCorrectionReason(e.target.value)}
                   placeholder="Required: explain why you are overriding the model grade..."
-                  className="w-full rounded-md border border-amber-300 bg-amber-50/40 px-2.5 py-1.5 text-xs"
+                  className="w-full rounded-md border border-amber-500/35 bg-amber-950/45 px-2.5 py-1.5 text-xs"
                 />
               ) : null}
-              {reviewMsg ? <p className="text-xs font-medium text-emerald-700">{reviewMsg}</p> : null}
-              {reviewErr ? <p className="text-xs font-medium text-red-700">{reviewErr}</p> : null}
+              {reviewMsg ? <p className="text-xs font-medium text-emerald-400">{reviewMsg}</p> : null}
+              {reviewErr ? <p className="text-xs font-medium text-red-400">{reviewErr}</p> : null}
             </form>
           ) : (
-            <div className="mt-3 border-t border-slate-100 pt-2 text-[11px] text-slate-500">
+            <div className="mt-3 border-t border-slate-800/80 pt-2 text-[11px] text-slate-400">
               Grade verification is restricted to authorized Inspectors and Administrators.
             </div>
           )}
@@ -420,24 +420,24 @@ export function SegmentDetailPage() {
 
       {/* Historical Condition Graph */}
       {trajectoryData.length > 1 ? (
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-          <h2 className="text-sm font-bold text-slate-900">
+        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm">
+          <h2 className="text-sm font-bold text-slate-100">
             Historical Longitudinal-Level Graph &amp; Adaptive Baseline
           </h2>
-          <p className="mb-2 text-xs text-slate-500">
+          <p className="mb-2 text-xs text-slate-400">
             Observed longitudinal deviation (mm) against track baseline ({baseline.baselineMm.toFixed(1)} mm) and intervention threshold (15 mm).
           </p>
           <div className="h-60 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={trajectoryData} margin={{ top: 10, right: 20, bottom: 5, left: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
                 <XAxis dataKey="date" tick={{ fontSize: 10 }} />
                 <YAxis unit=" mm" tick={{ fontSize: 11 }} domain={[0, "auto"]} />
                 <Tooltip formatter={(v: unknown, name: string) => [`${Number(v).toFixed(2)} mm`, name]} />
                 <ReferenceLine y={15} stroke="#dc2626" strokeDasharray="4 4" label={{ value: "Critical (15mm)", fontSize: 10, fill: "#dc2626" }} />
                 <ReferenceLine y={baseline.baselineMm} stroke="#16a34a" strokeDasharray="4 4" label={{ value: "Adaptive Baseline", fontSize: 10, fill: "#15803d" }} />
-                <Line type="monotone" dataKey="observed" name="Observed Longitudinal" stroke="#101D30" strokeWidth={2.5} dot={{ r: 3 }} connectNulls={false} isAnimationActive={false} />
-                <Line type="monotone" dataKey="forecast" name="30d Forecast" stroke="#2376E8" strokeWidth={2.5} strokeDasharray="5 3" dot={{ r: 4 }} isAnimationActive={false} />
+                <Line type="monotone" dataKey="observed" name="Observed Longitudinal" stroke="#38BDF8" strokeWidth={2.5} dot={{ r: 3 }} connectNulls={false} isAnimationActive={false} />
+                <Line type="monotone" dataKey="forecast" name="30d Forecast" stroke="#0D9488" strokeWidth={2.5} strokeDasharray="5 3" dot={{ r: 4 }} isAnimationActive={false} />
               </LineChart>
             </ResponsiveContainer>
           </div>
@@ -446,51 +446,51 @@ export function SegmentDetailPage() {
 
       {/* Measurements + Local SHAP Drivers */}
       <div className="grid gap-4 lg:grid-cols-12">
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm lg:col-span-5">
-          <h2 className="text-sm font-bold text-slate-900">Inspection Measurements</h2>
+        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm lg:col-span-5">
+          <h2 className="text-sm font-bold text-slate-100">Inspection Measurements</h2>
           {latestInsp ? (
-            <dl className="mt-3 divide-y divide-slate-100 text-xs">
+            <dl className="mt-3 divide-y divide-slate-800/80 text-xs">
               <div className="flex justify-between py-2">
-                <dt className="text-slate-500">Longitudinal level abs max</dt>
-                <dd className="font-bold tabular-nums text-slate-900">
+                <dt className="text-slate-400">Longitudinal level abs max</dt>
+                <dd className="font-bold tabular-nums text-slate-100">
                   {formatMm(latestInsp.longitudinal_level_abs_max_mm)}
                 </dd>
               </div>
               <div className="flex justify-between py-2">
-                <dt className="text-slate-500">Alignment deviation</dt>
+                <dt className="text-slate-400">Alignment deviation</dt>
                 <dd className="tabular-nums">{formatMm(latestInsp.alignment_deviation_mm)}</dd>
               </div>
               <div className="flex justify-between py-2">
-                <dt className="text-slate-500">Gauge deviation</dt>
+                <dt className="text-slate-400">Gauge deviation</dt>
                 <dd className="tabular-nums">{formatMm(latestInsp.gauge_deviation_mm)}</dd>
               </div>
               <div className="flex justify-between py-2">
-                <dt className="text-slate-500">Cross level</dt>
+                <dt className="text-slate-400">Cross level</dt>
                 <dd className="tabular-nums">{formatMm(latestInsp.cross_level_mm)}</dd>
               </div>
               <div className="flex justify-between py-2">
-                <dt className="text-slate-500">
+                <dt className="text-slate-400">
                   Track twist {latestInsp.twist_base_m ? `(base ${latestInsp.twist_base_m} m)` : ""}
                 </dt>
                 <dd className="tabular-nums">{formatMm(latestInsp.twist_mm)}</dd>
               </div>
               <div className="flex justify-between py-2">
-                <dt className="text-slate-500">Source record</dt>
-                <dd className="font-mono text-[11px] text-slate-700">
+                <dt className="text-slate-400">Source record</dt>
+                <dd className="font-mono text-[11px] text-slate-300">
                   {latestInsp.source_system} / {latestInsp.source_record_id}
                 </dd>
               </div>
             </dl>
           ) : (
-            <p className="mt-2 text-xs text-slate-500">No inspection readings available.</p>
+            <p className="mt-2 text-xs text-slate-400">No inspection readings available.</p>
           )}
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm lg:col-span-7">
+        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm lg:col-span-7">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-sm font-bold text-slate-900">Local SHAP Drivers</h2>
+            <h2 className="text-sm font-bold text-slate-100">Local SHAP Drivers</h2>
             {shapData?.status === "available" ? (
-              <span className="rounded-full border border-slate-200 bg-[#F3F6FA] px-2.5 py-0.5 text-[11px] text-slate-600">
+              <span className="rounded-full border border-slate-800 bg-[#070B14] px-2.5 py-0.5 text-[11px] text-slate-400">
                 Explaining class <strong>{shapData.target_class}</strong> ({shapData.output_type} · {shapData.estimator})
               </span>
             ) : null}
@@ -503,22 +503,22 @@ export function SegmentDetailPage() {
                 const halfPct = Math.min(100, Math.round((Math.abs(d.contribution) / maxAbsShap) * 100));
                 return (
                   <div key={d.feature} className="grid grid-cols-12 items-center gap-2 text-xs">
-                    <div className="col-span-5 truncate font-medium text-slate-700" title={d.label}>
+                    <div className="col-span-5 truncate font-medium text-slate-300" title={d.label}>
                       {d.label}
                     </div>
-                    <div className="col-span-2 text-right font-mono text-[11px] tabular-nums text-slate-500">
+                    <div className="col-span-2 text-right font-mono text-[11px] tabular-nums text-slate-400">
                       {typeof d.value === "number" ? d.value.toFixed(2) : String(d.value)}
                     </div>
                     <div className="col-span-3 flex items-center">
-                      <div className="flex h-2.5 w-1/2 justify-end overflow-hidden rounded-l bg-slate-100">
-                        {!pos ? <div className="h-full bg-[#2376E8]" style={{ width: `${Math.max(8, halfPct)}%` }} /> : null}
+                      <div className="flex h-2.5 w-1/2 justify-end overflow-hidden rounded-l bg-slate-800/80">
+                        {!pos ? <div className="h-full bg-[#0D9488]" style={{ width: `${Math.max(8, halfPct)}%` }} /> : null}
                       </div>
                       <div className="h-4 w-px bg-slate-400" />
-                      <div className="flex h-2.5 w-1/2 justify-start overflow-hidden rounded-r bg-slate-100">
+                      <div className="flex h-2.5 w-1/2 justify-start overflow-hidden rounded-r bg-slate-800/80">
                         {pos ? <div className="h-full bg-red-600" style={{ width: `${Math.max(8, halfPct)}%` }} /> : null}
                       </div>
                     </div>
-                    <div className={`col-span-2 text-right font-mono text-[11px] font-bold tabular-nums ${pos ? "text-red-700" : "text-[#2376E8]"}`}>
+                    <div className={`col-span-2 text-right font-mono text-[11px] font-bold tabular-nums ${pos ? "text-red-400" : "text-[#14B8A6]"}`}>
                       {pos ? "+" : ""}
                       {d.contribution.toFixed(3)}
                     </div>
@@ -527,8 +527,8 @@ export function SegmentDetailPage() {
               })}
             </div>
           ) : (
-            <div className="mt-3 flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs text-slate-600">
-              <AlertCircle className="h-4 w-4 text-slate-500" />
+            <div className="mt-3 flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-900/70 p-3 text-xs text-slate-400">
+              <AlertCircle className="h-4 w-4 text-slate-400" />
               <span>{shapData?.reason || "SHAP explanation unavailable for this assessment."}</span>
             </div>
           )}
@@ -537,54 +537,54 @@ export function SegmentDetailPage() {
 
       {/* Maintenance History & Coverage */}
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-          <h2 className="text-sm font-bold text-slate-900">Maintenance History</h2>
+        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm">
+          <h2 className="text-sm font-bold text-slate-100">Maintenance History</h2>
           {maintenance_events.length === 0 ? (
-            <p className="mt-2 text-xs text-slate-500">No recorded maintenance interventions on this segment.</p>
+            <p className="mt-2 text-xs text-slate-400">No recorded maintenance interventions on this segment.</p>
           ) : (
-            <ul className="mt-2 divide-y divide-slate-100 text-xs">
+            <ul className="mt-2 divide-y divide-slate-800/80 text-xs">
               {maintenance_events.map((ev) => (
                 <li key={ev.id} className="py-2">
-                  <div className="flex items-center justify-between font-medium text-slate-900">
+                  <div className="flex items-center justify-between font-medium text-slate-100">
                     <span>{ev.activity_type}</span>
-                    <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${ev.geometry_changed ? "bg-amber-100 text-amber-900" : "bg-slate-100 text-slate-700"}`}>
+                    <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${ev.geometry_changed ? "border border-amber-500/35 bg-amber-950/60 text-amber-300" : "bg-slate-800/80 text-slate-300"}`}>
                       {ev.geometry_changed ? "Geometry Changed" : "Non-geometry"}
                     </span>
                   </div>
-                  <div className="mt-0.5 text-[11px] text-slate-500 tabular-nums">
+                  <div className="mt-0.5 text-[11px] text-slate-400 tabular-nums">
                     Completed: {formatUtcDate(ev.completed_at, true)}
                     {ev.work_order_id ? ` · Work Order #${ev.work_order_id}` : ""}
                   </div>
-                  {ev.notes ? <p className="mt-1 text-[11px] text-slate-600">{ev.notes}</p> : null}
+                  {ev.notes ? <p className="mt-1 text-[11px] text-slate-400">{ev.notes}</p> : null}
                 </li>
               ))}
             </ul>
           )}
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-          <h2 className="text-sm font-bold text-slate-900">Coverage &amp; Open Work Orders</h2>
+        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm">
+          <h2 className="text-sm font-bold text-slate-100">Coverage &amp; Open Work Orders</h2>
           <div className="mt-2 space-y-1.5 text-xs">
             {maintenance_coverages.map((c) => (
-              <div key={c.id} className="rounded-lg border border-slate-200 bg-[#F3F6FA] px-3 py-2">
-                <div className="font-medium tabular-nums text-slate-800">
+              <div key={c.id} className="rounded-lg border border-slate-800 bg-[#070B14] px-3 py-2">
+                <div className="font-medium tabular-nums text-slate-200">
                   Covered: {formatUtcDate(c.covered_from)} → {formatUtcDate(c.covered_to)}
                 </div>
-                <div className="text-[11px] text-slate-500">
+                <div className="text-[11px] text-slate-400">
                   Known from {formatUtcDate(c.known_from)} · {c.source_note || "CMMS"}
                 </div>
               </div>
             ))}
           </div>
           {open_work_orders.length > 0 ? (
-            <div className="mt-3 border-t border-slate-100 pt-2">
-              <div className="text-[11px] font-semibold text-slate-500">Open Work Orders</div>
+            <div className="mt-3 border-t border-slate-800/80 pt-2">
+              <div className="text-[11px] font-semibold text-slate-400">Open Work Orders</div>
               <div className="mt-1 space-y-1">
                 {open_work_orders.map((wo) => (
                   <Link
                     key={wo.id}
                     to={`/app/maintenance/work-orders/${wo.id}${buildQueryString()}`}
-                    className="flex items-center justify-between rounded-lg border border-blue-200 bg-blue-50/50 px-2.5 py-1.5 text-xs text-[#2376E8]"
+                    className="flex items-center justify-between rounded-lg border border-sky-500/35 bg-sky-950/50 px-2.5 py-1.5 text-xs text-[#14B8A6]"
                   >
                     <span>
                       #{wo.id} {wo.title}
@@ -599,26 +599,26 @@ export function SegmentDetailPage() {
       </div>
 
       {/* Inspection History */}
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-        <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
-          <h2 className="text-sm font-bold text-slate-900">Inspection &amp; Review History (UTC)</h2>
+      <div className="overflow-hidden rounded-xl border border-slate-800 bg-[#0D1424] shadow-sm">
+        <div className="flex items-center justify-between border-b border-slate-800 px-4 py-3">
+          <h2 className="text-sm font-bold text-slate-100">Inspection &amp; Review History (UTC)</h2>
           <div className="flex items-center gap-2 text-xs">
             <button
               type="button"
               disabled={historyPage <= 1}
               onClick={() => setHistoryPage((p) => Math.max(1, p - 1))}
-              className="rounded border border-slate-300 px-2 py-1 disabled:opacity-40"
+              className="rounded border border-slate-700 px-2 py-1 disabled:opacity-40"
             >
               Prev
             </button>
-            <span className="tabular-nums text-slate-600">
+            <span className="tabular-nums text-slate-400">
               Page {historyPage} of {Math.max(1, Math.ceil((historyQuery.data?.total || 0) / 10))}
             </span>
             <button
               type="button"
               disabled={historyPage * 10 >= (historyQuery.data?.total || 0)}
               onClick={() => setHistoryPage((p) => p + 1)}
-              className="rounded border border-slate-300 px-2 py-1 disabled:opacity-40"
+              className="rounded border border-slate-700 px-2 py-1 disabled:opacity-40"
             >
               Next
             </button>
@@ -626,7 +626,7 @@ export function SegmentDetailPage() {
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-slate-200 bg-[#F3F6FA] text-[11px] font-semibold uppercase tracking-wider text-slate-600">
+            <thead className="border-b border-slate-800 bg-[#070B14] text-[11px] font-semibold uppercase tracking-wider text-slate-400">
               <tr>
                 <th className="px-4 py-2">Observed (UTC)</th>
                 <th className="px-3 py-2">Source ID</th>
@@ -638,12 +638,12 @@ export function SegmentDetailPage() {
                 <th className="px-3 py-2">Verified</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-slate-800/80">
               {(historyQuery.data?.items || []).map((item) => (
-                <tr key={item.inspection_id} className="hover:bg-slate-50">
+                <tr key={item.inspection_id} className="hover:bg-slate-900/70">
                   <td className="px-4 py-2 tabular-nums">{formatUtcDate(item.observed_at, true)}</td>
-                  <td className="px-3 py-2 font-mono text-[11px] text-slate-700">{item.source_record_id}</td>
-                  <td className="px-3 py-2 text-slate-600">{item.measurement_basis}</td>
+                  <td className="px-3 py-2 font-mono text-[11px] text-slate-300">{item.source_record_id}</td>
+                  <td className="px-3 py-2 text-slate-400">{item.measurement_basis}</td>
                   <td className="px-3 py-2 text-right font-semibold tabular-nums">
                     {formatMm(item.longitudinal_level_abs_max_mm)}
                   </td>
@@ -657,7 +657,7 @@ export function SegmentDetailPage() {
                       <div className="space-y-0.5">
                         <SeverityBadge grade={item.verified_grade} />
                         {item.reviews[0]?.correction_reason ? (
-                          <div className="text-[10px] text-slate-500">{item.reviews[0].correction_reason}</div>
+                          <div className="text-[10px] text-slate-400">{item.reviews[0].correction_reason}</div>
                         ) : null}
                       </div>
                     ) : (

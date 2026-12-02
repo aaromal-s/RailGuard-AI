@@ -43,6 +43,10 @@ export function MaintenanceQueuePage() {
   const [forecastStatus, setForecastStatus] = useState(searchParams.get("forecast_status") || "");
   const [inspectedAfter, setInspectedAfter] = useState("");
   const [actionError, setActionError] = useState<string | null>(null);
+  const [denseRows, setDenseRows] = useState(false);
+  const [checkedIds, setCheckedIds] = useState<number[]>([]);
+  const [bulkStatusMsg, setBulkStatusMsg] = useState<string | null>(null);
+  const [bulkBusy, setBulkBusy] = useState(false);
 
   const qs = buildQueryString({
     severity: severity || undefined,
@@ -94,19 +98,37 @@ export function MaintenanceQueuePage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-slate-900">Maintenance Priority Queue</h1>
-          <p className="mt-0.5 text-xs text-slate-600">
+          <h1 className="text-xl font-bold tracking-tight text-slate-100">Maintenance Priority Queue</h1>
+          <p className="mt-0.5 text-xs text-slate-400">
             Displays condition-risk priority separately from verification priority, ordered by severity, 30-day deterioration, and traffic exposure.
           </p>
         </div>
-        <span className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold tabular-nums text-slate-700 shadow-sm">
-          {rows.length} ranked segments
-        </span>
+        <div className="flex items-center gap-2">
+          <div className="inline-flex rounded-lg border border-slate-800 bg-[#0D1424] p-0.5 text-xs">
+            <button
+              type="button"
+              onClick={() => setDenseRows(false)}
+              className={`rounded-md px-2 py-1 font-medium ${!denseRows ? "bg-[#0D9488] text-white" : "text-slate-400"}`}
+            >
+              Comfortable
+            </button>
+            <button
+              type="button"
+              onClick={() => setDenseRows(true)}
+              className={`rounded-md px-2 py-1 font-medium ${denseRows ? "bg-[#0D9488] text-white" : "text-slate-400"}`}
+            >
+              Compact
+            </button>
+          </div>
+          <span className="rounded-full border border-slate-800 bg-[#0D1424] px-3 py-1 text-xs font-semibold tabular-nums text-slate-300 shadow-sm">
+            {rows.length} ranked segments
+          </span>
+        </div>
       </div>
 
       {/* Filters */}
-      <div className="grid gap-3 rounded-xl border border-slate-200 bg-white p-4 text-xs shadow-sm sm:grid-cols-2 lg:grid-cols-4">
-        <label className="font-medium text-slate-700">
+      <div className="grid gap-3 rounded-xl border border-slate-800 bg-[#0D1424] p-4 text-xs shadow-sm sm:grid-cols-2 lg:grid-cols-4">
+        <label className="font-medium text-slate-300">
           Severity
           <select
             value={severity}
@@ -114,7 +136,7 @@ export function MaintenanceQueuePage() {
               setSeverity(e.target.value);
               updateFilterParam("severity", e.target.value);
             }}
-            className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+            className="mt-1 w-full rounded-lg border border-slate-700 bg-[#0D1424] px-2.5 py-1.5 text-xs"
           >
             <option value="">All grades</option>
             <option value="High">High</option>
@@ -124,7 +146,7 @@ export function MaintenanceQueuePage() {
           </select>
         </label>
 
-        <label className="font-medium text-slate-700">
+        <label className="font-medium text-slate-300">
           Forecast Status
           <select
             value={forecastStatus}
@@ -132,7 +154,7 @@ export function MaintenanceQueuePage() {
               setForecastStatus(e.target.value);
               updateFilterParam("forecast_status", e.target.value);
             }}
-            className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+            className="mt-1 w-full rounded-lg border border-slate-700 bg-[#0D1424] px-2.5 py-1.5 text-xs"
           >
             <option value="">All statuses</option>
             <option value="fresh">Fresh (30d)</option>
@@ -141,18 +163,18 @@ export function MaintenanceQueuePage() {
           </select>
         </label>
 
-        <label className="font-medium text-slate-700">
+        <label className="font-medium text-slate-300">
           Observed On/After (UTC)
           <input
             type="date"
             value={inspectedAfter}
             onChange={(e) => setInspectedAfter(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs tabular-nums"
+            className="mt-1 w-full rounded-lg border border-slate-700 px-2.5 py-1.5 text-xs tabular-nums"
           />
         </label>
 
         <div className="flex items-end pb-1.5">
-          <label className="inline-flex cursor-pointer items-center gap-2 font-medium text-slate-700">
+          <label className="inline-flex cursor-pointer items-center gap-2 font-medium text-slate-300">
             <input
               type="checkbox"
               checked={awaitingReview}
@@ -160,7 +182,7 @@ export function MaintenanceQueuePage() {
                 setAwaitingReview(e.target.checked);
                 updateFilterParam("awaiting_review", e.target.checked ? "true" : "");
               }}
-              className="rounded border-slate-300 text-[#2376E8]"
+              className="rounded border-slate-700 text-[#14B8A6]"
             />
             <span>Awaiting inspector review only</span>
           </label>
@@ -173,11 +195,83 @@ export function MaintenanceQueuePage() {
         <ErrorState message={(queueQuery.error as Error).message} onRetry={() => queueQuery.refetch()} />
       ) : null}
 
+      {checkedIds.length > 0 || bulkStatusMsg ? (
+        <div className="liquid-glass animate-fade-up flex flex-wrap items-center justify-between gap-2 rounded-2xl px-4 py-2.5 text-xs">
+          <div className="flex items-center gap-2 font-semibold text-slate-200">
+            {checkedIds.length > 0 ? <span>{checkedIds.length} queued segment(s) selected</span> : null}
+            {bulkStatusMsg ? <span className="text-emerald-400">{bulkStatusMsg}</span> : null}
+          </div>
+          <div className="flex items-center gap-2">
+            {checkedIds.length > 0 && canManageWorkOrders ? (
+              <button
+                type="button"
+                disabled={bulkBusy}
+                onClick={async () => {
+                  const targets = rows.filter(
+                    (item) => checkedIds.includes(item.segment_id) && !item.open_work_order_id
+                  );
+                  if (targets.length === 0) {
+                    setBulkStatusMsg("Selected segments already have open work orders.");
+                    return;
+                  }
+                  setBulkBusy(true);
+                  let created = 0;
+                  for (const item of targets) {
+                    try {
+                      await apiRequest<WorkOrder>("/work-orders", {
+                        method: "POST",
+                        body: JSON.stringify({
+                          segment_id: item.segment_id,
+                          title: `Corrective Geometry Maintenance — ${item.segment_code}`,
+                          description: item.priority_reason,
+                        }),
+                      });
+                      created += 1;
+                    } catch {
+                      // continue remaining items
+                    }
+                  }
+                  setBulkBusy(false);
+                  setCheckedIds([]);
+                  setBulkStatusMsg(`Created ${created} work order(s).`);
+                  queryClient.invalidateQueries({ queryKey: ["maintenance-queue"] });
+                  queryClient.invalidateQueries({ queryKey: ["work-orders"] });
+                }}
+                className="inline-flex items-center gap-1 rounded-lg bg-[#0D9488] px-3 py-1.5 font-semibold text-white hover:bg-[#0F766E] disabled:opacity-50"
+              >
+                <Wrench className="h-3.5 w-3.5" />
+                <span>{bulkBusy ? "Dispatching..." : "Bulk Create Work Orders"}</span>
+              </button>
+            ) : null}
+            {checkedIds.length > 0 ? (
+              <button
+                type="button"
+                onClick={() => setCheckedIds([])}
+                className="text-slate-400 hover:text-slate-100"
+              >
+                Clear
+              </button>
+            ) : null}
+          </div>
+        </div>
+      ) : null}
+
       {queueQuery.data ? (
-        <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
+        <div className="max-h-[560px] overflow-auto rounded-2xl border border-slate-800 bg-[#0D1424] shadow-sm">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-slate-200 bg-[#F3F6FA] text-[11px] font-semibold uppercase tracking-wider text-slate-600">
+            <thead className="sticky top-0 z-10 border-b border-slate-800 bg-[#070B14] text-[11px] font-semibold uppercase tracking-wider text-slate-400 shadow-sm">
               <tr>
+                <th className="w-8 px-3 py-2.5">
+                  <input
+                    type="checkbox"
+                    aria-label="Select all queued segments"
+                    checked={rows.length > 0 && checkedIds.length === rows.length}
+                    onChange={(e) =>
+                      setCheckedIds(e.target.checked ? rows.map((r) => r.segment_id) : [])
+                    }
+                    className="rounded border-slate-700 text-[#14B8A6]"
+                  />
+                </th>
                 <th className="px-3 py-2.5">Rank</th>
                 <th className="px-3 py-2.5">Segment ID</th>
                 <th className="px-3 py-2.5">Condition Risk</th>
@@ -187,37 +281,54 @@ export function MaintenanceQueuePage() {
                 <th className="px-3 py-2.5">Recommended Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-slate-800/80">
               {rows.map((item, idx) => {
                 const condPriority = deriveConditionRiskPriority(item.effective_grade, item.forecasted_change_mm);
                 const verPriority = deriveVerificationPriority(item.verification_status, item.effective_grade);
+                const padY = denseRows ? "py-1.5" : "py-2.5";
+                const isChecked = checkedIds.includes(item.segment_id);
                 return (
-                  <tr key={item.segment_id} className="align-top hover:bg-slate-50">
-                    <td className="px-3 py-2.5 font-mono font-bold tabular-nums text-slate-600">#{idx + 1}</td>
-                    <td className="px-3 py-2.5">
+                  <tr key={item.segment_id} className="align-top hover:bg-slate-900/70">
+                    <td className={`px-3 ${padY}`}>
+                      <input
+                        type="checkbox"
+                        aria-label={`Select ${item.segment_code}`}
+                        checked={isChecked}
+                        onChange={(e) =>
+                          setCheckedIds((prev) =>
+                            e.target.checked
+                              ? [...prev, item.segment_id]
+                              : prev.filter((id) => id !== item.segment_id)
+                          )
+                        }
+                        className="rounded border-slate-700 text-[#14B8A6]"
+                      />
+                    </td>
+                    <td className={`px-3 ${padY} font-mono font-bold tabular-nums text-slate-400`}>#{idx + 1}</td>
+                    <td className={`px-3 ${padY}`}>
                       <Link
                         to={`/app/segments/${item.segment_id}${buildQueryString()}`}
-                        className="font-mono font-semibold text-[#2376E8] hover:underline"
+                        className="font-mono font-semibold text-[#14B8A6] hover:underline"
                       >
                         {item.segment_code}
                       </Link>
-                      <div className="text-[11px] tabular-nums text-slate-500">
+                      <div className="text-[11px] tabular-nums text-slate-400">
                         {formatChainage(item.start_chainage_m, item.end_chainage_m)} · {formatUtcDate(item.observed_at)}
                       </div>
                     </td>
-                    <td className="px-3 py-2.5">
+                    <td className={`px-3 ${padY}`}>
                       <div className="flex flex-col items-start gap-1">
                         <SeverityBadge grade={item.effective_grade} />
-                        <span className="text-[11px] font-medium text-slate-600">{condPriority}</span>
+                        <span className="text-[11px] font-medium text-slate-400">{condPriority}</span>
                       </div>
                     </td>
-                    <td className="px-3 py-2.5">
+                    <td className={`px-3 ${padY}`}>
                       <div className="flex flex-col items-start gap-1">
                         <VerificationBadge status={item.verification_status} />
-                        <span className="text-[11px] text-slate-600">{verPriority}</span>
+                        <span className="text-[11px] text-slate-400">{verPriority}</span>
                       </div>
                     </td>
-                    <td className="px-3 py-2.5 text-right">
+                    <td className={`px-3 ${padY} text-right`}>
                       <div className="font-semibold tabular-nums">
                         {formatMm(item.observed_longitudinal_mm)} → {formatMm(item.forecasted_change_mm, true)}
                       </div>
@@ -225,14 +336,14 @@ export function MaintenanceQueuePage() {
                         <ForecastStatusBadge status={item.forecast_status} />
                       </div>
                     </td>
-                    <td className="max-w-xs px-3 py-2.5 text-[11px] leading-relaxed text-slate-600">
+                    <td className={`max-w-xs px-3 ${padY} text-[11px] leading-relaxed text-slate-400`}>
                       {item.priority_reason}
                     </td>
-                    <td className="px-3 py-2.5">
+                    <td className={`px-3 ${padY}`}>
                       {item.open_work_order_id ? (
                         <Link
                           to={`/app/maintenance/work-orders/${item.open_work_order_id}${buildQueryString()}`}
-                          className="inline-flex items-center rounded-md border border-blue-200 bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-[#2376E8]"
+                          className="inline-flex items-center rounded-md border border-sky-500/35 bg-sky-950/50 px-2.5 py-1 text-[11px] font-semibold text-[#14B8A6]"
                         >
                           WO #{item.open_work_order_id} ({item.open_work_order_status})
                         </Link>
@@ -241,7 +352,7 @@ export function MaintenanceQueuePage() {
                           type="button"
                           disabled={createWoMutation.isPending}
                           onClick={() => createWoMutation.mutate(item)}
-                          className="inline-flex items-center gap-1 rounded-md bg-[#2376E8] px-2.5 py-1.5 text-[11px] font-semibold text-white hover:bg-[#1b64ca] disabled:opacity-50"
+                          className="inline-flex items-center gap-1 rounded-md bg-[#0D9488] px-2.5 py-1.5 text-[11px] font-semibold text-white hover:bg-[#0F766E] disabled:opacity-50"
                         >
                           <Wrench className="h-3 w-3" />
                           <span>Create Work Order</span>
@@ -249,7 +360,7 @@ export function MaintenanceQueuePage() {
                       ) : (
                         <Link
                           to={`/app/segments/${item.segment_id}${buildQueryString()}`}
-                          className="text-[11px] font-semibold text-[#2376E8] hover:underline"
+                          className="text-[11px] font-semibold text-[#14B8A6] hover:underline"
                         >
                           Review Segment →
                         </Link>

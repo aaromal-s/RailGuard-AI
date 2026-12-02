@@ -98,31 +98,31 @@ export function TrendsPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-xl font-bold tracking-tight text-slate-900">
+        <h1 className="text-xl font-bold tracking-tight text-slate-100">
           Corridor Trend &amp; Time-Series Forecast
         </h1>
-        <p className="mt-0.5 text-xs text-slate-600">
+        <p className="mt-0.5 text-xs text-slate-400">
           {data.corridor_code} — {data.corridor_name} · Monthly panel median (max 1 comparable reading per segment per month).
         </p>
       </div>
 
       {/* Status & KPIs */}
       <div className="grid gap-3 sm:grid-cols-4">
-        <div className="rounded-xl border border-slate-200 bg-white p-3.5 shadow-sm">
-          <div className="text-[11px] text-slate-500">Observed Monthly Periods</div>
+        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-3.5 shadow-sm">
+          <div className="text-[11px] text-slate-400">Observed Monthly Periods</div>
           <div className="mt-1 text-2xl font-extrabold tabular-nums">{data.observed_periods}</div>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-3.5 shadow-sm">
-          <div className="text-[11px] text-slate-500">Mean Panel Coverage</div>
+        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-3.5 shadow-sm">
+          <div className="text-[11px] text-slate-400">Mean Panel Coverage</div>
           <div className="mt-1 text-2xl font-extrabold tabular-nums">{(data.coverage_ratio * 100).toFixed(1)}%</div>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-3.5 shadow-sm">
-          <div className="text-[11px] text-slate-500">Selected Time-Series Model</div>
+        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-3.5 shadow-sm">
+          <div className="text-[11px] text-slate-400">Selected Time-Series Model</div>
           <div className="mt-1 text-base font-extrabold text-blue-700">{bt.selected_model || data.status}</div>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-3.5 shadow-sm">
-          <div className="text-[11px] text-slate-500">ARIMA vs Moving Avg (MAE)</div>
-          <div className="mt-1 text-base font-extrabold tabular-nums text-slate-900">
+        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-3.5 shadow-sm">
+          <div className="text-[11px] text-slate-400">ARIMA vs Moving Avg (MAE)</div>
+          <div className="mt-1 text-base font-extrabold tabular-nums text-slate-100">
             {bt.arima ? `${bt.arima.mae_mm.toFixed(3)} mm` : "—"} vs{" "}
             {bt.trailing_ma_3 ? `${bt.trailing_ma_3.mae_mm.toFixed(3)} mm` : "—"}
           </div>
@@ -130,37 +130,37 @@ export function TrendsPage() {
       </div>
 
       {data.status !== "available" ? (
-        <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-900">
+        <div className="rounded-xl border border-amber-500/35 bg-amber-950/45 p-4 text-xs text-amber-300">
           <strong>Insufficient history for reliable corridor forecast:</strong> {data.status_reason}
         </div>
       ) : (
-        <div className="rounded-xl border border-blue-200 bg-blue-50/70 p-3.5 text-xs text-blue-950">
+        <div className="rounded-xl border border-sky-500/35 bg-sky-950/50 p-3.5 text-xs text-blue-950">
           {data.status_reason} {bt.sarima_note ? `(${bt.sarima_note})` : ""}
         </div>
       )}
 
       {/* Recharts Trajectory with Interactive Series Toggles */}
-      <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-sm font-bold text-slate-900">
+          <h2 className="text-sm font-bold text-slate-100">
             Corridor Median Longitudinal Level &amp; 3-Month Forecast (mm)
           </h2>
           <div className="flex flex-wrap gap-3 text-xs">
-            <label className="inline-flex cursor-pointer items-center gap-1.5 font-medium text-slate-700">
+            <label className="inline-flex cursor-pointer items-center gap-1.5 font-medium text-slate-300">
               <input
                 type="checkbox"
                 checked={showP90}
                 onChange={(e) => setShowP90(e.target.checked)}
-                className="rounded border-slate-300 text-blue-600"
+                className="rounded border-slate-700 text-blue-600"
               />
               <span>Show 90th Percentile</span>
             </label>
-            <label className="inline-flex cursor-pointer items-center gap-1.5 font-medium text-slate-700">
+            <label className="inline-flex cursor-pointer items-center gap-1.5 font-medium text-slate-300">
               <input
                 type="checkbox"
                 checked={showCi}
                 onChange={(e) => setShowCi(e.target.checked)}
-                className="rounded border-slate-300 text-blue-600"
+                className="rounded border-slate-700 text-blue-600"
               />
               <span>Show 95% Interval</span>
             </label>
@@ -169,7 +169,7 @@ export function TrendsPage() {
         <div className="h-80 w-full">
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart data={chartData} margin={{ top: 10, right: 20, bottom: 10, left: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
               <XAxis dataKey="period" tick={{ fontSize: 11 }} />
               <YAxis unit=" mm" tick={{ fontSize: 11 }} domain={[0, "auto"]} />
               <Tooltip
@@ -196,7 +196,7 @@ export function TrendsPage() {
                 type="monotone"
                 dataKey="observed_median_mm"
                 name="Observed Corridor Median"
-                stroke="#0f172a"
+                stroke="#38BDF8"
                 strokeWidth={2.5}
                 dot={{ r: 3 }}
                 isAnimationActive={false}
@@ -229,12 +229,12 @@ export function TrendsPage() {
       </div>
 
       {/* Monthly Panel Coverage Chart */}
-      <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-        <h2 className="mb-2 text-sm font-bold text-slate-900">Monthly Observed Panel Coverage (%)</h2>
+      <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm">
+        <h2 className="mb-2 text-sm font-bold text-slate-100">Monthly Observed Panel Coverage (%)</h2>
         <div className="h-44 w-full">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={data.observed_series.map((o) => ({ period: o.period, coverage_pct: Math.round(o.coverage_ratio * 100) }))}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
               <XAxis dataKey="period" tick={{ fontSize: 10 }} />
               <YAxis unit="%" domain={[0, 100]} tick={{ fontSize: 10 }} />
               <Tooltip formatter={(val: unknown) => [`${val}%`, "Panel Coverage"]} />
@@ -246,24 +246,24 @@ export function TrendsPage() {
 
       {/* Backtest Table */}
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="rounded-xl border border-slate-200 bg-white p-4 text-xs shadow-sm">
-          <h2 className="text-sm font-bold text-slate-900">Rolling-Origin Backtest Comparison</h2>
+        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 text-xs shadow-sm">
+          <h2 className="text-sm font-bold text-slate-100">Rolling-Origin Backtest Comparison</h2>
           <table className="mt-3 w-full text-left">
-            <thead className="border-b border-slate-200 text-[11px] uppercase text-slate-500">
+            <thead className="border-b border-slate-800 text-[11px] uppercase text-slate-400">
               <tr>
                 <th className="py-2">Model</th>
                 <th className="py-2 text-right">MAE (mm)</th>
                 <th className="py-2 text-right">RMSE (mm)</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 tabular-nums">
+            <tbody className="divide-y divide-slate-800/80 tabular-nums">
               <tr>
                 <td className="py-2 font-medium">Trailing Moving Average (3 months)</td>
                 <td className="py-2 text-right">{bt.trailing_ma_3?.mae_mm.toFixed(4) ?? "—"}</td>
                 <td className="py-2 text-right">{bt.trailing_ma_3?.rmse_mm.toFixed(4) ?? "—"}</td>
               </tr>
               <tr>
-                <td className="py-2 font-semibold text-blue-800">
+                <td className="py-2 font-semibold text-sky-300">
                   ARIMA {bt.arima_order ? `(${bt.arima_order.join(",")})` : ""}
                 </td>
                 <td className="py-2 text-right font-semibold">{bt.arima?.mae_mm.toFixed(4) ?? "—"}</td>
@@ -273,13 +273,13 @@ export function TrendsPage() {
           </table>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-4 text-xs shadow-sm">
-          <h2 className="text-sm font-bold text-slate-900">Forward Corridor Forecast Table</h2>
+        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 text-xs shadow-sm">
+          <h2 className="text-sm font-bold text-slate-100">Forward Corridor Forecast Table</h2>
           {data.forecast_series.length === 0 ? (
-            <p className="mt-2 text-slate-500">No forward forecast available under current coverage criteria.</p>
+            <p className="mt-2 text-slate-400">No forward forecast available under current coverage criteria.</p>
           ) : (
             <table className="mt-3 w-full text-left">
-              <thead className="border-b border-slate-200 text-[11px] uppercase text-slate-500">
+              <thead className="border-b border-slate-800 text-[11px] uppercase text-slate-400">
                 <tr>
                   <th className="py-2">Period</th>
                   <th className="py-2 text-right">Forecast (mm)</th>
@@ -287,12 +287,12 @@ export function TrendsPage() {
                   <th className="py-2 text-right">Model</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 tabular-nums">
+              <tbody className="divide-y divide-slate-800/80 tabular-nums">
                 {data.forecast_series.map((f) => (
                   <tr key={f.period}>
                     <td className="py-2 font-medium">{f.period}</td>
                     <td className="py-2 text-right font-semibold">{f.forecast_mm.toFixed(2)} mm</td>
-                    <td className="py-2 text-right text-slate-600">
+                    <td className="py-2 text-right text-slate-400">
                       [{f.ci_lower_mm.toFixed(2)}, {f.ci_upper_mm.toFixed(2)}]
                     </td>
                     <td className="py-2 text-right">{f.model}</td>

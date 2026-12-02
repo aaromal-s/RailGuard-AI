@@ -88,20 +88,20 @@ export function WorkOrderDetailPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm">
         <div className="flex items-center gap-3">
           <Link
             to={`/app/maintenance/work-orders${buildQueryString()}`}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
+            className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900/70 px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:bg-slate-800/80"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Work Orders</span>
           </Link>
           <div>
-            <h1 className="text-xl font-bold tracking-tight text-slate-900">
+            <h1 className="text-xl font-bold tracking-tight text-slate-100">
               Work Order #{wo.id} · {wo.title}
             </h1>
-            <p className="text-xs text-slate-600">
+            <p className="text-xs text-slate-400">
               Segment{" "}
               <Link
                 to={`/app/segments/${wo.segment_id}${buildQueryString()}`}
@@ -120,14 +120,14 @@ export function WorkOrderDetailPage() {
       </div>
 
       {/* Lifecycle Stepper */}
-      <div className="grid grid-cols-2 gap-2 rounded-xl border border-slate-200 bg-white p-3 text-xs sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2 rounded-xl border border-slate-800 bg-[#0D1424] p-3 text-xs sm:grid-cols-4">
         {STAGES.map((stage, idx) => {
           const reached = idx <= currentStageIdx;
           return (
             <div
               key={stage}
               className={`flex items-center gap-2 rounded-lg px-3 py-2 font-semibold ${
-                reached ? "bg-blue-50 text-blue-900" : "bg-slate-50 text-slate-400"
+                reached ? "bg-sky-950/50 text-blue-900" : "bg-slate-900/70 text-slate-400"
               }`}
             >
               <CheckCircle2 className={`h-4 w-4 ${reached ? "text-blue-600" : "text-slate-300"}`} />
@@ -142,47 +142,47 @@ export function WorkOrderDetailPage() {
       <div className="grid gap-4 lg:grid-cols-12">
         {/* Left: Linked Evidence & Lifecycle Actions */}
         <div className="space-y-4 lg:col-span-7">
-          <div className="rounded-xl border border-slate-200 bg-white p-4 text-xs shadow-sm">
-            <h2 className="text-sm font-bold text-slate-900">Assessment &amp; Policy Snapshot</h2>
-            <p className="mt-2 rounded-lg bg-slate-50 p-2.5 text-slate-700">{wo.priority_reason_snapshot}</p>
-            <dl className="mt-3 grid gap-2 border-t border-slate-100 pt-3 sm:grid-cols-2">
+          <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 text-xs shadow-sm">
+            <h2 className="text-sm font-bold text-slate-100">Assessment &amp; Policy Snapshot</h2>
+            <p className="mt-2 rounded-lg bg-slate-900/70 p-2.5 text-slate-300">{wo.priority_reason_snapshot}</p>
+            <dl className="mt-3 grid gap-2 border-t border-slate-800/80 pt-3 sm:grid-cols-2">
               <div>
-                <dt className="text-slate-500">Requested by</dt>
-                <dd className="font-semibold text-slate-900">{wo.requested_by_name}</dd>
+                <dt className="text-slate-400">Requested by</dt>
+                <dd className="font-semibold text-slate-100">{wo.requested_by_name}</dd>
               </div>
               <div>
-                <dt className="text-slate-500">Assigned owner</dt>
-                <dd className="font-semibold text-slate-900">{wo.assigned_to_name || "Unassigned"}</dd>
+                <dt className="text-slate-400">Assigned owner</dt>
+                <dd className="font-semibold text-slate-100">{wo.assigned_to_name || "Unassigned"}</dd>
               </div>
               <div>
-                <dt className="text-slate-500">Assessment ID</dt>
-                <dd className="font-mono tabular-nums text-slate-900">{wo.assessment_id ?? "—"}</dd>
+                <dt className="text-slate-400">Assessment ID</dt>
+                <dd className="font-mono tabular-nums text-slate-100">{wo.assessment_id ?? "—"}</dd>
               </div>
               <div>
-                <dt className="text-slate-500">Closed at (UTC)</dt>
-                <dd className="tabular-nums text-slate-900">{formatUtcDate(wo.closed_at, true)}</dd>
+                <dt className="text-slate-400">Closed at (UTC)</dt>
+                <dd className="tabular-nums text-slate-100">{formatUtcDate(wo.closed_at, true)}</dd>
               </div>
             </dl>
             {wo.completion_notes ? (
-              <div className="mt-3 rounded-lg border border-emerald-200 bg-emerald-50 p-3">
-                <div className="font-semibold text-emerald-900">
+              <div className="mt-3 rounded-lg border border-emerald-500/35 bg-emerald-950/45 p-3">
+                <div className="font-semibold text-emerald-300">
                   Completion Notes ({wo.geometry_changed ? "Geometry Changed — Pre-Repair Forecast Stale" : "Non-Geometry Work"})
                 </div>
-                <p className="mt-1 text-emerald-800">{wo.completion_notes}</p>
+                <p className="mt-1 text-emerald-300">{wo.completion_notes}</p>
               </div>
             ) : null}
           </div>
 
           {canManage && wo.status !== "Closed" ? (
-            <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-4 text-xs shadow-sm">
-              <h2 className="text-sm font-bold text-slate-900">Planner Workflow Controls</h2>
+            <div className="space-y-4 rounded-xl border border-slate-800 bg-[#0D1424] p-4 text-xs shadow-sm">
+              <h2 className="text-sm font-bold text-slate-100">Planner Workflow Controls</h2>
 
               <form onSubmit={handleAssign} className="flex flex-wrap items-center gap-2">
                 <select
                   aria-label="Assign owner"
                   value={assigneeId}
                   onChange={(e) => setAssigneeId(e.target.value)}
-                  className="rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                  className="rounded-md border border-slate-700 bg-[#0D1424] px-2.5 py-1.5 text-xs"
                 >
                   <option value="">Select owner...</option>
                   {assignableUsers.map((u) => (
@@ -194,7 +194,7 @@ export function WorkOrderDetailPage() {
                 <button
                   type="submit"
                   disabled={!assigneeId || patchMutation.isPending}
-                  className="rounded-md border border-slate-300 bg-slate-100 px-3 py-1.5 font-semibold text-slate-800 hover:bg-slate-200 disabled:opacity-50"
+                  className="rounded-md border border-slate-700 bg-slate-800/80 px-3 py-1.5 font-semibold text-slate-200 hover:bg-slate-700/70 disabled:opacity-50"
                 >
                   Assign Owner
                 </button>
@@ -203,29 +203,29 @@ export function WorkOrderDetailPage() {
                     type="button"
                     disabled={patchMutation.isPending}
                     onClick={() => patchMutation.mutate({ status: "In Progress", note: "Field crew dispatched" })}
-                    className="rounded-md border border-blue-300 bg-blue-50 px-3 py-1.5 font-semibold text-blue-800 hover:bg-blue-100"
+                    className="rounded-md border border-sky-500/35 bg-sky-950/50 px-3 py-1.5 font-semibold text-sky-300 hover:bg-sky-900/60"
                   >
                     Mark In Progress
                   </button>
                 ) : null}
               </form>
 
-              <form onSubmit={handleClose} className="space-y-3 border-t border-slate-100 pt-3">
-                <div className="font-semibold text-slate-800">Close Work Order &amp; Record Maintenance Event</div>
+              <form onSubmit={handleClose} className="space-y-3 border-t border-slate-800/80 pt-3">
+                <div className="font-semibold text-slate-200">Close Work Order &amp; Record Maintenance Event</div>
                 <textarea
                   required
                   rows={2}
                   value={completionNotes}
                   onChange={(e) => setCompletionNotes(e.target.value)}
                   placeholder="Describe work performed (e.g. Mechanized tamping 100 m completed, ballast dressed)..."
-                  className="w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-xs"
+                  className="w-full rounded-md border border-slate-700 px-2.5 py-1.5 text-xs"
                 />
-                <label className="flex items-center gap-2 font-medium text-slate-700">
+                <label className="flex items-center gap-2 font-medium text-slate-300">
                   <input
                     type="checkbox"
                     checked={geometryChanged}
                     onChange={(e) => setGeometryChanged(e.target.checked)}
-                    className="rounded border-slate-300 text-blue-600"
+                    className="rounded border-slate-700 text-blue-600"
                   />
                   <span>Geometry changed by this repair (marks pre-repair forecast stale until next run)</span>
                 </label>
@@ -243,23 +243,23 @@ export function WorkOrderDetailPage() {
         </div>
 
         {/* Right: Status History Timeline */}
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm lg:col-span-5">
-          <h2 className="text-sm font-bold text-slate-900">Status Transition History</h2>
-          <ol className="mt-3 space-y-3 border-l-2 border-blue-200 pl-4 text-xs">
+        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm lg:col-span-5">
+          <h2 className="text-sm font-bold text-slate-100">Status Transition History</h2>
+          <ol className="mt-3 space-y-3 border-l-2 border-sky-500/35 pl-4 text-xs">
             {wo.events.map((ev) => (
-              <li key={ev.id} className="relative rounded-lg border border-slate-100 bg-slate-50 p-3">
+              <li key={ev.id} className="relative rounded-lg border border-slate-800/80 bg-slate-900/70 p-3">
                 <span className="absolute -left-[22px] top-3.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-blue-600" />
-                <div className="flex items-center justify-between font-semibold text-slate-900">
+                <div className="flex items-center justify-between font-semibold text-slate-100">
                   <span>
                     {ev.from_status ? `${ev.from_status} → ` : ""}
                     {ev.to_status}
                   </span>
-                  <span className="text-[11px] font-normal tabular-nums text-slate-500">
+                  <span className="text-[11px] font-normal tabular-nums text-slate-400">
                     {formatUtcDate(ev.created_at, true)}
                   </span>
                 </div>
-                <div className="mt-0.5 text-[11px] text-slate-600">Actor: {ev.actor_name}</div>
-                {ev.note ? <p className="mt-1 text-slate-700">{ev.note}</p> : null}
+                <div className="mt-0.5 text-[11px] text-slate-400">Actor: {ev.actor_name}</div>
+                {ev.note ? <p className="mt-1 text-slate-300">{ev.note}</p> : null}
               </li>
             ))}
           </ol>

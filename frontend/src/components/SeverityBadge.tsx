@@ -1,12 +1,12 @@
 import type { SeverityGrade } from "../lib/api";
 
 const GRADE_STYLES: Record<string, string> = {
-  High: "bg-red-50 text-red-800 border-red-200",
-  Critical: "bg-red-50 text-red-800 border-red-200",
-  Moderate: "bg-amber-50 text-amber-800 border-amber-200",
-  Warning: "bg-amber-50 text-amber-800 border-amber-200",
-  Low: "bg-amber-50/60 text-amber-800 border-amber-200",
-  Normal: "bg-emerald-50 text-emerald-800 border-emerald-200",
+  High: "bg-red-950/50 text-red-300 border-red-500/35",
+  Critical: "bg-red-950/50 text-red-300 border-red-500/35",
+  Moderate: "bg-amber-950/45 text-amber-300 border-amber-500/35",
+  Warning: "bg-amber-950/45 text-amber-300 border-amber-500/35",
+  Low: "bg-amber-950/45 text-amber-300 border-amber-500/35",
+  Normal: "bg-emerald-950/45 text-emerald-300 border-emerald-500/35",
 };
 
 const GRADE_DOT: Record<string, string> = {

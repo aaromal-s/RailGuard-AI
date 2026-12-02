@@ -45,3 +45,14 @@ def test_provided_vision_dataset_analysis_and_api(client):
     assert body["model_version"] == "vision-v1.0.0"
     assert body["overall_condition"] in {"Normal", "Warning", "Critical"}
     assert len(body["ground_truth_boxes"]) >= 1
+
+    recent_res = client.get("/api/v1/vision/recent-by-segment")
+    assert recent_res.status_code == 200
+    assert "CORR-01-UP-0300" in recent_res.json()["items"]
+
+    corrs = client.get("/api/v1/corridors").json()
+    if corrs:
+        tl_res = client.get(f"/api/v1/corridors/{corrs[0]['id']}/timeline")
+        assert tl_res.status_code == 200
+        tl = tl_res.json()
+        assert "periods" in tl and "snapshots" in tl
