@@ -60,13 +60,13 @@ export function LandingAndSignInPage() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#080D16]/92 via-[#080D16]/15 to-[#080D16]/45"
+          className="absolute inset-0 bg-gradient-to-b from-[#080D16]/75 via-[#080D16]/10 to-[#080D16]/92"
         />
 
         {/* Top-Left Brand Lockup */}
         <div className="relative z-10 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0284C7] shadow-lg shadow-sky-950/50">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-sky-400/30 bg-gradient-to-br from-[#0EA5E9] to-[#0284C7] shadow-lg shadow-sky-950/60">
               <svg
                 viewBox="0 0 24 24"
                 className="h-6 w-6 text-white"
@@ -84,7 +84,7 @@ export function LandingAndSignInPage() {
               </svg>
             </div>
             <div className="text-2xl font-bold tracking-tight text-white drop-shadow">
-              RailGuard <span className="text-[#F97316]">AI</span>
+              RailGuard <span className="text-[#38BDF8]">AI</span>
             </div>
           </div>
 
