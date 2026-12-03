@@ -1,20 +1,6 @@
 import React, { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
-import {
-  Activity,
-  ArrowRight,
-  CheckCircle2,
-  Cpu,
-  Eye,
-  EyeOff,
-  KeyRound,
-  Lock,
-  Mail,
-  Radar,
-  Shield,
-  TrendingUp,
-  Wrench,
-} from "lucide-react";
+import { Eye, EyeOff, Lock } from "lucide-react";
 import { useAuth } from "../../app/AuthContext";
 import { ApiError } from "../../lib/api";
 import { Modal } from "../../components/Modal";
@@ -63,294 +49,181 @@ export function LandingAndSignInPage() {
   };
 
   return (
-    <div className="grid min-h-screen bg-[#0C0A09] text-[#F8FAFC] lg:grid-cols-12">
-      {/* Left Split: Volcanic Railway Infrastructure Showcase */}
-      <div className="relative flex flex-col justify-between overflow-hidden bg-[#120F0D] p-8 text-white lg:col-span-7 lg:p-12">
-        <img
-          src="/railway-hero.jpg"
-          alt="High-speed railway track corridor"
-          decoding="async"
-          className="absolute inset-0 h-full w-full object-cover opacity-30"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-br from-[#0C0A09]/92 via-[#18120E]/82 to-[#0C0A09]/95"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-[#F97316]/15 blur-3xl"
-        />
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#0C0A09] p-4 sm:p-8">
+      {/* Subtle Volcanic Amber backdrop glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(249,115,22,0.14),transparent_65%)]"
+      />
 
-        {/* Brand Header Bar */}
-        <div className="relative z-10 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#F97316] to-[#EA580C] text-white shadow-lg shadow-orange-950/50">
-              <Activity className="h-5 w-5" />
+      {/* Centered Split Login Card */}
+      <div className="animate-fade-up relative z-10 grid w-full max-w-5xl overflow-hidden rounded-2xl border border-stone-800/90 bg-white shadow-2xl lg:min-h-[600px] lg:grid-cols-12">
+        {/* Left Split: Golden-Hour Railway Photography & Clean Typography */}
+        <div className="relative flex min-h-[300px] flex-col justify-between overflow-hidden bg-[#120F0D] p-8 text-white sm:p-10 lg:col-span-7">
+          <img
+            src="/railway-hero.jpg"
+            alt="Railway track corridor at sunrise"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover object-center"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-t from-[#0C0A09]/92 via-[#0C0A09]/25 to-[#0C0A09]/40"
+          />
+
+          {/* Top-Left Brand Lockup */}
+          <div className="relative z-10 flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F97316] shadow-lg shadow-orange-950/50">
+              <svg viewBox="0 0 24 24" className="h-5 w-5 text-white" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M7 20 10 4" />
+                <path d="M17 20 14 4" />
+                <path d="M7.5 16h9" />
+                <path d="M8.5 11.5h7" />
+                <path d="M9.5 7h5" />
+              </svg>
             </div>
-            <div>
-              <div className="text-lg font-bold tracking-tight text-[#F8FAFC]">RailGuard AI</div>
-              <div className="text-xs text-slate-400">
-                Intelligent Railway Track Monitoring &amp; Maintenance
-              </div>
+            <div className="text-xl font-bold tracking-tight text-white">
+              RailGuard <span className="text-[#F97316]">AI</span>
             </div>
           </div>
 
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-950/45 px-3 py-1 font-mono text-[11px] font-semibold text-emerald-300 backdrop-blur-md">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span>CORR-01 Telemetry Online</span>
-          </span>
-        </div>
-
-        {/* Center Hero Headline + Architecture Bento Strip */}
-        <div className="relative z-10 my-10 max-w-2xl space-y-6">
-          <div className="space-y-4">
-            <span className="liquid-glass-dark inline-flex items-center gap-2 rounded-full border border-orange-500/35 px-3.5 py-1 text-xs font-medium text-[#FACC15]">
-              <Radar className="h-3.5 w-3.5 text-[#F97316]" />
-              <span>EN 13848 Track Geometry · Corridor CORR-01</span>
-            </span>
-
-            <h1 className="text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl lg:text-[2.6rem] lg:leading-[1.12]">
-              Predictive Track Integrity &amp;{" "}
-              <span className="bg-gradient-to-r from-[#F97316] via-[#FB923C] to-[#FACC15] bg-clip-text text-transparent">
-                Defect Severity Intelligence
-              </span>
+          {/* Bottom-Left Headline & Subtitle */}
+          <div className="relative z-10 mt-auto max-w-md pt-24">
+            <h1 className="text-3xl font-bold leading-[1.12] tracking-tight text-white sm:text-[2.15rem]">
+              Intelligent Railway Track Monitoring &amp; Maintenance
             </h1>
-
-            <p className="max-w-xl text-sm leading-relaxed text-slate-300">
-              Ingest track-recording vehicle inspections, validate EN 13848 geometry measurements,
-              inspect SHAP-explained severity classifications and YOLOv8 surface detections, evaluate
-              30-day deterioration horizons, and dispatch maintenance interventions.
-            </p>
-          </div>
-
-          {/* Live System Pipeline Summary Card */}
-          <div className="liquid-glass-dark grid gap-2.5 rounded-2xl border border-stone-800/90 p-3.5 sm:grid-cols-4">
-            <div className="rounded-xl border border-stone-800/80 bg-[#0C0A09]/70 px-3 py-2">
-              <div className="font-mono text-[10px] uppercase text-slate-400">Network Twin</div>
-              <div className="mt-0.5 text-sm font-bold text-[#F8FAFC]">24 Segments</div>
-              <div className="text-[10px] text-[#FACC15]">UP &amp; DOWN · 25 m chord</div>
-            </div>
-            <div className="rounded-xl border border-stone-800/80 bg-[#0C0A09]/70 px-3 py-2">
-              <div className="font-mono text-[10px] uppercase text-slate-400">Severity ML</div>
-              <div className="mt-0.5 text-sm font-bold text-[#F8FAFC]">Bagging + SHAP</div>
-              <div className="text-[10px] text-emerald-400">98.6% Test Acc.</div>
-            </div>
-            <div className="rounded-xl border border-stone-800/80 bg-[#0C0A09]/70 px-3 py-2">
-              <div className="font-mono text-[10px] uppercase text-slate-400">Vision Dataset</div>
-              <div className="mt-0.5 text-sm font-bold text-[#F8FAFC]">YOLOv8 v18i</div>
-              <div className="text-[10px] text-[#F97316]">10 Defect Classes</div>
-            </div>
-            <div className="rounded-xl border border-stone-800/80 bg-[#0C0A09]/70 px-3 py-2">
-              <div className="font-mono text-[10px] uppercase text-slate-400">Forecasting</div>
-              <div className="mt-0.5 text-sm font-bold text-[#F8FAFC]">30-Day Horizon</div>
-              <div className="text-[10px] text-slate-300">Repair-Stale Gated</div>
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom 3 Capability Glass Cards */}
-        <div className="relative z-10 grid gap-3 border-t border-stone-800/80 pt-5 text-xs sm:grid-cols-3">
-          <div className="rounded-xl border border-stone-800/70 bg-[#0C0A09]/55 p-3 backdrop-blur-sm">
-            <div className="flex items-center gap-1.5 font-semibold text-[#F8FAFC]">
-              <CheckCircle2 className="h-3.5 w-3.5 text-[#FACC15]" />
-              <span>Severity Classification</span>
-            </div>
-            <p className="mt-1 text-[11px] leading-relaxed text-slate-400">
-              Class-weighted EN 13848 models with inspector sign-off &amp; TSR advisories
-            </p>
-          </div>
-          <div className="rounded-xl border border-stone-800/70 bg-[#0C0A09]/55 p-3 backdrop-blur-sm">
-            <div className="flex items-center gap-1.5 font-semibold text-[#F8FAFC]">
-              <TrendingUp className="h-3.5 w-3.5 text-[#F97316]" />
-              <span>30-Day Forecasting</span>
-            </div>
-            <p className="mt-1 text-[11px] leading-relaxed text-slate-400">
-              Point-in-time horizons gated by maintenance coverage &amp; repair staleness
-            </p>
-          </div>
-          <div className="rounded-xl border border-stone-800/70 bg-[#0C0A09]/55 p-3 backdrop-blur-sm">
-            <div className="flex items-center gap-1.5 font-semibold text-[#F8FAFC]">
-              <Cpu className="h-3.5 w-3.5 text-emerald-400" />
-              <span>Corridor Analytics</span>
-            </div>
-            <p className="mt-1 text-[11px] leading-relaxed text-slate-400">
-              GeoJSON alignment twin, TRV waveforms &amp; panel-controlled ARIMA trends
+            <p className="mt-3 text-sm font-normal text-slate-200">
+              Review inspections, forecasts, and maintenance priorities.
             </p>
           </div>
         </div>
-      </div>
 
-      {/* Right Split: Sign-In Liquid Glass Card */}
-      <div className="relative flex items-center justify-center overflow-hidden border-l border-stone-900 bg-[#0C0A09] p-6 lg:col-span-5 lg:p-12">
-        <div
-          aria-hidden="true"
-          className="animate-float-orb pointer-events-none absolute -right-16 -top-12 h-64 w-64 rounded-full bg-[#F97316]/18 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="animate-float-orb pointer-events-none absolute -bottom-16 -left-16 h-64 w-64 rounded-full bg-[#FACC15]/12 blur-3xl [animation-delay:-3s]"
-        />
-
-        <div className="liquid-glass animate-fade-up relative z-10 w-full max-w-md rounded-2xl border border-stone-800 border-t-2 border-t-[#F97316] p-7 shadow-2xl">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-base font-bold text-[#F8FAFC]">
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-orange-950/60 text-[#FACC15]">
-                <Lock className="h-3.5 w-3.5" />
-              </span>
-              <span>Sign in to RailGuard AI</span>
+        {/* Right Split: Crisp Minimalist Light Sign-In Panel */}
+        <div className="flex flex-col justify-center bg-white px-7 py-10 text-slate-900 sm:px-11 lg:col-span-5">
+          <div className="mx-auto w-full max-w-sm">
+            <div className="mb-4 text-slate-900">
+              <Lock className="h-8 w-8 stroke-[1.6]" />
             </div>
-            <span className="rounded-full border border-stone-700 bg-stone-900/90 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#FACC15]">
-              v1.0
-            </span>
-          </div>
-          <p className="mt-1.5 text-xs text-slate-400">
-            Enter your credentials to access the track operations workspace.
-          </p>
 
-          {error ? (
-            <div className="mt-4 rounded-xl border border-red-500/40 bg-red-950/50 px-3 py-2 text-xs text-red-300">
-              {error}
-            </div>
-          ) : null}
+            <h2 className="text-2xl font-bold tracking-tight text-slate-900">
+              Sign in to RailGuard AI
+            </h2>
 
-          <form onSubmit={handleSubmit} className="mt-5 space-y-4">
-            <div>
-              <label className="block text-xs font-semibold text-slate-300" htmlFor="login-email">
-                Email address
-              </label>
-              <div className="relative mt-1.5">
-                <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            {error ? (
+              <div className="mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-medium text-red-700">
+                {error}
+              </div>
+            ) : null}
+
+            <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+              <div>
+                <label className="block text-xs font-semibold text-slate-700" htmlFor="login-email">
+                  Email address
+                </label>
                 <input
                   id="login-email"
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="inspector@railtrack.demo"
-                  className="w-full rounded-xl border border-stone-700/90 bg-[#14110F] py-2.5 pl-9 pr-3 text-sm text-[#F8FAFC] placeholder:text-slate-500 transition focus:border-[#F97316] focus:outline-none focus:ring-2 focus:ring-[#F97316]/25"
+                  placeholder="name@example.com"
+                  className="mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-[#F97316] focus:outline-none focus:ring-2 focus:ring-[#F97316]/20"
                 />
               </div>
-            </div>
 
-            <div>
-              <div className="flex items-center justify-between">
-                <label className="block text-xs font-semibold text-slate-300" htmlFor="login-password">
+              <div>
+                <label className="block text-xs font-semibold text-slate-700" htmlFor="login-password">
                   Password
                 </label>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setForgotSent(false);
-                    setForgotOpen(true);
-                  }}
-                  className="text-xs font-medium text-[#FACC15] hover:underline"
-                >
-                  Forgot password?
-                </button>
+                <div className="relative mt-1.5">
+                  <input
+                    id="login-password"
+                    type={showPassword ? "text" : "password"}
+                    required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Enter your password"
+                    className="w-full rounded-lg border border-slate-200 bg-white py-2.5 pl-3.5 pr-10 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-[#F97316] focus:outline-none focus:ring-2 focus:ring-[#F97316]/20"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((s) => !s)}
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-slate-400 hover:text-slate-700"
+                  >
+                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  </button>
+                </div>
+                <div className="mt-1.5 flex justify-end">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setForgotSent(false);
+                      setForgotOpen(true);
+                    }}
+                    className="text-xs font-medium text-[#EA580C] hover:underline"
+                  >
+                    Forgot password?
+                  </button>
+                </div>
               </div>
-              <div className="relative mt-1.5">
-                <KeyRound className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                <input
-                  id="login-password"
-                  type={showPassword ? "text" : "password"}
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••••••"
-                  className="w-full rounded-xl border border-stone-700/90 bg-[#14110F] py-2.5 pl-9 pr-10 text-sm text-[#F8FAFC] placeholder:text-slate-500 transition focus:border-[#F97316] focus:outline-none focus:ring-2 focus:ring-[#F97316]/25"
-                />
+
+              <div className="space-y-2.5 pt-1">
                 <button
-                  type="button"
-                  onClick={() => setShowPassword((s) => !s)}
-                  aria-label={showPassword ? "Hide password" : "Show password"}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-slate-400 hover:text-[#FACC15]"
-                >
-                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                </button>
-              </div>
-            </div>
-
-            <button
-              type="submit"
-              disabled={submitting}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#F97316] to-[#EA580C] px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-orange-950/40 transition hover:brightness-110 disabled:opacity-60"
-            >
-              <span>{submitting ? "Signing in..." : "Sign in"}</span>
-              <ArrowRight className="h-4 w-4" />
-            </button>
-          </form>
-
-          {demoMode ? (
-            <div className="mt-6 border-t border-stone-800/90 pt-4">
-              <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                  Demo Sample-Data Role Entry
-                </span>
-                <code className="rounded-md border border-stone-700/80 bg-[#14110F] px-2 py-0.5 font-mono text-[10px] text-[#FACC15]">
-                  RailDemo!2026
-                </code>
-              </div>
-              <p className="mt-1 text-[11px] text-slate-400">
-                Uses seeded synthetic academic records for CORR-01.
-              </p>
-
-              <div className="mt-3 grid gap-2">
-                <button
-                  type="button"
+                  type="submit"
                   disabled={submitting}
-                  onClick={() => handleDemo("inspector")}
-                  className="group flex items-center justify-between rounded-xl border border-stone-800 bg-[#120F0D] px-3.5 py-2.5 text-left text-xs font-medium text-slate-200 transition hover:border-[#F97316]/60 hover:bg-orange-950/35"
+                  className="flex w-full items-center justify-center rounded-lg bg-[#F97316] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#EA580C] disabled:opacity-60"
                 >
-                  <span className="flex items-center gap-2.5">
-                    <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-amber-950/60 text-[#FACC15]">
-                      <CheckCircle2 className="h-3.5 w-3.5" />
-                    </span>
-                    <span>
-                      <strong className="text-[#F8FAFC]">Inspector</strong>{" "}
-                      <span className="text-slate-400">— Upload inspections &amp; verify grades</span>
-                    </span>
-                  </span>
-                  <ArrowRight className="h-3.5 w-3.5 text-slate-500 transition group-hover:translate-x-0.5 group-hover:text-[#FACC15]" />
+                  {submitting ? "Signing in..." : "Sign in"}
                 </button>
 
-                <button
-                  type="button"
-                  disabled={submitting}
-                  onClick={() => handleDemo("planner")}
-                  className="group flex items-center justify-between rounded-xl border border-stone-800 bg-[#120F0D] px-3.5 py-2.5 text-left text-xs font-medium text-slate-200 transition hover:border-[#F97316]/60 hover:bg-orange-950/35"
-                >
-                  <span className="flex items-center gap-2.5">
-                    <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-orange-950/60 text-[#F97316]">
-                      <Wrench className="h-3.5 w-3.5" />
-                    </span>
-                    <span>
-                      <strong className="text-[#F8FAFC]">Planner</strong>{" "}
-                      <span className="text-slate-400">— Maintenance priority &amp; work orders</span>
-                    </span>
-                  </span>
-                  <ArrowRight className="h-3.5 w-3.5 text-slate-500 transition group-hover:translate-x-0.5 group-hover:text-[#F97316]" />
-                </button>
-
-                <button
-                  type="button"
-                  disabled={submitting}
-                  onClick={() => handleDemo("admin")}
-                  className="group flex items-center justify-between rounded-xl border border-stone-800 bg-[#120F0D] px-3.5 py-2.5 text-left text-xs font-medium text-slate-200 transition hover:border-stone-500/70 hover:bg-stone-900/75"
-                >
-                  <span className="flex items-center gap-2.5">
-                    <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-stone-800 text-slate-200">
-                      <Shield className="h-3.5 w-3.5" />
-                    </span>
-                    <span>
-                      <strong className="text-[#F8FAFC]">Administrator</strong>{" "}
-                      <span className="text-slate-400">— Users, models &amp; settings</span>
-                    </span>
-                  </span>
-                  <ArrowRight className="h-3.5 w-3.5 text-slate-500 transition group-hover:translate-x-0.5 group-hover:text-[#F8FAFC]" />
-                </button>
+                {demoMode ? (
+                  <button
+                    type="button"
+                    disabled={submitting}
+                    onClick={() => handleDemo("inspector")}
+                    className="flex w-full items-center justify-center rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-[#EA580C] transition hover:bg-orange-50/60 disabled:opacity-60"
+                  >
+                    Open demo workspace
+                  </button>
+                ) : null}
               </div>
-            </div>
-          ) : null}
+            </form>
+
+            {demoMode ? (
+              <div className="mt-5 text-center">
+                <p className="text-[11px] text-slate-400">
+                  Demo uses simulated inspection data.
+                </p>
+                <div className="mt-2.5 flex flex-wrap items-center justify-center gap-1.5">
+                  <button
+                    type="button"
+                    disabled={submitting}
+                    onClick={() => handleDemo("inspector")}
+                    className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-600 transition hover:border-[#F97316]/50 hover:text-[#EA580C]"
+                  >
+                    Inspector
+                  </button>
+                  <button
+                    type="button"
+                    disabled={submitting}
+                    onClick={() => handleDemo("planner")}
+                    className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-600 transition hover:border-[#F97316]/50 hover:text-[#EA580C]"
+                  >
+                    Planner
+                  </button>
+                  <button
+                    type="button"
+                    disabled={submitting}
+                    onClick={() => handleDemo("admin")}
+                    className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-600 transition hover:border-[#F97316]/50 hover:text-[#EA580C]"
+                  >
+                    Administrator
+                  </button>
+                </div>
+              </div>
+            ) : null}
+          </div>
         </div>
       </div>
 
