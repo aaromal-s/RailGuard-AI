@@ -263,18 +263,18 @@ export function OverviewPage() {
   const priorityAndRecentSection = (
     <div className="grid gap-4 lg:grid-cols-12">
       <section className="liquid-glass animate-fade-up overflow-hidden rounded-2xl lg:col-span-7">
-        <div className="flex items-center justify-between border-b border-slate-800 px-4 py-3">
+        <div className="flex items-center justify-between border-b border-stone-800 px-4 py-3">
           <div>
-            <h2 className="text-sm font-bold text-slate-100">High-Priority Maintenance Queue</h2>
+            <h2 className="text-sm font-bold text-[#F8FAFC]">High-Priority Maintenance Queue</h2>
             <p className="text-xs text-slate-400">Top ranked segments for planner intervention</p>
           </div>
-          <Link to={`/app/maintenance/queue${qs}`} className="text-xs font-semibold text-[#14B8A6] hover:underline">
+          <Link to={`/app/maintenance/queue${qs}`} className="text-xs font-semibold text-[#FACC15] hover:underline">
             Full Queue →
           </Link>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-slate-800 bg-[#070B14] text-[11px] font-semibold uppercase text-slate-400">
+            <thead className="border-b border-stone-800 bg-[#0C0A09] text-[11px] font-semibold uppercase text-slate-400">
               <tr>
                 <th className="px-4 py-2">Segment</th>
                 <th className="px-3 py-2">Severity</th>
@@ -283,7 +283,7 @@ export function OverviewPage() {
                 <th className="px-3 py-2">Freshness</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/80">
+            <tbody className="divide-y divide-stone-800/80">
               {filteredPriorityRows.slice(0, 6).map((row) => (
                 <tr
                   key={row.segment_id}
@@ -293,9 +293,9 @@ export function OverviewPage() {
                     setSelectedSegId(row.segment_id);
                     setDrawerSegId(row.segment_id);
                   }}
-                  className="cursor-pointer hover:bg-slate-900/70"
+                  className="cursor-pointer hover:bg-stone-900/70"
                 >
-                  <td className="px-4 py-2.5 font-mono font-semibold text-[#14B8A6]">
+                  <td className="px-4 py-2.5 font-mono font-semibold text-[#FACC15]">
                     <Link
                       to={`/app/segments/${row.segment_id}${qs}`}
                       onClick={(e) => e.stopPropagation()}
@@ -324,32 +324,32 @@ export function OverviewPage() {
       </section>
 
       <section className="liquid-glass animate-fade-up overflow-hidden rounded-2xl lg:col-span-5">
-        <div className="flex items-center justify-between border-b border-slate-800 px-4 py-3">
+        <div className="flex items-center justify-between border-b border-stone-800 px-4 py-3">
           <div>
-            <h2 className="text-sm font-bold text-slate-100">Recent Inspections</h2>
+            <h2 className="text-sm font-bold text-[#F8FAFC]">Recent Inspections</h2>
             <p className="text-xs text-slate-400">Latest recorded segment observations</p>
           </div>
-          <Link to={`/app/inspections${qs}`} className="text-xs font-semibold text-[#14B8A6] hover:underline">
+          <Link to={`/app/inspections${qs}`} className="text-xs font-semibold text-[#FACC15] hover:underline">
             Upload CSV →
           </Link>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-slate-800 bg-[#070B14] text-[11px] font-semibold uppercase text-slate-400">
+            <thead className="border-b border-stone-800 bg-[#0C0A09] text-[11px] font-semibold uppercase text-slate-400">
               <tr>
                 <th className="px-4 py-2">Segment</th>
                 <th className="px-3 py-2">Review</th>
                 <th className="px-3 py-2">Observed (UTC)</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/80">
+            <tbody className="divide-y divide-stone-800/80">
               {[...data.priority_segments]
                 .sort((a, b) => (b.observed_at || "").localeCompare(a.observed_at || ""))
                 .slice(0, 6)
                 .map((row) => (
-                  <tr key={row.segment_id} className="hover:bg-slate-900/70">
+                  <tr key={row.segment_id} className="hover:bg-stone-900/70">
                     <td className="px-4 py-2.5 font-mono font-semibold text-slate-200">
-                      <Link to={`/app/segments/${row.segment_id}${qs}`} className="hover:text-[#14B8A6] hover:underline">
+                      <Link to={`/app/segments/${row.segment_id}${qs}`} className="hover:text-[#FACC15] hover:underline">
                         {row.segment_code}
                       </Link>
                     </td>
@@ -369,12 +369,12 @@ export function OverviewPage() {
   );
 
   return (
-    <div className={focusMode ? "fixed inset-0 z-40 space-y-4 overflow-y-auto bg-[#070B14] p-4 lg:p-6" : "space-y-4"}>
+    <div className={focusMode ? "fixed inset-0 z-40 space-y-4 overflow-y-auto bg-[#0C0A09] p-4 lg:p-6" : "space-y-4"}>
       <div className="liquid-glass animate-fade-up flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-lg font-bold tracking-tight text-slate-100">Corridor Operations Overview</h1>
-            <span className="rounded-full border border-teal-500/35 bg-teal-950/50 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#14B8A6]">
+            <h1 className="text-lg font-bold tracking-tight text-[#F8FAFC]">Corridor Operations Overview</h1>
+            <span className="rounded-full border border-orange-500/40 bg-orange-950/45 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#FACC15]">
               CONTROL ROOM
             </span>
           </div>
@@ -382,7 +382,7 @@ export function OverviewPage() {
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {/* Sub-view navigation tabs */}
-          <div className="inline-flex rounded-lg border border-slate-800 bg-slate-900/80 p-0.5 text-xs">
+          <div className="inline-flex rounded-lg border border-stone-800 bg-stone-900/80 p-0.5 text-xs">
             {[
               { id: "operations" as const, label: "Live Operations" },
               { id: "trends" as const, label: "Health & Trends" },
@@ -393,7 +393,7 @@ export function OverviewPage() {
                 type="button"
                 onClick={() => setOverviewTab(t.id)}
                 className={`rounded-md px-2.5 py-1.5 font-semibold transition ${
-                  overviewTab === t.id ? "bg-[#0D9488] text-white" : "text-slate-400 hover:text-slate-100"
+                  overviewTab === t.id ? "bg-[#F97316] text-white" : "text-slate-400 hover:text-[#F8FAFC]"
                 }`}
               >
                 {t.label}
@@ -402,12 +402,12 @@ export function OverviewPage() {
           </div>
 
           {overviewTab === "operations" ? (
-            <div className="inline-flex rounded-lg border border-slate-800 bg-slate-900/80 p-0.5 text-xs">
+            <div className="inline-flex rounded-lg border border-stone-800 bg-stone-900/80 p-0.5 text-xs">
               <button
                 type="button"
                 onClick={() => setTelemetryMode("tolerance")}
                 className={`rounded-md px-2.5 py-1.5 font-semibold transition ${
-                  telemetryMode === "tolerance" ? "bg-[#0D9488] text-white" : "text-slate-400 hover:text-slate-100"
+                  telemetryMode === "tolerance" ? "bg-[#F97316] text-white" : "text-slate-400 hover:text-[#F8FAFC]"
                 }`}
               >
                 Tolerance Bands
@@ -416,7 +416,7 @@ export function OverviewPage() {
                 type="button"
                 onClick={() => setTelemetryMode("waveform")}
                 className={`rounded-md px-2.5 py-1.5 font-semibold transition ${
-                  telemetryMode === "waveform" ? "bg-[#0D9488] text-white" : "text-slate-400 hover:text-slate-100"
+                  telemetryMode === "waveform" ? "bg-[#F97316] text-white" : "text-slate-400 hover:text-[#F8FAFC]"
                 }`}
               >
                 TRV 4-Channel Trace
@@ -427,17 +427,17 @@ export function OverviewPage() {
           <button
             type="button"
             onClick={() => setFocusMode((f) => !f)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900/80 px-2.5 py-1.5 text-xs font-semibold text-slate-200 hover:bg-slate-800"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-stone-700 bg-stone-900/80 px-2.5 py-1.5 text-xs font-semibold text-slate-200 hover:bg-stone-800"
             title="Toggle Fullscreen Control Room Mode"
           >
-            {focusMode ? <Minimize2 className="h-3.5 w-3.5 text-[#14B8A6]" /> : <Maximize2 className="h-3.5 w-3.5 text-[#14B8A6]" />}
+            {focusMode ? <Minimize2 className="h-3.5 w-3.5 text-[#FACC15]" /> : <Maximize2 className="h-3.5 w-3.5 text-[#FACC15]" />}
             <span>{focusMode ? "Exit Focus" : "Focus Mode"}</span>
           </button>
 
           <button
             type="button"
             onClick={handleGenerateReport}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#0D9488] px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-[#0F766E]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#F97316] px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-[#EA580C]"
           >
             <Download className="h-3.5 w-3.5" />
             <span>Generate Report</span>
@@ -449,7 +449,7 @@ export function OverviewPage() {
       {kpis.high_awaiting_review > 0 || verifiedHighNeedingWo > 0 ? (
         <div className="liquid-glass animate-fade-up flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-500/35 px-4 py-2 text-xs">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-1.5 font-semibold text-slate-100">
+            <span className="inline-flex items-center gap-1.5 font-semibold text-[#F8FAFC]">
               <AlertTriangle className="h-4 w-4 text-amber-500" />
               <span>Needs Immediate Attention:</span>
             </span>
@@ -475,7 +475,7 @@ export function OverviewPage() {
             <button
               type="button"
               onClick={() => setGradeFilter(null)}
-              className="inline-flex items-center gap-1 rounded-full border border-slate-800 bg-[#0D1424] px-2.5 py-0.5 font-semibold text-slate-300 hover:bg-slate-900/70"
+              className="inline-flex items-center gap-1 rounded-full border border-stone-800 bg-[#181412] px-2.5 py-0.5 font-semibold text-slate-300 hover:bg-stone-900/70"
             >
               <span>Filter: {gradeFilter.join(", ")}</span>
               <X className="h-3 w-3" />
@@ -590,7 +590,7 @@ export function OverviewPage() {
                 <button
                   type="button"
                   onClick={() => navigate(`/app/segments/${selectedSegId}${qs}`)}
-                  className="rounded-lg bg-[#0D9488] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0F766E]"
+                  className="rounded-lg bg-[#F97316] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#EA580C]"
                 >
                   Open Selected Segment
                 </button>
@@ -641,12 +641,12 @@ export function OverviewPage() {
                 }
                 actions={
                   <div className="flex flex-wrap items-center gap-2">
-                    <div className="inline-flex rounded-md border border-slate-800 bg-[#0D1424] p-0.5 text-[10px]">
+                    <div className="inline-flex rounded-md border border-stone-800 bg-[#181412] p-0.5 text-[10px]">
                       <button
                         type="button"
                         onClick={() => setTrendMode("stacked")}
                         className={`rounded px-2 py-0.5 font-semibold ${
-                          trendMode === "stacked" ? "bg-[#0D9488] text-white" : "text-slate-400"
+                          trendMode === "stacked" ? "bg-[#F97316] text-white" : "text-slate-400"
                         }`}
                       >
                         Health %
@@ -655,7 +655,7 @@ export function OverviewPage() {
                         type="button"
                         onClick={() => setTrendMode("line")}
                         className={`rounded px-2 py-0.5 font-semibold ${
-                          trendMode === "line" ? "bg-[#0D9488] text-white" : "text-slate-400"
+                          trendMode === "line" ? "bg-[#F97316] text-white" : "text-slate-400"
                         }`}
                       >
                         Median mm
@@ -667,12 +667,12 @@ export function OverviewPage() {
                           type="checkbox"
                           checked={showArimaForecast}
                           onChange={(e) => setShowArimaForecast(e.target.checked)}
-                          className="rounded border-slate-700 text-[#14B8A6]"
+                          className="rounded border-stone-700 text-[#FACC15]"
                         />
                         <span>ARIMA</span>
                       </label>
                     ) : null}
-                    <Link to={`/app/analytics/trends${qs}`} className="text-xs font-semibold text-[#14B8A6] hover:underline">
+                    <Link to={`/app/analytics/trends${qs}`} className="text-xs font-semibold text-[#FACC15] hover:underline">
                       Full ARIMA →
                     </Link>
                   </div>
@@ -684,7 +684,7 @@ export function OverviewPage() {
                   <div className="h-48 w-full">
                     <ResponsiveContainer width="100%" height="100%">
                       <LineChart data={trendData}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
+                        <CartesianGrid strokeDasharray="3 3" stroke="#292524" />
                         <XAxis dataKey="period" tick={{ fontSize: 10 }} />
                         <YAxis unit=" mm" domain={[0, "auto"]} tick={{ fontSize: 10 }} />
                         <Tooltip />
@@ -704,7 +704,7 @@ export function OverviewPage() {
                           type="monotone"
                           dataKey="median_mm"
                           name="Observed Median (mm)"
-                          stroke="#0D9488"
+                          stroke="#F97316"
                           strokeWidth={2.5}
                           dot={{ r: 2.5 }}
                           connectNulls={false}
@@ -715,7 +715,7 @@ export function OverviewPage() {
                             type="monotone"
                             dataKey="forecast_mm"
                             name="ARIMA Forecast (mm)"
-                            stroke="#14B8A6"
+                            stroke="#FACC15"
                             strokeWidth={2}
                             strokeDasharray="5 4"
                             dot={{ r: 2.5 }}
@@ -740,7 +740,7 @@ export function OverviewPage() {
                   <button
                     type="button"
                     onClick={() => setGradeFilter(null)}
-                    className="text-xs font-semibold text-[#14B8A6] hover:underline"
+                    className="text-xs font-semibold text-[#FACC15] hover:underline"
                   >
                     Clear ({gradeFilter.join("/")})
                   </button>
@@ -786,15 +786,15 @@ export function OverviewPage() {
                         onClick={() => toggleGradeFilter([key])}
                         className={`flex w-full items-center justify-between rounded-lg px-3 py-1.5 text-left transition ${
                           isSelected
-                            ? "border border-[#0D9488] bg-teal-950/50 ring-1 ring-[#0D9488]/30"
-                            : "bg-[#070B14] hover:bg-slate-700/70"
+                            ? "border border-[#F97316] bg-orange-950/45 ring-1 ring-[#F97316]/30"
+                            : "bg-[#0C0A09] hover:bg-stone-700/70"
                         }`}
                       >
                         <span className="flex items-center gap-2 font-medium text-slate-300">
                           <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: d.color }} />
                           {d.name}
                         </span>
-                        <span className="font-bold tabular-nums text-slate-100">{d.value}</span>
+                        <span className="font-bold tabular-nums text-[#F8FAFC]">{d.value}</span>
                       </button>
                     );
                   })}
@@ -817,11 +817,11 @@ export function OverviewPage() {
                       else if (lbl.startsWith("Low")) toggleGradeFilter(["Low"]);
                     }}
                   >
-                    <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#292524" />
                     <XAxis dataKey="category" tick={{ fontSize: 10 }} />
                     <YAxis allowDecimals={false} tick={{ fontSize: 10 }} />
                     <Tooltip />
-                    <Bar dataKey="count" fill="#0D9488" radius={[4, 4, 0, 0]} className="cursor-pointer" isAnimationActive={false} />
+                    <Bar dataKey="count" fill="#F97316" radius={[4, 4, 0, 0]} className="cursor-pointer" isAnimationActive={false} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -842,7 +842,7 @@ export function OverviewPage() {
                 title="Maintenance Work-Order Status"
                 subtitle="Persisted intervention lifecycle counts"
                 actions={
-                  <Link to={`/app/maintenance/work-orders${qs}`} className="text-xs font-semibold text-[#14B8A6] hover:underline">
+                  <Link to={`/app/maintenance/work-orders${qs}`} className="text-xs font-semibold text-[#FACC15] hover:underline">
                     Work Orders →
                   </Link>
                 }
@@ -850,11 +850,11 @@ export function OverviewPage() {
                 <div className="h-52 w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={maintenanceStatusData}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
+                      <CartesianGrid strokeDasharray="3 3" stroke="#292524" />
                       <XAxis dataKey="status" tick={{ fontSize: 11 }} />
                       <YAxis allowDecimals={false} tick={{ fontSize: 10 }} />
                       <Tooltip />
-                      <Bar dataKey="count" fill="#38BDF8" radius={[4, 4, 0, 0]} isAnimationActive={false} />
+                      <Bar dataKey="count" fill="#FACC15" radius={[4, 4, 0, 0]} isAnimationActive={false} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>

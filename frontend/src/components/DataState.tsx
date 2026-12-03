@@ -3,7 +3,7 @@ import { AlertCircle, Loader2 } from "lucide-react";
 export function LoadingState({ label = "Loading operational data..." }: { label?: string }) {
   return (
     <div className="liquid-glass animate-fade-up flex items-center gap-2.5 rounded-2xl p-6 text-sm text-slate-300">
-      <Loader2 className="h-4 w-4 animate-spin text-[#14B8A6]" />
+      <Loader2 className="h-4 w-4 animate-spin text-[#FACC15]" />
       <span>{label}</span>
     </div>
   );
@@ -26,7 +26,7 @@ export function ErrorState({
         <button
           type="button"
           onClick={onRetry}
-          className="rounded-lg border border-red-500/35 bg-[#0D1424] px-3 py-1 text-xs font-medium text-red-300 hover:bg-red-950/75"
+          className="rounded-lg border border-red-500/35 bg-[#181412] px-3 py-1 text-xs font-medium text-red-300 hover:bg-red-950/75"
         >
           Retry
         </button>

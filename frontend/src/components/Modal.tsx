@@ -15,7 +15,7 @@ export function Modal({
   if (!open) return null;
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 p-4 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0C0A09]/45 p-4 backdrop-blur-md"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -25,13 +25,13 @@ export function Modal({
         className="liquid-glass animate-fade-up w-full max-w-md rounded-2xl p-5 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-          <h3 className="text-sm font-bold text-slate-100">{title}</h3>
+        <div className="flex items-center justify-between border-b border-stone-800 pb-3">
+          <h3 className="text-sm font-bold text-[#F8FAFC]">{title}</h3>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="rounded-lg p-1 text-slate-400 transition hover:bg-slate-900/80 hover:text-slate-300"
+            className="rounded-lg p-1 text-slate-400 transition hover:bg-stone-900/80 hover:text-slate-300"
           >
             <X className="h-4 w-4" />
           </button>

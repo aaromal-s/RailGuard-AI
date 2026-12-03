@@ -149,8 +149,8 @@ export function SpatialCorridorPanel({
       <div className="liquid-glass animate-fade-up rounded-2xl p-4 lg:col-span-7">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="flex items-center gap-1.5 text-sm font-bold text-slate-100">
-              <MapPin className="h-4 w-4 text-[#14B8A6]" />
+            <h2 className="flex items-center gap-1.5 text-sm font-bold text-[#F8FAFC]">
+              <MapPin className="h-4 w-4 text-[#FACC15]" />
               <span>Corridor Spatial Route &amp; Defect Map</span>
             </h2>
             <p className="text-[11px] text-slate-400">
@@ -161,7 +161,7 @@ export function SpatialCorridorPanel({
             <button
               type="button"
               onClick={() => setMapZoom((z) => (z === 1 ? 1.35 : 1))}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-800 bg-[#0D1424] px-2.5 py-1 text-[11px] font-semibold text-slate-300 hover:bg-slate-900/70"
+              className="inline-flex items-center gap-1 rounded-lg border border-stone-800 bg-[#181412] px-2.5 py-1 text-[11px] font-semibold text-slate-300 hover:bg-stone-900/70"
             >
               {mapZoom === 1 ? <ZoomIn className="h-3.5 w-3.5" /> : <ZoomOut className="h-3.5 w-3.5" />}
               <span>{mapZoom === 1 ? "Zoom In" : "Fit Route"}</span>
@@ -169,7 +169,7 @@ export function SpatialCorridorPanel({
           </div>
         </div>
 
-        <div className="relative overflow-hidden rounded-xl border border-slate-800 bg-[#070B14]">
+        <div className="relative overflow-hidden rounded-xl border border-stone-800 bg-[#0C0A09]">
           <svg
             viewBox="0 0 640 250"
             className="h-64 w-full transition-transform duration-300"
@@ -216,7 +216,7 @@ export function SpatialCorridorPanel({
                       cy={cy}
                       r={11.5}
                       fill="none"
-                      stroke="#14B8A6"
+                      stroke="#FACC15"
                       strokeWidth={2.5}
                     />
                   ) : null}
@@ -229,14 +229,14 @@ export function SpatialCorridorPanel({
                     strokeWidth={1.5}
                   />
                   {hasVision ? (
-                    <circle cx={cx + 5} cy={cy - 6} r={3.5} fill="#0F172A" stroke="#14B8A6" strokeWidth={1.2} />
+                    <circle cx={cx + 5} cy={cy - 6} r={3.5} fill="#1C1917" stroke="#FACC15" strokeWidth={1.2} />
                   ) : null}
                 </g>
               );
             })}
 
             {/* Track direction & intermediate kilometre post markers */}
-            <text x="42" y="22" fontSize="10" fill="#14B8A6" fontFamily="monospace" fontWeight="bold">
+            <text x="42" y="22" fontSize="10" fill="#FACC15" fontFamily="monospace" fontWeight="bold">
               TRACK UP ▸
             </text>
             <text x="42" y="214" fontSize="10" fill="#94a3b8" fontFamily="monospace" fontWeight="bold">
@@ -260,8 +260,8 @@ export function SpatialCorridorPanel({
             const hovSeg = segments.find((s) => s.id === (hoveredSegmentId ?? selectedSegmentId));
             if (!hovSeg) return null;
             return (
-              <div className="liquid-glass-dark animate-fade-up pointer-events-none absolute right-3 top-2.5 flex items-center gap-2.5 rounded-xl px-3 py-1.5 text-[11px] text-slate-100 shadow-xl">
-                <span className="font-mono font-bold text-[#14B8A6]">{hovSeg.segment_code}</span>
+              <div className="liquid-glass-dark animate-fade-up pointer-events-none absolute right-3 top-2.5 flex items-center gap-2.5 rounded-xl px-3 py-1.5 text-[11px] text-[#F8FAFC] shadow-xl">
+                <span className="font-mono font-bold text-[#FACC15]">{hovSeg.segment_code}</span>
                 <span className="tabular-nums text-slate-300">
                   {formatMm(hovSeg.latest.observed_longitudinal_mm)}
                 </span>
@@ -270,7 +270,7 @@ export function SpatialCorridorPanel({
             );
           })()}
 
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 bg-slate-900/80 px-3 py-2 text-[11px] text-slate-400">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-stone-800 bg-stone-900/80 px-3 py-2 text-[11px] text-slate-400">
             <div className="flex flex-wrap items-center gap-3">
               <span className="inline-flex items-center gap-1">
                 <span className="h-2.5 w-2.5 rounded-full bg-red-600" /> High
@@ -286,7 +286,7 @@ export function SpatialCorridorPanel({
               </span>
             </div>
             <span className="inline-flex items-center gap-1 text-[10px] font-medium text-slate-400">
-              <span className="h-2 w-2 rounded-full bg-[#0F172A] ring-1 ring-[#14B8A6]" /> Vision AI Scan Linked
+              <span className="h-2 w-2 rounded-full bg-[#1C1917] ring-1 ring-[#FACC15]" /> Vision AI Scan Linked
             </span>
           </div>
         </div>
@@ -296,10 +296,10 @@ export function SpatialCorridorPanel({
       <div className="liquid-glass animate-fade-up flex flex-col rounded-2xl p-4 lg:col-span-5">
         <div className="mb-2.5 flex items-center justify-between">
           <div>
-            <h2 className="text-sm font-bold text-slate-100">Active Violations &amp; AI Alerts</h2>
+            <h2 className="text-sm font-bold text-[#F8FAFC]">Active Violations &amp; AI Alerts</h2>
             <p className="text-[11px] text-slate-400">Unified geometry violations, vision defects &amp; stale forecasts</p>
           </div>
-          <span className="rounded-full bg-[#0D9488] px-2 py-0.5 font-mono text-[11px] font-bold tabular-nums text-white">
+          <span className="rounded-full bg-[#F97316] px-2 py-0.5 font-mono text-[11px] font-bold tabular-nums text-white">
             {violations.length}
           </span>
         </div>
@@ -317,8 +317,8 @@ export function SpatialCorridorPanel({
               onClick={() => setFeedFilter(tab.key)}
               className={`rounded-full px-2.5 py-0.5 font-semibold transition ${
                 feedFilter === tab.key
-                  ? "bg-[#0D9488] text-white"
-                  : "border border-slate-800 bg-[#0D1424] text-slate-400 hover:bg-slate-900/70"
+                  ? "bg-[#F97316] text-white"
+                  : "border border-stone-800 bg-[#181412] text-slate-400 hover:bg-stone-900/70"
               }`}
             >
               {tab.label}
@@ -328,7 +328,7 @@ export function SpatialCorridorPanel({
 
         <div className="max-h-60 flex-1 space-y-1.5 overflow-y-auto pr-1">
           {visibleViolations.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-slate-800 p-6 text-center text-xs text-slate-400">
+            <div className="rounded-xl border border-dashed border-stone-800 p-6 text-center text-xs text-slate-400">
               No active violations in this filter category.
             </div>
           ) : (
@@ -345,8 +345,8 @@ export function SpatialCorridorPanel({
                   onClick={() => onSelectSegment(v.segmentId)}
                   className={`flex w-full items-start justify-between gap-2 rounded-xl border px-3 py-2 text-left text-xs transition ${
                     isSel
-                      ? "border-[#0D9488] bg-teal-950/50 shadow-sm"
-                      : "border-slate-800 bg-slate-900/80 hover:border-slate-700 hover:bg-slate-800/80"
+                      ? "border-[#F97316] bg-orange-950/45 shadow-sm"
+                      : "border-stone-800 bg-stone-900/80 hover:border-stone-700 hover:bg-stone-800/80"
                   }`}
                 >
                   <div className="flex min-w-0 items-start gap-2">
@@ -355,12 +355,12 @@ export function SpatialCorridorPanel({
                         v.category === "critical"
                           ? "text-red-600"
                           : v.category === "vision"
-                            ? "text-[#14B8A6]"
+                            ? "text-[#FACC15]"
                             : "text-amber-600"
                       }`}
                     />
                     <div className="min-w-0">
-                      <div className="truncate font-semibold text-slate-100">{v.title}</div>
+                      <div className="truncate font-semibold text-[#F8FAFC]">{v.title}</div>
                       <div className="mt-0.5 truncate font-mono text-[10px] text-slate-400">
                         {v.segmentCode} · {v.chainage}
                       </div>

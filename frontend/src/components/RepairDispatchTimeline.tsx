@@ -31,8 +31,8 @@ export function RepairDispatchTimeline({ workOrders }: { workOrders: WorkOrder[]
     <div className="liquid-glass animate-fade-up rounded-2xl p-4">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="flex items-center gap-1.5 text-sm font-bold text-slate-100">
-            <CalendarClock className="h-4 w-4 text-[#14B8A6]" />
+          <h2 className="flex items-center gap-1.5 text-sm font-bold text-[#F8FAFC]">
+            <CalendarClock className="h-4 w-4 text-[#FACC15]" />
             <span>Maintenance Gang &amp; Repair Dispatch Schedule</span>
           </h2>
           <p className="text-[11px] text-slate-400">
@@ -42,30 +42,30 @@ export function RepairDispatchTimeline({ workOrders }: { workOrders: WorkOrder[]
         </div>
         <Link
           to={`/app/maintenance/work-orders${qs}`}
-          className="text-xs font-semibold text-[#14B8A6] hover:underline"
+          className="text-xs font-semibold text-[#FACC15] hover:underline"
         >
           Manage All Work Orders →
         </Link>
       </div>
 
       {active.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-slate-800 bg-slate-900/50 p-6 text-center text-xs text-slate-400">
+        <div className="rounded-xl border border-dashed border-stone-800 bg-stone-900/50 p-6 text-center text-xs text-slate-400">
           All scheduled work orders are currently closed. Dispatch a new order from the Priority Queue or Segment Drawer.
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-slate-800 bg-[#070B14]/80">
-          <div className="grid min-w-[640px] grid-cols-12 border-b border-slate-800 bg-slate-900/90 px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+        <div className="overflow-x-auto rounded-xl border border-stone-800 bg-[#0C0A09]/80">
+          <div className="grid min-w-[640px] grid-cols-12 border-b border-stone-800 bg-stone-900/90 px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
             <div className="col-span-2">Track Gang</div>
             <div className="col-span-3">Queued / Open</div>
             <div className="col-span-4">Assigned Crew</div>
             <div className="col-span-3">In Progress</div>
           </div>
-          <div className="divide-y divide-slate-800/80">
+          <div className="divide-y divide-stone-800/80">
             {trackKeys.map((tr) => (
               <div key={tr} className="grid min-w-[640px] grid-cols-12 items-start gap-2 px-3 py-2.5">
                 <div className="col-span-2 pt-1">
-                  <span className="inline-flex items-center gap-1 rounded bg-slate-800 px-2 py-0.5 font-mono text-[11px] font-bold text-slate-100">
-                    <Wrench className="h-3 w-3 text-[#14B8A6]" />
+                  <span className="inline-flex items-center gap-1 rounded bg-stone-800 px-2 py-0.5 font-mono text-[11px] font-bold text-[#F8FAFC]">
+                    <Wrench className="h-3 w-3 text-[#FACC15]" />
                     TRACK {tr}
                   </span>
                 </div>
@@ -75,7 +75,7 @@ export function RepairDispatchTimeline({ workOrders }: { workOrders: WorkOrder[]
                   return (
                     <div key={stage} className={`${colSpan} space-y-1.5`}>
                       {stageItems.length === 0 ? (
-                        <div className="rounded-lg border border-dashed border-slate-800/80 px-2 py-2 text-center text-[10px] text-slate-600">
+                        <div className="rounded-lg border border-dashed border-stone-800/80 px-2 py-2 text-center text-[10px] text-slate-600">
                           —
                         </div>
                       ) : (
@@ -83,12 +83,12 @@ export function RepairDispatchTimeline({ workOrders }: { workOrders: WorkOrder[]
                           <Link
                             key={wo.id}
                             to={`/app/maintenance/work-orders/${wo.id}${qs}`}
-                            className={`block rounded-lg border border-slate-800 px-2.5 py-2 text-xs transition hover:border-[#14B8A6]/60 ${
+                            className={`block rounded-lg border border-stone-800 px-2.5 py-2 text-xs transition hover:border-[#FACC15]/60 ${
                               PRIORITY_COLOR[wo.priority_grade_snapshot] || PRIORITY_COLOR.Normal
                             }`}
                           >
                             <div className="flex items-center justify-between gap-1">
-                              <span className="font-mono text-[11px] font-bold text-[#14B8A6]">
+                              <span className="font-mono text-[11px] font-bold text-[#FACC15]">
                                 #{wo.id} · {wo.segment_code}
                               </span>
                               <WorkOrderStatusBadge status={wo.status} />

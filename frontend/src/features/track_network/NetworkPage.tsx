@@ -135,7 +135,7 @@ export function NetworkPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-slate-100">
+          <h1 className="text-xl font-bold tracking-tight text-[#F8FAFC]">
             Track Network &amp; Segments
           </h1>
           <p className="mt-0.5 text-xs text-slate-400">
@@ -143,18 +143,18 @@ export function NetworkPage() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-lg border border-slate-700 bg-[#0D1424] p-0.5 text-xs">
+          <div className="inline-flex rounded-lg border border-stone-700 bg-[#181412] p-0.5 text-xs">
             <button
               type="button"
               onClick={() => setDenseRows(false)}
-              className={`rounded-md px-2 py-1 font-medium ${!denseRows ? "bg-[#0D9488] text-white" : "text-slate-400"}`}
+              className={`rounded-md px-2 py-1 font-medium ${!denseRows ? "bg-[#F97316] text-white" : "text-slate-400"}`}
             >
               Comfortable
             </button>
             <button
               type="button"
               onClick={() => setDenseRows(true)}
-              className={`rounded-md px-2 py-1 font-medium ${denseRows ? "bg-[#0D9488] text-white" : "text-slate-400"}`}
+              className={`rounded-md px-2 py-1 font-medium ${denseRows ? "bg-[#F97316] text-white" : "text-slate-400"}`}
             >
               Compact
             </button>
@@ -168,7 +168,7 @@ export function NetworkPage() {
               setMaxChainage("");
               setInspectedAfter("");
             }}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-[#0D1424] px-3 py-1.5 text-xs font-medium text-slate-300 hover:bg-slate-900/70"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-stone-700 bg-[#181412] px-3 py-1.5 text-xs font-medium text-slate-300 hover:bg-stone-900/70"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             <span>Reset Filters</span>
@@ -187,7 +187,7 @@ export function NetworkPage() {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="CORR-01-UP..."
-              className="w-full rounded-lg border border-slate-700 py-1.5 pl-8 pr-2.5 text-xs"
+              className="w-full rounded-lg border border-stone-700 py-1.5 pl-8 pr-2.5 text-xs"
             />
           </div>
         </label>
@@ -196,7 +196,7 @@ export function NetworkPage() {
           <select
             value={severityFilter}
             onChange={(e) => applyUrlFilters(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-slate-700 bg-[#0D1424] px-2.5 py-1.5 text-xs"
+            className="mt-1 w-full rounded-lg border border-stone-700 bg-[#181412] px-2.5 py-1.5 text-xs"
           >
             <option value="">All conditions</option>
             <option value="High">High (Critical)</option>
@@ -212,7 +212,7 @@ export function NetworkPage() {
             value={minChainage}
             onChange={(e) => setMinChainage(e.target.value)}
             placeholder="0"
-            className="mt-1 w-full rounded-lg border border-slate-700 px-2.5 py-1.5 text-xs tabular-nums"
+            className="mt-1 w-full rounded-lg border border-stone-700 px-2.5 py-1.5 text-xs tabular-nums"
           />
         </label>
         <label className="text-xs font-medium text-slate-300">
@@ -222,7 +222,7 @@ export function NetworkPage() {
             value={maxChainage}
             onChange={(e) => setMaxChainage(e.target.value)}
             placeholder="1200"
-            className="mt-1 w-full rounded-lg border border-slate-700 px-2.5 py-1.5 text-xs tabular-nums"
+            className="mt-1 w-full rounded-lg border border-stone-700 px-2.5 py-1.5 text-xs tabular-nums"
           />
         </label>
         <label className="text-xs font-medium text-slate-300">
@@ -231,7 +231,7 @@ export function NetworkPage() {
             type="date"
             value={inspectedAfter}
             onChange={(e) => setInspectedAfter(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-slate-700 px-2.5 py-1.5 text-xs tabular-nums"
+            className="mt-1 w-full rounded-lg border border-stone-700 px-2.5 py-1.5 text-xs tabular-nums"
           />
         </label>
       </div>
@@ -254,10 +254,10 @@ export function NetworkPage() {
             {geoPoints ? (
               <div className="liquid-glass animate-fade-up rounded-2xl p-4 shadow-sm lg:col-span-5">
                 <div className="mb-2 flex items-center justify-between">
-                  <h2 className="text-sm font-bold text-slate-100">Corridor Geographic Map</h2>
+                  <h2 className="text-sm font-bold text-[#F8FAFC]">Corridor Geographic Map</h2>
                   <span className="font-mono text-[10px] text-slate-400">WGS84 Source Coordinates</span>
                 </div>
-                <svg viewBox="0 0 600 205" className="w-full rounded-lg border border-slate-800 bg-[#0F172A]">
+                <svg viewBox="0 0 600 205" className="w-full rounded-lg border border-stone-800 bg-[#1C1917]">
                   {geoPoints.map(({ seg, x1, y1, x2, y2 }) => {
                     const g = seg.latest.effective_grade || "Normal";
                     const isSel = seg.id === selectedId;
@@ -277,7 +277,7 @@ export function NetworkPage() {
                           strokeLinecap="round"
                         />
                         {isSel ? (
-                          <circle cx={(x1 + x2) / 2} cy={(y1 + y2) / 2} r={7} fill="#ffffff" stroke="#0F172A" strokeWidth={2.5} />
+                          <circle cx={(x1 + x2) / 2} cy={(y1 + y2) / 2} r={7} fill="#ffffff" stroke="#1C1917" strokeWidth={2.5} />
                         ) : null}
                       </g>
                     );
@@ -286,7 +286,7 @@ export function NetworkPage() {
                 {activeSegment ? (
                   <div className="mt-3 flex items-center justify-between rounded-lg border border-sky-500/35 bg-sky-950/50 p-3 text-xs">
                     <div>
-                      <div className="font-mono font-bold text-slate-100">{activeSegment.segment_code}</div>
+                      <div className="font-mono font-bold text-[#F8FAFC]">{activeSegment.segment_code}</div>
                       <div className="text-[11px] text-slate-400 tabular-nums">
                         {formatChainage(activeSegment.start_chainage_m, activeSegment.end_chainage_m)} ·{" "}
                         {formatMm(activeSegment.latest.observed_longitudinal_mm)}
@@ -294,7 +294,7 @@ export function NetworkPage() {
                     </div>
                     <Link
                       to={`/app/segments/${activeSegment.id}${buildQueryString()}`}
-                      className="inline-flex items-center gap-1 rounded-lg bg-[#0D9488] px-3 py-1.5 text-xs font-semibold text-white"
+                      className="inline-flex items-center gap-1 rounded-lg bg-[#F97316] px-3 py-1.5 text-xs font-semibold text-white"
                     >
                       <span>Detail</span>
                       <ArrowRight className="h-3.5 w-3.5" />
@@ -306,7 +306,7 @@ export function NetworkPage() {
 
             <div className={`liquid-glass animate-fade-up rounded-2xl p-4 shadow-sm ${geoPoints ? "lg:col-span-7" : "lg:col-span-12"}`}>
               <div className="mb-3 flex items-center justify-between">
-                <h2 className="text-sm font-bold text-slate-100">Linear Chainage View</h2>
+                <h2 className="text-sm font-bold text-[#F8FAFC]">Linear Chainage View</h2>
                 <span className="text-xs font-semibold tabular-nums text-slate-400">{segments.length} segments</span>
               </div>
               <ChainageStrip
@@ -402,7 +402,7 @@ export function NetworkPage() {
                         ])
                       );
                     }}
-                    className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-[#0D1424] px-3 py-1.5 font-semibold text-slate-300 hover:bg-slate-900/70"
+                    className="inline-flex items-center gap-1 rounded-lg border border-stone-700 bg-[#181412] px-3 py-1.5 font-semibold text-slate-300 hover:bg-stone-900/70"
                   >
                     <Download className="h-3.5 w-3.5" />
                     <span>Export Selected</span>
@@ -412,7 +412,7 @@ export function NetworkPage() {
                   <button
                     type="button"
                     onClick={() => setCheckedIds([])}
-                    className="text-slate-400 hover:text-slate-100"
+                    className="text-slate-400 hover:text-[#F8FAFC]"
                   >
                     Clear
                   </button>
@@ -424,7 +424,7 @@ export function NetworkPage() {
           {/* Sortable Track Segment Table */}
           <div className="max-h-[560px] overflow-auto liquid-glass animate-fade-up rounded-2xl">
             <table className="w-full text-left text-xs">
-              <thead className="sticky top-0 z-10 border-b border-slate-800 bg-[#070B14] text-[11px] font-semibold uppercase tracking-wider text-slate-400 shadow-sm">
+              <thead className="sticky top-0 z-10 border-b border-stone-800 bg-[#0C0A09] text-[11px] font-semibold uppercase tracking-wider text-slate-400 shadow-sm">
                 <tr>
                   <th className="w-8 px-3 py-2.5">
                     <input
@@ -434,11 +434,11 @@ export function NetworkPage() {
                       onChange={(e) =>
                         setCheckedIds(e.target.checked ? segments.map((s) => s.id) : [])
                       }
-                      className="rounded border-slate-700 text-[#14B8A6]"
+                      className="rounded border-stone-700 text-[#FACC15]"
                     />
                   </th>
                   <th className="px-4 py-2.5">
-                    <button type="button" onClick={() => toggleSort("segment_code")} className="inline-flex items-center gap-1 hover:text-slate-100">
+                    <button type="button" onClick={() => toggleSort("segment_code")} className="inline-flex items-center gap-1 hover:text-[#F8FAFC]">
                       <span>Segment ID</span>
                       <ArrowDownUp className="h-3 w-3" />
                     </button>
@@ -448,19 +448,19 @@ export function NetworkPage() {
                   <th className="px-3 py-2.5">Latest Condition</th>
                   <th className="px-3 py-2.5">Review Status</th>
                   <th className="px-3 py-2.5 text-right">
-                    <button type="button" onClick={() => toggleSort("observed_mm")} className="inline-flex items-center gap-1 hover:text-slate-100">
+                    <button type="button" onClick={() => toggleSort("observed_mm")} className="inline-flex items-center gap-1 hover:text-[#F8FAFC]">
                       <span>Observed</span>
                       <ArrowDownUp className="h-3 w-3" />
                     </button>
                   </th>
                   <th className="px-3 py-2.5 text-right">
-                    <button type="button" onClick={() => toggleSort("change_mm")} className="inline-flex items-center gap-1 hover:text-slate-100">
+                    <button type="button" onClick={() => toggleSort("change_mm")} className="inline-flex items-center gap-1 hover:text-[#F8FAFC]">
                       <span>Deterioration Trend</span>
                       <ArrowDownUp className="h-3 w-3" />
                     </button>
                   </th>
                   <th className="px-3 py-2.5">
-                    <button type="button" onClick={() => toggleSort("observed_at")} className="inline-flex items-center gap-1 hover:text-slate-100">
+                    <button type="button" onClick={() => toggleSort("observed_at")} className="inline-flex items-center gap-1 hover:text-[#F8FAFC]">
                       <span>Last Inspection</span>
                       <ArrowDownUp className="h-3 w-3" />
                     </button>
@@ -468,7 +468,7 @@ export function NetworkPage() {
                   <th className="px-3 py-2.5">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/80">
+              <tbody className="divide-y divide-stone-800/80">
                 {segments.map((s) => {
                   const padY = denseRows ? "py-1.5" : "py-2.5";
                   const isChecked = checkedIds.includes(s.id);
@@ -476,7 +476,7 @@ export function NetworkPage() {
                   <tr
                     key={s.id}
                     onClick={() => setSelectedId(s.id)}
-                    className={`cursor-pointer transition hover:bg-slate-900/70 ${
+                    className={`cursor-pointer transition hover:bg-stone-900/70 ${
                       selectedId === s.id ? "bg-sky-950/50" : ""
                     }`}
                   >
@@ -490,10 +490,10 @@ export function NetworkPage() {
                             e.target.checked ? [...prev, s.id] : prev.filter((id) => id !== s.id)
                           )
                         }
-                        className="rounded border-slate-700 text-[#14B8A6]"
+                        className="rounded border-stone-700 text-[#FACC15]"
                       />
                     </td>
-                    <td className={`px-4 ${padY} font-mono font-semibold text-[#14B8A6]`}>
+                    <td className={`px-4 ${padY} font-mono font-semibold text-[#FACC15]`}>
                       <Link
                         to={`/app/segments/${s.id}${buildQueryString()}`}
                         onClick={(e) => e.stopPropagation()}
@@ -532,7 +532,7 @@ export function NetworkPage() {
                       <Link
                         to={`/app/segments/${s.id}${buildQueryString()}`}
                         onClick={(e) => e.stopPropagation()}
-                        className="text-xs font-semibold text-[#14B8A6] hover:underline"
+                        className="text-xs font-semibold text-[#FACC15] hover:underline"
                       >
                         Inspect →
                       </Link>

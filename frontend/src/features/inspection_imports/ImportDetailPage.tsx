@@ -64,13 +64,13 @@ export function ImportDetailPage() {
         <div className="flex items-center gap-3">
           <Link
             to={`/app/inspections${buildQueryString()}`}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900/70 px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:bg-slate-800/80"
+            className="inline-flex items-center gap-1 rounded-lg border border-stone-700 bg-stone-900/70 px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:bg-stone-800/80"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>All Imports</span>
           </Link>
           <div>
-            <h1 className="text-xl font-bold tracking-tight text-slate-100">
+            <h1 className="text-xl font-bold tracking-tight text-[#F8FAFC]">
               Import #{imp.id} · {imp.filename}
             </h1>
             <p className="text-xs text-slate-400 tabular-nums">
@@ -83,7 +83,7 @@ export function ImportDetailPage() {
           {imp.issues.length > 0 ? (
             <a
               href={`/api/v1/inspection-imports/${imp.id}/errors.csv`}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-[#0D1424] px-3 py-1.5 text-xs font-semibold text-slate-200 hover:bg-slate-900/70"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-stone-700 bg-[#181412] px-3 py-1.5 text-xs font-semibold text-slate-200 hover:bg-stone-900/70"
             >
               <Download className="h-3.5 w-3.5 text-blue-600" />
               <span>Download Error &amp; Warning CSV</span>
@@ -118,7 +118,7 @@ export function ImportDetailPage() {
           <div
             key={st.step}
             className={`flex items-center gap-2 rounded-lg px-3 py-2 font-semibold ${
-              st.done ? "bg-emerald-950/45 text-emerald-300" : "bg-slate-900/70 text-slate-400"
+              st.done ? "bg-emerald-950/45 text-emerald-300" : "bg-stone-900/70 text-slate-400"
             }`}
           >
             <CheckCircle2 className={`h-4 w-4 ${st.done ? "text-emerald-600" : "text-slate-300"}`} />
@@ -186,8 +186,8 @@ export function ImportDetailPage() {
       {/* Validation Issues Table */}
       {imp.issues.length > 0 ? (
         <div className="overflow-hidden liquid-glass animate-fade-up rounded-2xl">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 px-4 py-3">
-            <h2 className="text-sm font-bold text-slate-100">Validation Errors, Warnings &amp; Duplicates</h2>
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-800 px-4 py-3">
+            <h2 className="text-sm font-bold text-[#F8FAFC]">Validation Errors, Warnings &amp; Duplicates</h2>
             <div className="flex gap-1.5 text-[11px]">
               {(["all", "error", "warning", "duplicate"] as const).map((f) => (
                 <button
@@ -196,8 +196,8 @@ export function ImportDetailPage() {
                   onClick={() => setIssueFilter(f)}
                   className={`rounded-full px-2.5 py-0.5 font-semibold capitalize transition ${
                     issueFilter === f
-                      ? "bg-slate-900 text-white"
-                      : "border border-slate-800 bg-slate-900/70 text-slate-400 hover:bg-slate-800/80"
+                      ? "bg-stone-900 text-white"
+                      : "border border-stone-800 bg-stone-900/70 text-slate-400 hover:bg-stone-800/80"
                   }`}
                 >
                   {f}
@@ -207,7 +207,7 @@ export function ImportDetailPage() {
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-slate-800 bg-slate-900/70 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              <thead className="border-b border-stone-800 bg-stone-900/70 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                 <tr>
                   <th className="px-4 py-2">CSV Row #</th>
                   <th className="px-3 py-2">Source Record ID</th>
@@ -216,7 +216,7 @@ export function ImportDetailPage() {
                   <th className="px-3 py-2">Reason</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/80">
+              <tbody className="divide-y divide-stone-800/80">
                 {filteredIssues.map((iss, idx) => (
                   <tr key={idx}>
                     <td className="px-4 py-2 font-semibold tabular-nums">{iss.row_number}</td>
@@ -230,7 +230,7 @@ export function ImportDetailPage() {
                             ? "border-red-500/35 bg-red-950/50 text-red-300"
                             : iss.severity === "warning"
                             ? "border-amber-500/35 bg-amber-950/45 text-amber-300"
-                            : "border-slate-800 bg-slate-800/80 text-slate-300"
+                            : "border-stone-800 bg-stone-800/80 text-slate-300"
                         }`}
                       >
                         {iss.severity}
@@ -248,12 +248,12 @@ export function ImportDetailPage() {
 
       {/* Row Preview */}
       <div className="overflow-hidden liquid-glass animate-fade-up rounded-2xl">
-        <div className="border-b border-slate-800 px-4 py-3">
-          <h2 className="text-sm font-bold text-slate-100">Row Preview</h2>
+        <div className="border-b border-stone-800 px-4 py-3">
+          <h2 className="text-sm font-bold text-[#F8FAFC]">Row Preview</h2>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-slate-800 bg-slate-900/70 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            <thead className="border-b border-stone-800 bg-stone-900/70 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
               <tr>
                 <th className="px-4 py-2">Row #</th>
                 <th className="px-3 py-2">Source Record ID</th>
@@ -262,7 +262,7 @@ export function ImportDetailPage() {
                 <th className="px-3 py-2">Outcome</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/80">
+            <tbody className="divide-y divide-stone-800/80">
               {imp.preview_rows.map((r) => (
                 <tr key={r.row_number}>
                   <td className="px-4 py-2 tabular-nums">{r.row_number}</td>

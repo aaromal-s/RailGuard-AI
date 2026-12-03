@@ -32,21 +32,21 @@ export function StackedHealthChart({ timeline }: { timeline?: CorridorTimelineRe
       <div className="flex flex-wrap items-center gap-4 text-xs">
         <span className="inline-flex items-center gap-1.5 font-semibold text-slate-300">
           <span className="h-2.5 w-2.5 rounded-sm bg-emerald-600" />
-          Normal <strong className="tabular-nums text-slate-100">{latest.Normal}%</strong>
+          Normal <strong className="tabular-nums text-[#F8FAFC]">{latest.Normal}%</strong>
         </span>
         <span className="inline-flex items-center gap-1.5 font-semibold text-slate-300">
           <span className="h-2.5 w-2.5 rounded-sm bg-amber-500" />
-          At Risk (Low/Mod) <strong className="tabular-nums text-slate-100">{latest.Warning}%</strong>
+          At Risk (Low/Mod) <strong className="tabular-nums text-[#F8FAFC]">{latest.Warning}%</strong>
         </span>
         <span className="inline-flex items-center gap-1.5 font-semibold text-slate-300">
           <span className="h-2.5 w-2.5 rounded-sm bg-red-600" />
-          Poor / Critical <strong className="tabular-nums text-slate-100">{latest.Critical}%</strong>
+          Poor / Critical <strong className="tabular-nums text-[#F8FAFC]">{latest.Critical}%</strong>
         </span>
       </div>
       <div className="h-44 w-full">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" vertical={false} />
+            <CartesianGrid strokeDasharray="3 3" stroke="#292524" vertical={false} />
             <XAxis dataKey="period" tick={{ fontSize: 10 }} />
             <YAxis unit="%" domain={[0, 100]} tick={{ fontSize: 10 }} />
             <Tooltip formatter={(val: unknown, name: unknown) => [`${val}%`, String(name)]} />

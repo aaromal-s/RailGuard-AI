@@ -22,9 +22,9 @@ interface TracePoint {
 }
 
 const CHANNELS = [
-  { key: "longitudinal", label: "Longitudinal Level (mm)", color: "#14B8A6", limit: 15 },
+  { key: "longitudinal", label: "Longitudinal Level (mm)", color: "#FACC15", limit: 15 },
   { key: "alignment", label: "Alignment Deviation (mm)", color: "#F59E0B", limit: 12 },
-  { key: "gauge", label: "Track Gauge (mm)", color: "#38BDF8", limit: 10 },
+  { key: "gauge", label: "Track Gauge (mm)", color: "#FACC15", limit: 10 },
   { key: "twist", label: "Track Twist (mm)", color: "#FB7185", limit: 8 },
 ] as const;
 
@@ -60,7 +60,7 @@ export function TrvWaveformStrip({
   }, [segments, currentTrack]);
 
   return (
-    <div className="liquid-glass-dark animate-fade-up rounded-2xl p-4 text-slate-100 shadow-lg">
+    <div className="liquid-glass-dark animate-fade-up rounded-2xl p-4 text-[#F8FAFC] shadow-lg">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5">
         <div>
           <h3 className="text-sm font-bold tracking-tight text-white">
@@ -70,14 +70,14 @@ export function TrvWaveformStrip({
             Synchronized 4-channel linear track recording trace (0 m → 1200 m) · click any point to inspect
           </p>
         </div>
-        <div className="flex items-center gap-1.5 rounded-lg border border-white/15 bg-[#0D1424]/5 p-0.5 text-[11px]">
+        <div className="flex items-center gap-1.5 rounded-lg border border-white/15 bg-[#181412]/5 p-0.5 text-[11px]">
           {tracks.map((tr) => (
             <button
               key={tr}
               type="button"
               onClick={() => setActiveTrack(tr)}
               className={`rounded-md px-2.5 py-1 font-mono font-semibold transition ${
-                currentTrack === tr ? "bg-[#0D9488] text-white" : "text-slate-300 hover:text-white"
+                currentTrack === tr ? "bg-[#F97316] text-white" : "text-slate-300 hover:text-white"
               }`}
             >
               TRACK {tr}
@@ -88,7 +88,7 @@ export function TrvWaveformStrip({
 
       <div className="space-y-2">
         {CHANNELS.map((ch, idx) => (
-          <div key={ch.key} className="rounded-lg border border-white/10 bg-slate-950/70 px-3 py-2">
+          <div key={ch.key} className="rounded-lg border border-white/10 bg-[#0C0A09]/70 px-3 py-2">
             <div className="mb-1 flex items-center justify-between text-[11px]">
               <span className="flex items-center gap-2 font-mono font-semibold" style={{ color: ch.color }}>
                 <span className="h-2 w-2 rounded-full" style={{ backgroundColor: ch.color }} />

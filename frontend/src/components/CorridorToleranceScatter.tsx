@@ -87,7 +87,7 @@ export function CorridorToleranceScatter({
   const critLen = Math.max(0, circ - safeLen - warnLen);
 
   return (
-    <div className="liquid-glass-dark animate-fade-up rounded-2xl p-4 text-slate-100">
+    <div className="liquid-glass-dark animate-fade-up rounded-2xl p-4 text-[#F8FAFC]">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5">
         <div>
           <h3 className="text-sm font-bold tracking-tight text-white">
@@ -97,14 +97,14 @@ export function CorridorToleranceScatter({
             Chainage measurements plotted inside Safe, Warning, and Critical engineering bounds · click any node
           </p>
         </div>
-        <div className="inline-flex rounded-lg border border-white/15 bg-[#0D1424]/5 p-0.5 text-[11px]">
+        <div className="inline-flex rounded-lg border border-white/15 bg-[#181412]/5 p-0.5 text-[11px]">
           {(Object.keys(CHANNEL_META) as ChannelKey[]).map((key) => (
             <button
               key={key}
               type="button"
               onClick={() => setChannel(key)}
               className={`rounded-md px-2.5 py-1 font-medium transition ${
-                channel === key ? "bg-[#0D9488] text-white" : "text-slate-300 hover:text-white"
+                channel === key ? "bg-[#F97316] text-white" : "text-slate-300 hover:text-white"
               }`}
             >
               {CHANNEL_META[key].label.split(" ")[0]}
@@ -115,7 +115,7 @@ export function CorridorToleranceScatter({
 
       <div className="grid items-center gap-4 md:grid-cols-12">
         {/* Left Ring Gauge Summary (Cemit Visualizer Style) */}
-        <div className="flex flex-row items-center justify-around gap-4 rounded-xl border border-white/10 bg-[#0D1424]/[0.03] p-3.5 md:col-span-4 md:flex-col md:justify-center">
+        <div className="flex flex-row items-center justify-around gap-4 rounded-xl border border-white/10 bg-[#181412]/[0.03] p-3.5 md:col-span-4 md:flex-col md:justify-center">
           <div className="relative h-28 w-28 shrink-0">
             <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90">
               <circle cx="50" cy="50" r={radius} fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="10" />
@@ -200,13 +200,13 @@ export function CorridorToleranceScatter({
               <ReferenceArea y1={meta.warnLow} y2={meta.critLow} fill="#d97706" fillOpacity={0.22} />
               <ReferenceArea y1={meta.critLow} y2={meta.maxY} fill="#dc2626" fillOpacity={0.24} />
               <Tooltip
-                cursor={{ stroke: "#14B8A6", strokeDasharray: "3 3" }}
+                cursor={{ stroke: "#FACC15", strokeDasharray: "3 3" }}
                 content={({ active, payload }) => {
                   if (!active || !payload?.length) return null;
                   const p = payload[0].payload as (typeof points)[number];
                   return (
-                    <div className="rounded-lg border border-white/15 bg-slate-950/95 px-3 py-2 text-xs text-slate-100 shadow-xl">
-                      <div className="font-mono font-bold text-teal-300">{p.code}</div>
+                    <div className="rounded-lg border border-white/15 bg-[#0C0A09]/95 px-3 py-2 text-xs text-[#F8FAFC] shadow-xl">
+                      <div className="font-mono font-bold text-amber-300">{p.code}</div>
                       <div className="mt-0.5 tabular-nums">
                         {meta.label}: <strong>{p.value} {meta.unit}</strong>
                       </div>
@@ -241,7 +241,7 @@ export function CorridorToleranceScatter({
                     <Cell
                       key={p.id}
                       fill={fill}
-                      stroke={isSel ? "#14B8A6" : "#0f172a"}
+                      stroke={isSel ? "#FACC15" : "#1c1917"}
                       strokeWidth={isSel ? 3.5 : 1.2}
                     />
                   );

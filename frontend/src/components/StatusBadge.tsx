@@ -14,7 +14,7 @@ export function VerificationBadge({ status }: { status: string }) {
     );
   }
   return (
-    <span className="inline-flex items-center rounded border border-slate-800 bg-slate-800/80 px-2 py-0.5 text-xs font-medium text-slate-400">
+    <span className="inline-flex items-center rounded border border-stone-800 bg-stone-800/80 px-2 py-0.5 text-xs font-medium text-slate-400">
       Unassessed
     </span>
   );
@@ -33,15 +33,15 @@ export function ForecastStatusBadge({ status }: { status: string | null | undefi
     },
     unavailable_insufficient_history: {
       label: "Unknown history",
-      cls: "border-slate-700 bg-slate-800/80 text-slate-300",
+      cls: "border-stone-700 bg-stone-800/80 text-slate-300",
     },
     unavailable_basis_mismatch: {
       label: "Basis mismatch",
-      cls: "border-slate-700 bg-slate-800/80 text-slate-300",
+      cls: "border-stone-700 bg-stone-800/80 text-slate-300",
     },
     unavailable_model: {
       label: "Unavailable",
-      cls: "border-slate-700 bg-slate-800/80 text-slate-300",
+      cls: "border-stone-700 bg-stone-800/80 text-slate-300",
     },
   };
   const info = styles[s] || styles.unavailable_model;
@@ -54,7 +54,7 @@ export function ForecastStatusBadge({ status }: { status: string | null | undefi
 
 export function WorkOrderStatusBadge({ status }: { status: string }) {
   const styles: Record<string, string> = {
-    Open: "border-slate-700 bg-slate-800/80 text-slate-200",
+    Open: "border-stone-700 bg-stone-800/80 text-slate-200",
     Assigned: "border-sky-500/35 bg-sky-950/50 text-sky-300",
     "In Progress": "border-amber-500/35 bg-amber-950/45 text-amber-300",
     Closed: "border-emerald-500/35 bg-emerald-950/45 text-emerald-300",

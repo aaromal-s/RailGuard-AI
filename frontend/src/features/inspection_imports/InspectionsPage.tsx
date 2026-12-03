@@ -197,16 +197,16 @@ export function InspectionsPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-slate-100">Inspections Ingestion</h1>
+          <h1 className="text-xl font-bold tracking-tight text-[#F8FAFC]">Inspections Ingestion</h1>
           <p className="mt-0.5 text-xs text-slate-400">
             Ingest track-geometry CSV datasets or run trained multi-class visual defect detection on railway track imagery.
           </p>
         </div>
         <a
           href="/api/v1/inspection-imports/template"
-          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-[#0D1424] px-3 py-1.5 text-xs font-semibold text-slate-200 shadow-sm hover:bg-slate-900/70"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-stone-700 bg-[#181412] px-3 py-1.5 text-xs font-semibold text-slate-200 shadow-sm hover:bg-stone-900/70"
         >
-          <Download className="h-3.5 w-3.5 text-[#14B8A6]" />
+          <Download className="h-3.5 w-3.5 text-[#FACC15]" />
           <span>Download CSV Template</span>
         </a>
       </div>
@@ -217,7 +217,7 @@ export function InspectionsPage() {
           type="button"
           onClick={() => setActiveTab("csv")}
           className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 font-semibold transition ${
-            activeTab === "csv" ? "bg-[#0D9488] text-white" : "text-slate-400 hover:text-slate-100"
+            activeTab === "csv" ? "bg-[#F97316] text-white" : "text-slate-400 hover:text-[#F8FAFC]"
           }`}
         >
           <FileSpreadsheet className="h-3.5 w-3.5" />
@@ -227,7 +227,7 @@ export function InspectionsPage() {
           type="button"
           onClick={() => setActiveTab("image")}
           className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 font-semibold transition ${
-            activeTab === "image" ? "bg-[#0D9488] text-white" : "text-slate-400 hover:text-slate-100"
+            activeTab === "image" ? "bg-[#F97316] text-white" : "text-slate-400 hover:text-[#F8FAFC]"
           }`}
         >
           <Camera className="h-3.5 w-3.5" />
@@ -238,7 +238,7 @@ export function InspectionsPage() {
       {activeTab === "csv" ? (
         <>
           <div className="liquid-glass animate-fade-up rounded-2xl p-5 shadow-sm">
-            <h2 className="text-sm font-bold text-slate-100">Stage New Inspection CSV</h2>
+            <h2 className="text-sm font-bold text-[#F8FAFC]">Stage New Inspection CSV</h2>
             {!canUpload ? (
               <p className="mt-2 text-xs text-slate-400">
                 Only authorized Inspectors or Administrators can upload inspection CSV files.
@@ -260,9 +260,9 @@ export function InspectionsPage() {
                 />
 
                 {csvPreview && selectedFile ? (
-                  <div className="space-y-4 rounded-xl border border-slate-800 bg-[#070B14] p-4 text-xs">
+                  <div className="space-y-4 rounded-xl border border-stone-800 bg-[#0C0A09] p-4 text-xs">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-semibold text-slate-100">
+                      <span className="font-semibold text-[#F8FAFC]">
                         Dataset Preview: {selectedFile.name} ({csvPreview.rowCount} rows)
                       </span>
                       <span className="text-slate-400">
@@ -272,7 +272,7 @@ export function InspectionsPage() {
                     </div>
 
                     <div className="grid gap-3 md:grid-cols-2">
-                      <div className="rounded-lg border border-slate-800 bg-[#0D1424] p-3">
+                      <div className="rounded-lg border border-stone-800 bg-[#181412] p-3">
                         <div className="font-semibold text-slate-200">Column Mapping &amp; Missingness</div>
                         <div className="mt-2 flex flex-wrap gap-1.5">
                           {CANONICAL_COLUMNS.map((col) => {
@@ -293,13 +293,13 @@ export function InspectionsPage() {
                           })}
                         </div>
                       </div>
-                      <div className="rounded-lg border border-slate-800 bg-[#0D1424] p-3">
+                      <div className="rounded-lg border border-stone-800 bg-[#181412] p-3">
                         <div className="font-semibold text-slate-200">Source Label Distribution</div>
                         <div className="mt-2 flex flex-wrap gap-2">
                           {Object.entries(csvPreview.labelCounts).map(([lbl, cnt]) => (
                             <span
                               key={lbl}
-                              className="rounded-full border border-slate-800 bg-slate-900/70 px-2.5 py-0.5 text-[11px] font-medium"
+                              className="rounded-full border border-stone-800 bg-stone-900/70 px-2.5 py-0.5 text-[11px] font-medium"
                             >
                               {lbl}: <strong>{cnt}</strong>
                             </span>
@@ -309,9 +309,9 @@ export function InspectionsPage() {
                     </div>
 
                     {csvPreview.previewRows.length > 0 ? (
-                      <div className="overflow-x-auto rounded-lg border border-slate-800 bg-[#0D1424]">
+                      <div className="overflow-x-auto rounded-lg border border-stone-800 bg-[#181412]">
                         <table className="w-full text-left text-[11px]">
-                          <thead className="border-b border-slate-800 bg-slate-900/70">
+                          <thead className="border-b border-stone-800 bg-stone-900/70">
                             <tr>
                               {csvPreview.headers.slice(0, 7).map((h) => (
                                 <th key={h} className="px-2.5 py-1.5 font-mono font-semibold text-slate-400">
@@ -320,7 +320,7 @@ export function InspectionsPage() {
                               ))}
                             </tr>
                           </thead>
-                          <tbody className="divide-y divide-slate-800/80">
+                          <tbody className="divide-y divide-stone-800/80">
                             {csvPreview.previewRows.map((r, i) => (
                               <tr key={i}>
                                 {csvPreview.headers.slice(0, 7).map((h) => (
@@ -341,7 +341,7 @@ export function InspectionsPage() {
                   <button
                     type="submit"
                     disabled={!selectedFile || uploadMutation.isPending}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#0D9488] px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-[#0F766E] disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#F97316] px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-[#EA580C] disabled:opacity-50"
                   >
                     <FileUp className="h-3.5 w-3.5" />
                     <span>{uploadMutation.isPending ? "Validating..." : "Upload & Stage Preview"}</span>
@@ -363,7 +363,7 @@ export function InspectionsPage() {
           {importsQuery.data ? (
             <div className="overflow-x-auto liquid-glass animate-fade-up rounded-2xl">
               <table className="w-full text-left text-xs">
-                <thead className="border-b border-slate-800 bg-[#070B14] text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                <thead className="border-b border-stone-800 bg-[#0C0A09] text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                   <tr>
                     <th className="px-4 py-2.5">Batch</th>
                     <th className="px-3 py-2.5">Filename</th>
@@ -376,15 +376,15 @@ export function InspectionsPage() {
                     <th className="px-3 py-2.5">Created (UTC)</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800/80">
+                <tbody className="divide-y divide-stone-800/80">
                   {importsQuery.data.items.map((imp) => (
-                    <tr key={imp.id} className="hover:bg-slate-900/70">
-                      <td className="px-4 py-2.5 font-mono font-semibold text-[#14B8A6]">
+                    <tr key={imp.id} className="hover:bg-stone-900/70">
+                      <td className="px-4 py-2.5 font-mono font-semibold text-[#FACC15]">
                         <Link to={`/app/inspections/${imp.id}${buildQueryString()}`} className="hover:underline">
                           #{imp.id}
                         </Link>
                       </td>
-                      <td className="px-3 py-2.5 font-medium text-slate-100">{imp.filename}</td>
+                      <td className="px-3 py-2.5 font-medium text-[#F8FAFC]">{imp.filename}</td>
                       <td className="px-3 py-2.5">
                         <span
                           className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
@@ -419,7 +419,7 @@ export function InspectionsPage() {
           <div className="grid gap-4 lg:grid-cols-12">
             <div className="liquid-glass animate-fade-up rounded-2xl p-5 lg:col-span-6">
               <div className="mb-3 flex items-center justify-between">
-                <h2 className="text-sm font-bold text-slate-100">Visual Track Defect Inspection</h2>
+                <h2 className="text-sm font-bold text-[#F8FAFC]">Visual Track Defect Inspection</h2>
                 <span className="rounded-full border border-emerald-500/35 bg-emerald-950/45 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-300">
                   Trained Vision Model (vision-v1.0.0)
                 </span>
@@ -437,7 +437,7 @@ export function InspectionsPage() {
                       <select
                         value={imgSegmentCode}
                         onChange={(e) => setImgSegmentCode(e.target.value)}
-                        className="mt-1 w-full rounded-lg border border-slate-700 bg-[#0D1424] px-2.5 py-1.5 text-xs"
+                        className="mt-1 w-full rounded-lg border border-stone-700 bg-[#181412] px-2.5 py-1.5 text-xs"
                       >
                         {(segmentsQuery.data || []).map((s) => (
                           <option key={s.id} value={s.segment_code}>
@@ -455,7 +455,7 @@ export function InspectionsPage() {
                         type="date"
                         value={imgDate}
                         onChange={(e) => setImgDate(e.target.value)}
-                        className="mt-1 w-full rounded-lg border border-slate-700 px-2.5 py-1.5 text-xs"
+                        className="mt-1 w-full rounded-lg border border-stone-700 px-2.5 py-1.5 text-xs"
                       />
                     </label>
                   </div>
@@ -482,7 +482,7 @@ export function InspectionsPage() {
                               type="button"
                               onClick={() => handleSamplePicked(s)}
                               className={`overflow-hidden rounded-lg border text-left transition ${
-                                isSel ? "border-[#0D9488] ring-2 ring-[#0D9488]/30" : "border-slate-800 hover:border-slate-700"
+                                isSel ? "border-[#F97316] ring-2 ring-[#F97316]/30" : "border-stone-800 hover:border-stone-700"
                               }`}
                             >
                               <img src={s.image_url} alt={s.filename} className="h-14 w-full object-cover" />
@@ -510,7 +510,7 @@ export function InspectionsPage() {
                   <button
                     type="submit"
                     disabled={(!imageFile && !selectedSample) || imgRunning}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#0D9488] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0F766E] disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#F97316] px-4 py-2 text-xs font-semibold text-white hover:bg-[#EA580C] disabled:opacity-50"
                   >
                     <Sparkles className="h-3.5 w-3.5" />
                     <span>{imgRunning ? "Running Detection..." : "Run Detection"}</span>
@@ -521,14 +521,14 @@ export function InspectionsPage() {
 
             <div className="liquid-glass animate-fade-up rounded-2xl p-5 lg:col-span-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-sm font-bold text-slate-100">Detection Results &amp; Bounding Boxes</h2>
+                <h2 className="text-sm font-bold text-[#F8FAFC]">Detection Results &amp; Bounding Boxes</h2>
                 {imgResult?.ground_truth_boxes?.length ? (
                   <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs text-slate-400">
                     <input
                       type="checkbox"
                       checked={showGroundTruth}
                       onChange={(e) => setShowGroundTruth(e.target.checked)}
-                      className="rounded border-slate-700 text-emerald-600"
+                      className="rounded border-stone-700 text-emerald-600"
                     />
                     <span>Show Ground Truth (dashed green)</span>
                   </label>
@@ -536,15 +536,15 @@ export function InspectionsPage() {
               </div>
 
               {!imagePreviewUrl ? (
-                <div className="mt-4 rounded-xl border border-dashed border-slate-800 bg-[#070B14] p-10 text-center text-xs text-slate-400">
+                <div className="mt-4 rounded-xl border border-dashed border-stone-800 bg-[#0C0A09] p-10 text-center text-xs text-slate-400">
                   Upload an image or pick a dataset sample on the left, then click Run Detection.
                 </div>
               ) : (
                 <div className="mt-3 space-y-3">
                   {/* Vision Inspector Controls: Zoom Lens + Confidence Threshold */}
-                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-900/80 px-3 py-2 text-[11px]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-stone-800 bg-stone-900/80 px-3 py-2 text-[11px]">
                     <div className="flex items-center gap-1.5">
-                      <ZoomIn className="h-3.5 w-3.5 text-[#14B8A6]" />
+                      <ZoomIn className="h-3.5 w-3.5 text-[#FACC15]" />
                       <span className="font-semibold text-slate-300">Zoom:</span>
                       {([1, 1.75, 2.5] as const).map((z) => (
                         <button
@@ -553,8 +553,8 @@ export function InspectionsPage() {
                           onClick={() => setZoomLevel(z)}
                           className={`rounded px-1.5 py-0.5 font-mono font-semibold transition ${
                             zoomLevel === z
-                              ? "bg-[#0D9488] text-white"
-                              : "bg-slate-800/80 text-slate-400 hover:bg-slate-700/70"
+                              ? "bg-[#F97316] text-white"
+                              : "bg-stone-800/80 text-slate-400 hover:bg-stone-700/70"
                           }`}
                         >
                           {z}×
@@ -570,7 +570,7 @@ export function InspectionsPage() {
                         step={0.05}
                         value={confThreshold}
                         onChange={(e) => setConfThreshold(Number(e.target.value))}
-                        className="h-1 w-24 accent-[#0D9488]"
+                        className="h-1 w-24 accent-[#F97316]"
                       />
                     </label>
                   </div>
@@ -590,7 +590,7 @@ export function InspectionsPage() {
                               y: ((e.clientY - rect.top) / rect.height) * 100,
                             });
                           }}
-                          className={`relative mx-auto max-w-md overflow-hidden rounded-xl border border-slate-800 bg-slate-950 shadow-md ${
+                          className={`relative mx-auto max-w-md overflow-hidden rounded-xl border border-stone-800 bg-[#0C0A09] shadow-md ${
                             zoomLevel > 1 ? "cursor-zoom-out" : ""
                           }`}
                         >
@@ -661,10 +661,10 @@ export function InspectionsPage() {
                           {imgRunning ? (
                             <div
                               aria-hidden="true"
-                              className="pointer-events-none absolute inset-0 z-20 bg-[#0F172A]/25 backdrop-blur-[1px]"
+                              className="pointer-events-none absolute inset-0 z-20 bg-[#1C1917]/25 backdrop-blur-[1px]"
                             >
-                              <div className="animate-scanline-y absolute inset-x-0 h-0.5 bg-[#0D9488] shadow-[0_0_16px_3px_rgba(35,118,232,0.85)]" />
-                              <span className="liquid-glass-dark absolute bottom-3 left-3 rounded-full px-3 py-1 text-[11px] font-semibold text-teal-200">
+                              <div className="animate-scanline-y absolute inset-x-0 h-0.5 bg-[#F97316] shadow-[0_0_16px_3px_rgba(249,115,22,0.88)]" />
+                              <span className="liquid-glass-dark absolute bottom-3 left-3 rounded-full px-3 py-1 text-[11px] font-semibold text-amber-200">
                                 Scanning track geometry &amp; railhead patches...
                               </span>
                             </div>
@@ -674,13 +674,13 @@ export function InspectionsPage() {
                         {imgResult ? (
                           <div className="liquid-glass animate-fade-up space-y-2 rounded-xl p-3 text-xs">
                             <div className="flex items-center justify-between">
-                              <span className="font-semibold text-slate-100">
+                              <span className="font-semibold text-[#F8FAFC]">
                                 {imgResult.model_name} ({imgResult.model_version})
                               </span>
                               <SeverityBadge grade={imgResult.overall_condition} />
                             </div>
                             {visibleDefects.length === 0 ? (
-                              <div className="rounded bg-[#0D1424] p-2 text-slate-400">
+                              <div className="rounded bg-[#181412] p-2 text-slate-400">
                                 No defect proposals exceeded {Math.round(confThreshold * 100)}% confidence threshold.
                               </div>
                             ) : (
@@ -691,8 +691,8 @@ export function InspectionsPage() {
                                   onMouseLeave={() => setHoveredBoxId(null)}
                                   className={`flex cursor-pointer items-center justify-between rounded px-2.5 py-1.5 transition ${
                                     hoveredBoxId === d.id
-                                      ? "bg-teal-950/50 ring-1 ring-[#0D9488]"
-                                      : "bg-[#0D1424] hover:bg-slate-900/70"
+                                      ? "bg-orange-950/45 ring-1 ring-[#F97316]"
+                                      : "bg-[#181412] hover:bg-stone-900/70"
                                   }`}
                                 >
                                   <span className="font-medium text-slate-200">{d.category}</span>

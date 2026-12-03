@@ -31,11 +31,11 @@ export function UploadZone({
       }}
       className={`liquid-card flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed p-6 text-center transition ${
         dragOver
-          ? "border-[#14B8A6] bg-teal-950/40"
-          : "border-slate-700/80 hover:border-[#14B8A6]/70"
+          ? "border-[#FACC15] bg-orange-950/40"
+          : "border-stone-700/80 hover:border-[#FACC15]/70"
       }`}
     >
-      <UploadCloud className="h-8 w-8 text-[#14B8A6]" />
+      <UploadCloud className="h-8 w-8 text-[#FACC15]" />
       <div className="mt-2 text-xs font-semibold text-slate-200">{label}</div>
       <div className="mt-0.5 text-[11px] text-slate-400">{hint}</div>
       <input

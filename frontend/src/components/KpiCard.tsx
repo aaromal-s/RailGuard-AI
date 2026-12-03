@@ -33,7 +33,7 @@ export function KpiCard({
   compact?: boolean;
 }) {
   const toneStyles: Record<string, { bar: string; iconBox: string; stroke: string }> = {
-    primary: { bar: "bg-[#0D9488]", iconBox: "bg-[#0D9488]/12 text-[#14B8A6]", stroke: "#0D9488" },
+    primary: { bar: "bg-[#F97316]", iconBox: "bg-[#F97316]/12 text-[#FACC15]", stroke: "#F97316" },
     normal: { bar: "bg-emerald-600", iconBox: "bg-emerald-500/12 text-emerald-400", stroke: "#16a34a" },
     warning: { bar: "bg-amber-500", iconBox: "bg-amber-500/12 text-amber-400", stroke: "#d97706" },
     critical: { bar: "bg-red-600", iconBox: "bg-red-500/12 text-red-400", stroke: "#dc2626" },
@@ -60,7 +60,7 @@ export function KpiCard({
       ? "bg-red-950/50 text-red-400 border-red-500/35"
       : deltaTone === "good"
         ? "bg-emerald-950/45 text-emerald-400 border-emerald-500/35"
-        : "bg-slate-800/80 text-slate-400 border-slate-800";
+        : "bg-stone-800/80 text-slate-400 border-stone-800";
 
   const content = compact ? (
     <div className="liquid-card animate-fade-up flex h-full flex-col justify-between rounded-xl px-3 py-2.5">
@@ -73,7 +73,7 @@ export function KpiCard({
       </div>
       <div className="mt-1 flex items-end justify-between gap-2">
         <div className="flex items-baseline gap-1.5">
-          <span className="text-lg font-bold tabular-nums text-slate-100">
+          <span className="text-lg font-bold tabular-nums text-[#F8FAFC]">
             {typeof value === "number" ? (
               <AnimatedCounter value={value} decimals={decimals} suffix={suffix} />
             ) : (
@@ -108,7 +108,7 @@ export function KpiCard({
         </div>
         <div className="mt-2 flex items-end justify-between gap-2">
           <div>
-            <span className="text-2xl font-bold tabular-nums text-slate-100">
+            <span className="text-2xl font-bold tabular-nums text-[#F8FAFC]">
               {typeof value === "number" ? (
                 <AnimatedCounter value={value} decimals={decimals} suffix={suffix} />
               ) : (
@@ -141,7 +141,7 @@ export function KpiCard({
         ) : null}
       </div>
       {linkLabel ? (
-        <div className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#14B8A6]">
+        <div className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#FACC15]">
           <span>{linkLabel}</span>
           <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
         </div>
