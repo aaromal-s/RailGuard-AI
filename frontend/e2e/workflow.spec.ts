@@ -23,26 +23,38 @@ test.describe("RailGuard AI end-to-end verification", () => {
       await page.screenshot({ path: path.join(SCREENSHOT_DIR, "00_railguard_login.png"), fullPage: true });
     }
 
-    // 1. Inspector login & Overview (Control Room: Visual Cockpit, Spatial Map, Tolerance Bands, TRV Trace, Command Palette, Drawer)
+    // 1. Inspector login & Overview (Control Room: Visual Cockpit, Playback, TSR/CTRI, Quick WO Modal, Brief PDF, Drawer)
     await page.getByRole("button", { name: /Inspector/i }).click();
     await expect(page.getByRole("heading", { name: /Corridor Operations Overview/i })).toBeVisible();
     await expect(page.getByText(/Synchronized TRV Sensor Traces/i)).toBeVisible();
-    await expect(page.getByRole("heading", { name: /Corridor Spatial Route & Defect Map/i })).toBeVisible();
-    await expect(page.getByRole("heading", { name: /EN 13848 Tolerance Envelope & Health Index/i })).toBeVisible();
+    await expect(page.getByText(/Composite Track Risk \(CTRI\)/i)).toBeVisible();
+    await page.getByRole("button", { name: /Play Run/i }).click();
+    await expect(page.getByRole("button", { name: /Pause Run/i })).toBeVisible();
+    await page.getByRole("button", { name: /Pause Run/i }).click();
     if (SCREENSHOT_DIR) {
       await page.screenshot({ path: path.join(SCREENSHOT_DIR, "01_railguard_overview_1440.png"), fullPage: true });
     }
     await page.getByRole("button", { name: /Geospatial Map/i }).click();
     await expect(page.getByText(/Corridor Geospatial Cluster View/i)).toBeVisible();
+    await page.getByRole("button", { name: /CREATE SCHEDULE \/ WORK ORDER/i }).click();
+    await expect(page.getByRole("dialog", { name: /Quick Work Order Dispatch/i })).toBeVisible();
+    await page.getByLabel("Close dispatch modal").click();
     if (SCREENSHOT_DIR) {
       await page.screenshot({ path: path.join(SCREENSHOT_DIR, "09_railguard_cockpit_map.png"), fullPage: true });
     }
     await page.getByRole("button", { name: /Aerial TQI Twin/i }).click();
     await expect(page.getByText(/RailGuard Track Quality Index/i)).toBeVisible();
+    await expect(page.getByText(/Tamping Reset ROI/i)).toBeVisible();
     if (SCREENSHOT_DIR) {
       await page.screenshot({ path: path.join(SCREENSHOT_DIR, "10_railguard_cockpit_aerial.png"), fullPage: true });
     }
     await page.getByRole("button", { name: /Track Camera & Exceptions/i }).click();
+    await page.getByRole("button", { name: /Shift Brief \/ PDF/i }).click();
+    await expect(page.getByRole("dialog", { name: /Corridor Shift Handover PDF Brief/i })).toBeVisible();
+    if (SCREENSHOT_DIR) {
+      await page.screenshot({ path: path.join(SCREENSHOT_DIR, "11_railguard_shift_brief.png") });
+    }
+    await page.getByLabel("Close brief modal").click();
     await page.getByRole("button", { name: /TRV 4-Channel Trace/i }).click();
     await expect(page.getByRole("heading", { name: /TRV Multi-Channel Geometry Strip Chart/i })).toBeVisible();
     if (SCREENSHOT_DIR) {

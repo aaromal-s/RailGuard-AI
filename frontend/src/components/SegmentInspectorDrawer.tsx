@@ -7,6 +7,7 @@ import {
   ArrowRight,
   Camera,
   CheckCircle2,
+  Gauge,
   ShieldAlert,
   Sparkles,
   Wrench,
@@ -22,6 +23,7 @@ import {
   type WorkOrder,
 } from "../lib/api";
 import { railguardService, type RecentVisionSummary } from "../lib/railguardService";
+import { computeCompositeRiskIndex, computeTsrAdvisory } from "../lib/trackEngineering";
 import { useAuth } from "../app/AuthContext";
 import { useWorkspaceFilters } from "../app/FilterContext";
 import { SeverityBadge } from "./SeverityBadge";
@@ -116,6 +118,8 @@ export function SegmentInspectorDrawer({
   const qs = buildQueryString();
   const uncertainty = railguardService.deriveUncertainty(segment);
   const baseline = railguardService.computeAdaptiveBaseline(segment);
+  const tsr = computeTsrAdvisory(segment);
+  const ctri = computeCompositeRiskIndex(segment, visionInfo);
   const canReview = user?.role === "inspector" || user?.role === "admin";
   const canPlan = user?.role === "planner" || user?.role === "admin";
   const openWos = detailQuery.data?.open_work_orders || [];
@@ -176,6 +180,42 @@ export function SegmentInspectorDrawer({
               </div>
               <div className="mt-1">
                 <ForecastStatusBadge status={segment.latest.forecast_status} />
+              </div>
+            </div>
+          </div>
+
+          {/* TSR Speed Advisory & Composite Track Risk */}
+          <div className="rounded-xl border border-stone-800 bg-[#14110F] p-3.5 space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="flex items-center gap-1.5 font-semibold text-slate-200">
+                <Gauge className="h-3.5 w-3.5 text-[#F97316]" />
+                Speed Advisory &amp; Composite Risk
+              </span>
+              <span
+                className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-bold ${
+                  tsr.tone === "critical"
+                    ? "bg-red-950/60 text-red-300"
+                    : tsr.tone === "warning"
+                      ? "bg-amber-950/60 text-[#FACC15]"
+                      : "bg-emerald-950/60 text-emerald-300"
+                }`}
+              >
+                {tsr.label}
+              </span>
+            </div>
+            <div className="text-[11px] text-slate-400">{tsr.reason}</div>
+            <div className="pt-1">
+              <div className="flex justify-between text-[11px]">
+                <span className="text-slate-300">CTRI ({ctri.tier})</span>
+                <span className="font-mono font-bold text-[#F97316]">{ctri.score}/100</span>
+              </div>
+              <div className="mt-1 flex h-1.5 w-full overflow-hidden rounded-full bg-stone-800">
+                <div className="bg-[#F97316]" style={{ width: `${ctri.geometryPts}%` }} />
+                <div className="bg-[#FACC15]" style={{ width: `${ctri.visionPts}%` }} />
+              </div>
+              <div className="mt-1 flex justify-between font-mono text-[10px] text-slate-400">
+                <span>Geometry: {ctri.geometryPts} pts</span>
+                <span>Vision AI: {ctri.visionPts} pts</span>
               </div>
             </div>
           </div>

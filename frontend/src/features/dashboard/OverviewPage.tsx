@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import {
   AlertOctagon,
@@ -11,6 +11,7 @@ import {
   Layers,
   Maximize2,
   Minimize2,
+  Printer,
   X,
 } from "lucide-react";
 import {
@@ -44,6 +45,7 @@ import { ChainageStrip, type ChainageSegmentNode } from "../../components/Chaina
 import { ChartCard } from "../../components/ChartCard";
 import { CorridorCockpitHero } from "../../components/CorridorCockpitHero";
 import { ErrorState, LoadingState } from "../../components/DataState";
+import { ExecutiveBriefModal } from "../../components/ExecutiveBriefModal";
 import { KpiCard } from "../../components/KpiCard";
 import { CorridorToleranceScatter } from "../../components/CorridorToleranceScatter";
 import { RepairDispatchTimeline } from "../../components/RepairDispatchTimeline";
@@ -76,6 +78,7 @@ interface DashboardResponse {
 export function OverviewPage() {
   const { corridor, track, buildQueryString } = useWorkspaceFilters();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const [selectedSegId, setSelectedSegId] = useState<number | null>(null);
   const [hoveredSegId, setHoveredSegId] = useState<number | null>(null);
   const [drawerSegId, setDrawerSegId] = useState<number | null>(null);
@@ -85,6 +88,18 @@ export function OverviewPage() {
   const [trendMode, setTrendMode] = useState<"stacked" | "line">("stacked");
   const [overviewTab, setOverviewTab] = useState<"operations" | "trends" | "dispatch">("operations");
   const [focusMode, setFocusMode] = useState(false);
+  const [showBriefModal, setShowBriefModal] = useState(false);
+
+  useEffect(() => {
+    const focusSeg = searchParams.get("focus_seg");
+    if (focusSeg) {
+      const parsed = Number(focusSeg);
+      if (!Number.isNaN(parsed) && parsed > 0) {
+        setOverviewTab("operations");
+        setSelectedSegId(parsed);
+      }
+    }
+  }, [searchParams]);
 
   useEffect(() => {
     if (!focusMode) return;
@@ -433,6 +448,15 @@ export function OverviewPage() {
           >
             {focusMode ? <Minimize2 className="h-3.5 w-3.5 text-[#FACC15]" /> : <Maximize2 className="h-3.5 w-3.5 text-[#FACC15]" />}
             <span>{focusMode ? "Exit Focus" : "Focus Mode"}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setShowBriefModal(true)}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-stone-700 bg-stone-900/80 px-2.5 py-1.5 text-xs font-semibold text-[#FACC15] hover:bg-stone-800"
+          >
+            <Printer className="h-3.5 w-3.5" />
+            <span>Shift Brief / PDF</span>
           </button>
 
           <button
@@ -888,6 +912,17 @@ export function OverviewPage() {
         visionInfo={drawerSegment ? visionBySegment[drawerSegment.segment_code] : undefined}
         onClose={() => setDrawerSegId(null)}
       />
+
+      {showBriefModal ? (
+        <ExecutiveBriefModal
+          corridorLabel={activeCorr?.name || corridor || "CORR-01"}
+          segments={segments}
+          prioritySegments={data.priority_segments}
+          workOrders={woItems}
+          visionBySegment={visionBySegment}
+          onClose={() => setShowBriefModal(false)}
+        />
+      ) : null}
     </div>
   );
 }

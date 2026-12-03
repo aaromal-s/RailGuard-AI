@@ -58,7 +58,7 @@ export function NotificationDropdown() {
                 {alerts.map((a) => (
                   <li key={a.segment_id}>
                     <Link
-                      to={`/app/segments/${a.segment_id}${buildQueryString()}`}
+                      to={`/app/overview${buildQueryString({ focus_seg: String(a.segment_id) })}`}
                       onClick={() => setOpen(false)}
                       className="flex items-start gap-2.5 px-3.5 py-2.5 text-xs transition hover:bg-stone-900/80"
                     >

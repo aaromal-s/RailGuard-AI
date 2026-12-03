@@ -244,5 +244,12 @@
   }
   body {
     background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .print-sheet {
+    position: static !important;
+    max-width: none !important;
+    border: none !important;
+    box-shadow: none !important;
   }
 }
