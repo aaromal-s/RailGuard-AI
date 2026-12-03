@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { lazy, memo, Suspense, useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate } from "react-router-dom";
 import {
@@ -55,9 +55,12 @@ import {
   formatPeriodShort,
   projectSegmentsGeoJson,
 } from "../lib/trackEngineering";
-import { QuickWorkOrderModal } from "./QuickWorkOrderModal";
 import { SeverityBadge } from "./SeverityBadge";
 import { VerificationBadge } from "./StatusBadge";
+
+const QuickWorkOrderModal = lazy(() =>
+  import("./QuickWorkOrderModal").then((m) => ({ default: m.QuickWorkOrderModal }))
+);
 
 type CockpitMode = "exceptions" | "map" | "tqi";
 
@@ -111,7 +114,7 @@ interface WaveformChannelProps {
   criticalLimit: number;
 }
 
-function MicroWaveformChannel({ label, value, seed, criticalLimit }: WaveformChannelProps) {
+const MicroWaveformChannel = memo(function MicroWaveformChannel({ label, value, seed, criticalLimit }: WaveformChannelProps) {
   const numericVal = value ?? 0;
   const isCritical = Math.abs(numericVal) >= criticalLimit;
   const isWarning = !isCritical && Math.abs(numericVal) >= criticalLimit * 0.65;
@@ -188,7 +191,7 @@ function MicroWaveformChannel({ label, value, seed, criticalLimit }: WaveformCha
       </svg>
     </div>
   );
-}
+});
 
 function DatasetImageWithBoxes({
   sample,
@@ -215,6 +218,8 @@ function DatasetImageWithBoxes({
       <img
         src={sample.image_url}
         alt={`${sample.split} dataset sample ${sample.filename}`}
+        loading={compact ? "lazy" : "eager"}
+        decoding="async"
         className={`h-full w-full object-cover transition duration-300 ${zoom ? "scale-150" : ""}`}
       />
       {showBoxes &&
@@ -1414,12 +1419,14 @@ export function CorridorCockpitHero({
       </section>
 
       {showQuickWoModal ? (
-        <QuickWorkOrderModal
-          segment={activeSegment}
-          visionInfo={activeVision}
-          queryString={queryString}
-          onClose={() => setShowQuickWoModal(false)}
-        />
+        <Suspense fallback={null}>
+          <QuickWorkOrderModal
+            segment={activeSegment}
+            visionInfo={activeVision}
+            queryString={queryString}
+            onClose={() => setShowQuickWoModal(false)}
+          />
+        </Suspense>
       ) : null}
     </>
   );

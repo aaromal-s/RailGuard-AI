@@ -69,6 +69,7 @@ export function LandingAndSignInPage() {
         <img
           src="/railway-hero.jpg"
           alt="High-speed railway track corridor"
+          decoding="async"
           className="absolute inset-0 h-full w-full object-cover opacity-30"
         />
         <div

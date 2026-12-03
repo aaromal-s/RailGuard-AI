@@ -138,7 +138,11 @@ def get_vision_sample_image(
     target = (root / split / "images" / safe_name).resolve()
     if not str(target).startswith(str((root / split / "images").resolve())) or not target.is_file():
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Sample image not found")
-    return Response(content=target.read_bytes(), media_type="image/jpeg")
+    return Response(
+        content=target.read_bytes(),
+        media_type="image/jpeg",
+        headers={"Cache-Control": "private, max-age=3600"},
+    )
 
 
 @router.post("/vision/detect")

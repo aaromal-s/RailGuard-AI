@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import {
@@ -45,8 +45,11 @@ import { ChainageStrip, type ChainageSegmentNode } from "../../components/Chaina
 import { ChartCard } from "../../components/ChartCard";
 import { CorridorCockpitHero } from "../../components/CorridorCockpitHero";
 import { ErrorState, LoadingState } from "../../components/DataState";
-import { ExecutiveBriefModal } from "../../components/ExecutiveBriefModal";
 import { KpiCard } from "../../components/KpiCard";
+
+const ExecutiveBriefModal = lazy(() =>
+  import("../../components/ExecutiveBriefModal").then((m) => ({ default: m.ExecutiveBriefModal }))
+);
 import { CorridorToleranceScatter } from "../../components/CorridorToleranceScatter";
 import { RepairDispatchTimeline } from "../../components/RepairDispatchTimeline";
 import { SegmentInspectorDrawer } from "../../components/SegmentInspectorDrawer";
@@ -156,22 +159,72 @@ export function OverviewPage() {
       apiRequest<{ items: WorkOrder[] }>(`/work-orders${buildQueryString({ page: "1", page_size: "50" })}`),
   });
 
+  const segments = segmentsQuery.data || [];
+  const woItems = workOrdersQuery.data?.items || [];
+
+  const { pendingInspections, highUncertaintyCount, defectCategoryData } = useMemo(() => {
+    const pending = segments.filter((s) => s.latest.verification_status === "awaiting_review").length;
+    const highUnc = segments.filter(
+      (s) => railguardService.deriveUncertainty(s).engineeringCertainty === "Low Certainty (Review Required)"
+    ).length;
+    const catData = [
+      { category: "Critical (>15mm)", count: segments.filter((s) => (s.latest.observed_longitudinal_mm ?? 0) > 15).length },
+      {
+        category: "Moderate (10-15)",
+        count: segments.filter((s) => {
+          const v = s.latest.observed_longitudinal_mm ?? 0;
+          return v > 10 && v <= 15;
+        }).length,
+      },
+      {
+        category: "Low (6-10mm)",
+        count: segments.filter((s) => {
+          const v = s.latest.observed_longitudinal_mm ?? 0;
+          return v > 6 && v <= 10;
+        }).length,
+      },
+      { category: "Worsening (30d)", count: dashQuery.data?.kpis.worsening_segments_count ?? 0 },
+    ];
+    return { pendingInspections: pending, highUncertaintyCount: highUnc, defectCategoryData: catData };
+  }, [segments, dashQuery.data?.kpis.worsening_segments_count]);
+
+  const maintenanceStatusData = useMemo(
+    () =>
+      ["Open", "Assigned", "In Progress", "Closed"].map((st) => ({
+        status: st,
+        count: woItems.filter((w) => w.status === st).length,
+      })),
+    [woItems]
+  );
+
+  const trendData = useMemo(() => {
+    const observedPts = (forecastQuery.data?.observed_series || []).map((o) => ({
+      period: o.period,
+      median_mm: o.median_mm,
+      forecast_mm: null as number | null,
+    }));
+    const forecastPts =
+      showArimaForecast && forecastQuery.data?.forecast_series?.length
+        ? forecastQuery.data.forecast_series.map((f) => ({
+            period: f.period,
+            median_mm: null as number | null,
+            forecast_mm: f.predicted_mm,
+          }))
+        : [];
+    return [...observedPts, ...forecastPts];
+  }, [forecastQuery.data, showArimaForecast]);
+
   if (dashQuery.isLoading) return <LoadingState label="Loading corridor operations overview..." />;
   if (dashQuery.isError) {
     return <ErrorState message={(dashQuery.error as Error).message} onRetry={() => dashQuery.refetch()} />;
   }
 
   const data = dashQuery.data!;
-  const segments = segmentsQuery.data || [];
   const kpis = data.kpis;
 
   const normalCount = data.grade_breakdown.Normal || 0;
   const warningCount = (data.grade_breakdown.Low || 0) + (data.grade_breakdown.Moderate || 0);
   const criticalCount = data.grade_breakdown.High || 0;
-  const pendingInspections = segments.filter((s) => s.latest.verification_status === "awaiting_review").length;
-  const highUncertaintyCount = segments.filter(
-    (s) => railguardService.deriveUncertainty(s).engineeringCertainty === "Low Certainty (Review Required)"
-  ).length;
 
   const donutData = [
     { name: "Normal", value: normalCount, color: "#16a34a" },
@@ -179,26 +232,6 @@ export function OverviewPage() {
     { name: "Moderate", value: data.grade_breakdown.Moderate || 0, color: "#d97706" },
     { name: "High (Critical)", value: criticalCount, color: "#dc2626" },
   ];
-
-  // Defect category count derived from latest segment longitudinal & quality readings
-  const defectCategoryData = [
-    { category: "Critical (>15mm)", count: segments.filter((s) => (s.latest.observed_longitudinal_mm ?? 0) > 15).length },
-    { category: "Moderate (10-15)", count: segments.filter((s) => {
-      const v = s.latest.observed_longitudinal_mm ?? 0;
-      return v > 10 && v <= 15;
-    }).length },
-    { category: "Low (6-10mm)", count: segments.filter((s) => {
-      const v = s.latest.observed_longitudinal_mm ?? 0;
-      return v > 6 && v <= 10;
-    }).length },
-    { category: "Worsening (30d)", count: kpis.worsening_segments_count },
-  ];
-
-  const woItems = workOrdersQuery.data?.items || [];
-  const maintenanceStatusData = ["Open", "Assigned", "In Progress", "Closed"].map((st) => ({
-    status: st,
-    count: woItems.filter((w) => w.status === st).length,
-  }));
 
   // Compute historical KPI sparklines & month-over-month deltas
   const timeline = timelineQuery.data;
@@ -218,22 +251,6 @@ export function OverviewPage() {
   const warningDelta = calcDelta(warningSeries);
   const highDelta = calcDelta(highSeries);
   const medianDelta = calcDelta(medianSeries, " mm");
-
-  // Combined Trend + ARIMA series
-  const observedPts = (forecastQuery.data?.observed_series || []).map((o) => ({
-    period: o.period,
-    median_mm: o.median_mm,
-    forecast_mm: null as number | null,
-  }));
-  const forecastPts =
-    showArimaForecast && forecastQuery.data?.forecast_series?.length
-      ? forecastQuery.data.forecast_series.map((f) => ({
-          period: f.period,
-          median_mm: null as number | null,
-          forecast_mm: f.predicted_mm,
-        }))
-      : [];
-  const trendData = [...observedPts, ...forecastPts];
 
   const openWoSegmentIds = new Set(woItems.filter((w) => w.status !== "Closed").map((w) => w.segment_id));
   const verifiedHighNeedingWo = segments.filter(
@@ -914,14 +931,16 @@ export function OverviewPage() {
       />
 
       {showBriefModal ? (
-        <ExecutiveBriefModal
-          corridorLabel={activeCorr?.name || corridor || "CORR-01"}
-          segments={segments}
-          prioritySegments={data.priority_segments}
-          workOrders={woItems}
-          visionBySegment={visionBySegment}
-          onClose={() => setShowBriefModal(false)}
-        />
+        <Suspense fallback={null}>
+          <ExecutiveBriefModal
+            corridorLabel={activeCorr?.name || corridor || "CORR-01"}
+            segments={segments}
+            prioritySegments={data.priority_segments}
+            workOrders={woItems}
+            visionBySegment={visionBySegment}
+            onClose={() => setShowBriefModal(false)}
+          />
+        </Suspense>
       ) : null}
     </div>
   );
