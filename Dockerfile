@@ -41,9 +41,10 @@ COPY data ./data
 COPY artifacts ./artifacts
 COPY --from=frontend-builder /app/frontend/dist ./frontend/dist
 
-# Ensure model pickles match exact container Python/NumPy/scikit-learn ABI
+# Ensure model pickles match exact container Python/NumPy/scikit-learn ABI and verify FastAPI import
 RUN python -m scripts.bootstrap_training && \
-    python -c "from ml.vision.train_vision import load_vision_bundle; load_vision_bundle('/app/artifacts/vision-v1.0.0/vision_bundle.joblib')"
+    python -c "from ml.vision.train_vision import load_vision_bundle; load_vision_bundle('/app/artifacts/vision-v1.0.0/vision_bundle.joblib')" && \
+    python -c "from backend.app.main import app; print('FastAPI schema import OK')"
 
 EXPOSE 8000
 
