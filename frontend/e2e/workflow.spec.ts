@@ -19,6 +19,7 @@ test.describe("RailGuard AI end-to-end verification", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
     await expect(page.getByText("RailGuard AI").first()).toBeVisible();
+    await expect(page.getByText(/CORR-01 Telemetry Online/i)).toBeVisible();
     if (SCREENSHOT_DIR) {
       await page.screenshot({ path: path.join(SCREENSHOT_DIR, "00_railguard_login.png"), fullPage: true });
     }
@@ -37,6 +38,10 @@ test.describe("RailGuard AI end-to-end verification", () => {
     await page.getByRole("button", { name: /Geospatial Map/i }).click();
     await expect(page.getByText(/Corridor Geospatial Cluster View/i)).toBeVisible();
     await expect(page.getByText(/True GeoJSON/i)).toBeVisible();
+    await page.getByRole("button", { name: "Track UP" }).click();
+    await page.getByRole("button", { name: "Both Tracks" }).click();
+    await page.getByRole("button", { name: "1.5×" }).first().click();
+    await page.getByRole("button", { name: "1×", exact: true }).first().click();
     await page.getByRole("button", { name: /CREATE SCHEDULE \/ WORK ORDER/i }).click();
     await expect(page.getByRole("dialog", { name: /Quick Work Order Dispatch/i })).toBeVisible();
     await page.getByLabel("Close dispatch modal").click();

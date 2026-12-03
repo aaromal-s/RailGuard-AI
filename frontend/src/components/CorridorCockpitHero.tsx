@@ -269,6 +269,10 @@ export function CorridorCockpitHero({
   const [showRoiBoxes, setShowRoiBoxes] = useState(true);
   const [zoomCrops, setZoomCrops] = useState(false);
   const [showQuickWoModal, setShowQuickWoModal] = useState(false);
+  const [mapTrackFilter, setMapTrackFilter] = useState<"ALL" | "UP" | "DOWN">("ALL");
+  const [mapSeverityFilter, setMapSeverityFilter] = useState<"ALL" | "High" | "ModPlus">("ALL");
+  const [mapZoom, setMapZoom] = useState<1 | 1.5 | 2>(1);
+  const [hoveredMapSegId, setHoveredMapSegId] = useState<number | null>(null);
 
   const samplesQuery = useQuery({
     queryKey: ["vision-samples-cockpit"],
@@ -816,96 +820,286 @@ export function CorridorCockpitHero({
           </div>
         ) : null}
 
-        {/* MODE 2: True GeoJSON Corridor Map + Inline Dispatch Modal + Defect Schedule */}
+        {/* MODE 2: Enhanced Cartographic GeoJSON Corridor Map + Filters + Inline Dispatch */}
         {mode === "map" ? (
           <div>
             <div className="grid divide-y divide-stone-800/90 lg:grid-cols-12 lg:divide-x lg:divide-y-0">
-              <div className="relative h-[340px] overflow-hidden bg-[#080706] lg:col-span-9">
-                <svg viewBox="0 0 900 340" className="h-full w-full" preserveAspectRatio="xMidYMid meet">
-                  <defs>
-                    <pattern id="trueGeoGrid" width="60" height="42.5" patternUnits="userSpaceOnUse">
-                      <path d="M 60 0 L 0 0 0 42.5" fill="none" stroke="#1c1917" strokeWidth="0.8" />
-                    </pattern>
-                  </defs>
-                  <rect width="900" height="340" fill="#0A0908" />
-                  <rect width="900" height="340" fill="url(#trueGeoGrid)" />
+              {(() => {
+                const mapW = 900;
+                const mapH = 380;
+                const activeMapProj =
+                  mainMapProjection.lines.find((l) => l.segment.id === activeSegment.id) ||
+                  mainMapProjection.lines[0];
+                const vbW = mapW / mapZoom;
+                const vbH = mapH / mapZoom;
+                const cx = activeMapProj ? activeMapProj.midX : mapW / 2;
+                const cy = activeMapProj ? activeMapProj.midY : mapH / 2;
+                const vbX = mapZoom === 1 ? 0 : Math.max(0, Math.min(mapW - vbW, cx - vbW / 2));
+                const vbY = mapZoom === 1 ? 0 : Math.max(0, Math.min(mapH - vbH, cy - vbH / 2));
 
-                  {/* Authentic Latitude / Longitude Axis Ticks from segments.json */}
-                  <text x="52" y="325" fontSize="10" fontFamily="monospace" fill="#78716c">
-                    {mainMapProjection.minLat.toFixed(4)}°N, {mainMapProjection.minLon.toFixed(4)}°E (PK 0+000)
-                  </text>
-                  <text x="640" y="28" fontSize="10" fontFamily="monospace" fill="#78716c">
-                    {mainMapProjection.maxLat.toFixed(4)}°N, {mainMapProjection.maxLon.toFixed(4)}°E (PK 1+200)
-                  </text>
+                const visibleLines = mainMapProjection.lines.filter((line) => {
+                  const s = line.segment;
+                  if (mapTrackFilter !== "ALL" && s.track_code !== mapTrackFilter) return false;
+                  if (mapSeverityFilter === "High" && s.latest.effective_grade !== "High") return false;
+                  if (
+                    mapSeverityFilter === "ModPlus" &&
+                    s.latest.effective_grade !== "High" &&
+                    s.latest.effective_grade !== "Moderate"
+                  ) {
+                    return false;
+                  }
+                  return true;
+                });
 
-                  {/* Real GeoJSON Track Vectors */}
-                  {mainMapProjection.lines.map((line) => {
-                    const seg = line.segment;
-                    const isSel = seg.id === activeSegment.id;
-                    const stroke = gradeStroke(seg.latest.effective_grade);
-                    return (
-                      <g
-                        key={seg.id}
-                        className="cursor-pointer"
-                        onClick={() => {
-                          setManualSampleIdx(null);
-                          onSelectSegment(seg.id);
-                        }}
-                      >
-                        {isSel ? (
-                          <line
-                            x1={line.x1}
-                            y1={line.y1}
-                            x2={line.x2}
-                            y2={line.y2}
-                            stroke="#FACC15"
-                            strokeWidth="12"
-                            strokeOpacity="0.28"
-                            strokeLinecap="round"
-                          />
-                        ) : null}
+                const inspectSeg =
+                  segments.find((s) => s.id === (hoveredMapSegId ?? activeSegment.id)) || activeSegment;
+                const inspectProj = mainMapProjection.lines.find((l) => l.segment.id === inspectSeg.id);
+                const inspectTsr = computeTsrAdvisory(inspectSeg);
+                const inspectCtri = computeCompositeRiskIndex(inspectSeg, visionBySegment[inspectSeg.segment_code]);
+
+                return (
+                  <div className="relative h-[380px] overflow-hidden bg-[#080706] lg:col-span-9">
+                    <svg
+                      viewBox={`${vbX.toFixed(1)} ${vbY.toFixed(1)} ${vbW.toFixed(1)} ${vbH.toFixed(1)}`}
+                      className="h-full w-full transition-all duration-300"
+                      preserveAspectRatio="xMidYMid meet"
+                    >
+                      <defs>
+                        <pattern id="trueGeoGrid" width="75" height="47.5" patternUnits="userSpaceOnUse">
+                          <path d="M 75 0 L 0 0 0 47.5" fill="none" stroke="#1c1917" strokeWidth="0.9" />
+                          <circle cx="0" cy="0" r="1" fill="#44403c" />
+                        </pattern>
+                        <radialGradient id="corridorAura" cx="50%" cy="50%" r="55%">
+                          <stop offset="0%" stopColor="#F97316" stopOpacity="0.14" />
+                          <stop offset="100%" stopColor="#080706" stopOpacity="0" />
+                        </radialGradient>
+                      </defs>
+
+                      <rect width={mapW} height={mapH} fill="#080706" />
+                      <rect width={mapW} height={mapH} fill="url(#trueGeoGrid)" />
+                      <ellipse cx={mapW * 0.5} cy={mapH * 0.5} rx="420" ry="155" fill="url(#corridorAura)" />
+
+                      {/* Subtle Topographic Elevation Iso-Contours along right-of-way */}
+                      <path
+                        d="M 40 315 Q 290 250 510 175 T 880 55"
+                        fill="none"
+                        stroke="#292524"
+                        strokeWidth="1"
+                        strokeDasharray="5 5"
+                      />
+                      <path
+                        d="M 20 265 Q 250 180 460 115 T 845 18"
+                        fill="none"
+                        stroke="#292524"
+                        strokeWidth="0.8"
+                        strokeDasharray="3 6"
+                      />
+                      <path
+                        d="M 95 360 Q 345 290 565 215 T 895 105"
+                        fill="none"
+                        stroke="#292524"
+                        strokeWidth="0.8"
+                        strokeDasharray="3 6"
+                      />
+
+                      {/* Ballast Trackbed Right-of-Way Halo under true GeoJSON tracks */}
+                      {mainMapProjection.lines.map((line) => (
                         <line
+                          key={`bed-${line.segment.id}`}
                           x1={line.x1}
                           y1={line.y1}
                           x2={line.x2}
                           y2={line.y2}
-                          stroke={stroke}
-                          strokeWidth={isSel ? 6 : 4.5}
+                          stroke="#1c1917"
+                          strokeWidth="14"
                           strokeLinecap="round"
                         />
-                        <circle
-                          cx={line.midX}
-                          cy={line.midY}
-                          r={isSel ? 9 : 6}
-                          fill={stroke}
-                          stroke={isSel ? "#FACC15" : "#0C0A09"}
-                          strokeWidth="2"
-                        />
-                        {isSel || seg.latest.effective_grade === "High" ? (
-                          <text
-                            x={line.midX + (seg.track_code === "UP" ? -12 : 12)}
-                            y={line.midY + (seg.track_code === "UP" ? -10 : 14)}
-                            textAnchor={seg.track_code === "UP" ? "end" : "start"}
-                            fontSize="9.5"
-                            fontFamily="monospace"
-                            fontWeight={isSel ? "700" : "500"}
-                            fill={isSel ? "#FACC15" : "#a8a29e"}
-                          >
-                            {seg.segment_code.replace("CORR-01-", "")}
-                          </text>
-                        ) : null}
-                      </g>
-                    );
-                  })}
-                </svg>
+                      ))}
 
-                <div className="absolute left-4 top-3 rounded-lg border border-stone-800 bg-[#0C0A09]/85 px-3 py-1.5 text-xs backdrop-blur-md">
-                  <span className="font-bold text-[#F8FAFC]">Corridor Geospatial Cluster View</span>
-                  <span className="ml-2 font-mono text-[11px] text-[#FACC15]">
-                    True GeoJSON · {segments.length} segments (UP & DOWN)
-                  </span>
-                </div>
-              </div>
+                      {/* Authentic GeoJSON Segment Vectors, Risk Halos & Nodes */}
+                      {visibleLines.map((line) => {
+                        const seg = line.segment;
+                        const isSel = seg.id === activeSegment.id;
+                        const isHov = seg.id === hoveredMapSegId;
+                        const isHigh = seg.latest.effective_grade === "High";
+                        const stroke = gradeStroke(seg.latest.effective_grade);
+                        const labelUp = seg.track_code === "UP";
+                        const showLabel = isSel || isHov || seg.start_chainage_m % 300 === 0;
+
+                        return (
+                          <g
+                            key={seg.id}
+                            className="cursor-pointer"
+                            onMouseEnter={() => setHoveredMapSegId(seg.id)}
+                            onMouseLeave={() => setHoveredMapSegId(null)}
+                            onClick={() => {
+                              setManualSampleIdx(null);
+                              onSelectSegment(seg.id);
+                            }}
+                          >
+                            {/* Risk Glow Buffer for High or Selected segments */}
+                            {isSel || isHov || isHigh ? (
+                              <line
+                                x1={line.x1}
+                                y1={line.y1}
+                                x2={line.x2}
+                                y2={line.y2}
+                                stroke={isSel ? "#FACC15" : stroke}
+                                strokeWidth={isSel ? 15 : 10}
+                                strokeOpacity={isSel ? 0.34 : 0.16}
+                                strokeLinecap="round"
+                              />
+                            ) : null}
+
+                            {/* Core Segment Line */}
+                            <line
+                              x1={line.x1}
+                              y1={line.y1}
+                              x2={line.x2}
+                              y2={line.y2}
+                              stroke={isSel ? "#FACC15" : stroke}
+                              strokeWidth={isSel || isHov ? 6 : 4.2}
+                              strokeLinecap="round"
+                            />
+
+                            {/* Chainage Joint Tick + Severity Pin */}
+                            <circle
+                              cx={line.midX}
+                              cy={line.midY}
+                              r={isSel || isHov ? 8.5 : isHigh ? 6.5 : 4.5}
+                              fill={stroke}
+                              stroke={isSel ? "#FACC15" : "#0C0A09"}
+                              strokeWidth={isSel ? 2.5 : 1.8}
+                            />
+
+                            {showLabel ? (
+                              <text
+                                x={line.midX + (labelUp ? -11 : 11)}
+                                y={line.midY + (labelUp ? -11 : 16)}
+                                textAnchor={labelUp ? "end" : "start"}
+                                fontSize="9.5"
+                                fontFamily="monospace"
+                                fontWeight={isSel ? "700" : "500"}
+                                fill={isSel ? "#FACC15" : "#a8a29e"}
+                              >
+                                {seg.segment_code.replace("CORR-01-", "")}
+                              </text>
+                            ) : null}
+                          </g>
+                        );
+                      })}
+
+                      {/* Chainage Post Labels on Ends */}
+                      {mainMapProjection.lines.length > 0 ? (
+                        <>
+                          <text x="52" y="352" fontSize="10" fontFamily="monospace" fill="#78716c">
+                            PK 0+000 · {mainMapProjection.minLat.toFixed(4)}°N, {mainMapProjection.minLon.toFixed(4)}°E
+                          </text>
+                          <text x="640" y="34" fontSize="10" fontFamily="monospace" fill="#78716c">
+                            PK 1+200 · {mainMapProjection.maxLat.toFixed(4)}°N, {mainMapProjection.maxLon.toFixed(4)}°E
+                          </text>
+                        </>
+                      ) : null}
+                    </svg>
+
+                    {/* Top GIS Control Toolbar */}
+                    <div className="absolute left-3 right-3 top-3 flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-stone-700/80 bg-[#0C0A09]/90 px-2.5 py-1.5 text-[11px] backdrop-blur-md">
+                        <span className="font-bold text-[#F8FAFC]">Corridor Geospatial Cluster View</span>
+                        <span className="hidden font-mono text-[10px] text-[#FACC15] sm:inline">
+                          · True GeoJSON ({visibleLines.length}/{segments.length})
+                        </span>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {/* Track Filter */}
+                        <div className="inline-flex rounded-lg border border-stone-700/80 bg-[#0C0A09]/90 p-0.5 text-[10px] backdrop-blur-md">
+                          {(["ALL", "UP", "DOWN"] as const).map((tf) => (
+                            <button
+                              key={tf}
+                              type="button"
+                              onClick={() => setMapTrackFilter(tf)}
+                              className={`rounded px-2 py-1 font-semibold ${
+                                mapTrackFilter === tf ? "bg-[#F97316] text-white" : "text-slate-300 hover:text-[#F8FAFC]"
+                              }`}
+                            >
+                              {tf === "ALL" ? "Both Tracks" : `Track ${tf}`}
+                            </button>
+                          ))}
+                        </div>
+
+                        {/* Severity Filter */}
+                        <div className="inline-flex rounded-lg border border-stone-700/80 bg-[#0C0A09]/90 p-0.5 text-[10px] backdrop-blur-md">
+                          {[
+                            { id: "ALL" as const, lbl: "All" },
+                            { id: "ModPlus" as const, lbl: "Mod+" },
+                            { id: "High" as const, lbl: "High" },
+                          ].map((sf) => (
+                            <button
+                              key={sf.id}
+                              type="button"
+                              onClick={() => setMapSeverityFilter(sf.id)}
+                              className={`rounded px-2 py-1 font-semibold ${
+                                mapSeverityFilter === sf.id
+                                  ? "bg-[#FACC15] text-[#0C0A09]"
+                                  : "text-slate-300 hover:text-[#F8FAFC]"
+                              }`}
+                            >
+                              {sf.lbl}
+                            </button>
+                          ))}
+                        </div>
+
+                        {/* Map Zoom */}
+                        <div className="inline-flex rounded-lg border border-stone-700/80 bg-[#0C0A09]/90 p-0.5 font-mono text-[10px] backdrop-blur-md">
+                          {([1, 1.5, 2] as const).map((z) => (
+                            <button
+                              key={z}
+                              type="button"
+                              onClick={() => setMapZoom(z)}
+                              className={`rounded px-2 py-1 font-bold ${
+                                mapZoom === z ? "bg-[#F97316] text-white" : "text-slate-300 hover:text-[#F8FAFC]"
+                              }`}
+                            >
+                              {z}×
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Bottom-Left Live GIS Feature Inspector Pill */}
+                    <div className="absolute bottom-3 left-3 max-w-sm rounded-xl border border-stone-700/85 bg-[#0C0A09]/92 px-3 py-2 text-[11px] backdrop-blur-md shadow-xl">
+                      <div className="flex items-center gap-2">
+                        <span className="font-mono font-bold text-[#FACC15]">{inspectSeg.segment_code}</span>
+                        <SeverityBadge grade={inspectSeg.latest.effective_grade} />
+                        <span className="font-mono text-[10px] text-slate-300">{inspectSeg.track_type}</span>
+                      </div>
+                      <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 font-mono text-[10px] text-slate-300">
+                        <span>
+                          {inspectProj
+                            ? `${inspectProj.lonLatMid[1].toFixed(5)}°N, ${inspectProj.lonLatMid[0].toFixed(5)}°E`
+                            : `${coordLat}°N, ${coordLon}°E`}
+                        </span>
+                        <span className="text-[#F97316]">Peak {formatMm(inspectSeg.latest.observed_longitudinal_mm)}</span>
+                        <span>{inspectTsr.label}</span>
+                        <span>CTRI {inspectCtri.score}</span>
+                      </div>
+                    </div>
+
+                    {/* Bottom-Right Compass + Scale Legend */}
+                    <div className="hidden sm:flex absolute bottom-3 right-3 items-center gap-3 rounded-xl border border-stone-800 bg-[#0C0A09]/90 px-3 py-1.5 font-mono text-[10px] text-slate-300 backdrop-blur-md">
+                      <span className="inline-flex items-center gap-1 font-bold text-[#FACC15]">
+                        <span>N ↑</span>
+                      </span>
+                      <span className="flex items-center gap-1.5">
+                        <span className="h-0.5 w-10 bg-slate-300" />
+                        <span>{mapZoom === 2 ? "100 m" : mapZoom === 1.5 ? "150 m" : "200 m"}</span>
+                      </span>
+                    </div>
+                  </div>
+                );
+              })()}
 
               <div className="flex flex-col items-center justify-center bg-[#120F0E] p-6 text-center lg:col-span-3">
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-orange-500/35 bg-orange-950/40 text-[#FACC15]">
