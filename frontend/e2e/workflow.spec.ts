@@ -23,14 +23,26 @@ test.describe("RailGuard AI end-to-end verification", () => {
       await page.screenshot({ path: path.join(SCREENSHOT_DIR, "00_railguard_login.png"), fullPage: true });
     }
 
-    // 1. Inspector login & Overview (Control Room: Spatial Map, Tolerance Bands, TRV Trace, Command Palette, Drawer)
+    // 1. Inspector login & Overview (Control Room: Visual Cockpit, Spatial Map, Tolerance Bands, TRV Trace, Command Palette, Drawer)
     await page.getByRole("button", { name: /Inspector/i }).click();
     await expect(page.getByRole("heading", { name: /Corridor Operations Overview/i })).toBeVisible();
+    await expect(page.getByText(/Synchronized TRV Sensor Traces/i)).toBeVisible();
     await expect(page.getByRole("heading", { name: /Corridor Spatial Route & Defect Map/i })).toBeVisible();
     await expect(page.getByRole("heading", { name: /EN 13848 Tolerance Envelope & Health Index/i })).toBeVisible();
     if (SCREENSHOT_DIR) {
       await page.screenshot({ path: path.join(SCREENSHOT_DIR, "01_railguard_overview_1440.png"), fullPage: true });
     }
+    await page.getByRole("button", { name: /Geospatial Map/i }).click();
+    await expect(page.getByText(/Corridor Geospatial Cluster View/i)).toBeVisible();
+    if (SCREENSHOT_DIR) {
+      await page.screenshot({ path: path.join(SCREENSHOT_DIR, "09_railguard_cockpit_map.png"), fullPage: true });
+    }
+    await page.getByRole("button", { name: /Aerial TQI Twin/i }).click();
+    await expect(page.getByText(/RailGuard Track Quality Index/i)).toBeVisible();
+    if (SCREENSHOT_DIR) {
+      await page.screenshot({ path: path.join(SCREENSHOT_DIR, "10_railguard_cockpit_aerial.png"), fullPage: true });
+    }
+    await page.getByRole("button", { name: /Track Camera & Exceptions/i }).click();
     await page.getByRole("button", { name: /TRV 4-Channel Trace/i }).click();
     await expect(page.getByRole("heading", { name: /TRV Multi-Channel Geometry Strip Chart/i })).toBeVisible();
     if (SCREENSHOT_DIR) {

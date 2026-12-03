@@ -42,6 +42,7 @@ import { railguardService } from "../../lib/railguardService";
 import { useWorkspaceFilters } from "../../app/FilterContext";
 import { ChainageStrip, type ChainageSegmentNode } from "../../components/ChainageStrip";
 import { ChartCard } from "../../components/ChartCard";
+import { CorridorCockpitHero } from "../../components/CorridorCockpitHero";
 import { ErrorState, LoadingState } from "../../components/DataState";
 import { KpiCard } from "../../components/KpiCard";
 import { CorridorToleranceScatter } from "../../components/CorridorToleranceScatter";
@@ -548,6 +549,23 @@ export function OverviewPage() {
 
       {overviewTab === "operations" ? (
         <>
+          <CorridorCockpitHero
+            segments={segments}
+            prioritySegments={data.priority_segments}
+            workOrders={woItems}
+            timeline={timeline}
+            visionBySegment={visionBySegment}
+            selectedSegmentId={selectedSegId}
+            queryString={qs}
+            onSelectSegment={(id) => {
+              setSelectedSegId(id);
+            }}
+            onOpenDrawer={(id) => {
+              setSelectedSegId(id);
+              setDrawerSegId(id);
+            }}
+          />
+
           <SpatialCorridorPanel
             segments={segments}
             visionBySegment={visionBySegment}
