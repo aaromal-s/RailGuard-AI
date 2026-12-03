@@ -215,7 +215,7 @@ export function LandingAndSignInPage() {
               </div>
             </div>
 
-            <div className="space-y-2.5 pt-1">
+            <div className="pt-1">
               <button
                 type="submit"
                 disabled={submitting}
@@ -223,17 +223,6 @@ export function LandingAndSignInPage() {
               >
                 {submitting ? "Signing in..." : "Sign in"}
               </button>
-
-              {demoMode ? (
-                <button
-                  type="button"
-                  disabled={submitting}
-                  onClick={() => handleDemo("inspector")}
-                  className="flex w-full items-center justify-center rounded-lg border border-stone-700 bg-[#14110F] px-4 py-2.5 text-sm font-semibold text-[#FACC15] transition hover:border-[#F97316]/60 hover:bg-orange-950/35 disabled:opacity-60"
-                >
-                  Open demo workspace
-                </button>
-              ) : null}
             </div>
           </form>
 

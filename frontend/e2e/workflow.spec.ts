@@ -20,7 +20,6 @@ test.describe("RailGuard AI end-to-end verification", () => {
     await page.goto("/");
     await expect(page.getByText("RailGuard AI").first()).toBeVisible();
     await expect(page.getByRole("heading", { name: /Intelligent Railway Track Monitoring/i })).toBeVisible();
-    await expect(page.getByRole("button", { name: /Open demo workspace/i })).toBeVisible();
     if (SCREENSHOT_DIR) {
       await page.screenshot({ path: path.join(SCREENSHOT_DIR, "00_railguard_login.png"), fullPage: true });
     }
