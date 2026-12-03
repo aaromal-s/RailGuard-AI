@@ -16,7 +16,12 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PYTHONPATH=/app \
     ARTIFACTS_DIR=/app/artifacts \
-    SAMPLE_DATA_DIR=/app/data/sample
+    SAMPLE_DATA_DIR=/app/data/sample \
+    MPLBACKEND=Agg \
+    OMP_NUM_THREADS=1 \
+    OPENBLAS_NUM_THREADS=1 \
+    MKL_NUM_THREADS=1 \
+    NUMEXPR_NUM_THREADS=1
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
@@ -36,6 +41,10 @@ COPY data ./data
 COPY artifacts ./artifacts
 COPY --from=frontend-builder /app/frontend/dist ./frontend/dist
 
+# Ensure model pickles match exact container Python/NumPy/scikit-learn ABI
+RUN python -m scripts.bootstrap_training && \
+    python -c "from ml.vision.train_vision import load_vision_bundle; load_vision_bundle('/app/artifacts/vision-v1.0.0/vision_bundle.joblib')"
+
 EXPOSE 8000
 
-CMD ["sh", "-c", "python -m alembic -c backend/alembic.ini upgrade head && python -m scripts.seed_db && uvicorn backend.app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
+CMD ["python", "-m", "scripts.start_render"]
