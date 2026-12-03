@@ -108,19 +108,19 @@ export function TrendsPage() {
 
       {/* Status & KPIs */}
       <div className="grid gap-3 sm:grid-cols-4">
-        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-3.5 shadow-sm">
+        <div className="liquid-glass animate-fade-up rounded-2xl p-3.5 shadow-sm">
           <div className="text-[11px] text-slate-400">Observed Monthly Periods</div>
           <div className="mt-1 text-2xl font-extrabold tabular-nums">{data.observed_periods}</div>
         </div>
-        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-3.5 shadow-sm">
+        <div className="liquid-glass animate-fade-up rounded-2xl p-3.5 shadow-sm">
           <div className="text-[11px] text-slate-400">Mean Panel Coverage</div>
           <div className="mt-1 text-2xl font-extrabold tabular-nums">{(data.coverage_ratio * 100).toFixed(1)}%</div>
         </div>
-        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-3.5 shadow-sm">
+        <div className="liquid-glass animate-fade-up rounded-2xl p-3.5 shadow-sm">
           <div className="text-[11px] text-slate-400">Selected Time-Series Model</div>
           <div className="mt-1 text-base font-extrabold text-blue-700">{bt.selected_model || data.status}</div>
         </div>
-        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-3.5 shadow-sm">
+        <div className="liquid-glass animate-fade-up rounded-2xl p-3.5 shadow-sm">
           <div className="text-[11px] text-slate-400">ARIMA vs Moving Avg (MAE)</div>
           <div className="mt-1 text-base font-extrabold tabular-nums text-slate-100">
             {bt.arima ? `${bt.arima.mae_mm.toFixed(3)} mm` : "—"} vs{" "}
@@ -140,7 +140,7 @@ export function TrendsPage() {
       )}
 
       {/* Recharts Trajectory with Interactive Series Toggles */}
-      <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm">
+      <div className="liquid-glass animate-fade-up rounded-2xl p-4 shadow-sm">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-sm font-bold text-slate-100">
             Corridor Median Longitudinal Level &amp; 3-Month Forecast (mm)
@@ -229,7 +229,7 @@ export function TrendsPage() {
       </div>
 
       {/* Monthly Panel Coverage Chart */}
-      <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm">
+      <div className="liquid-glass animate-fade-up rounded-2xl p-4 shadow-sm">
         <h2 className="mb-2 text-sm font-bold text-slate-100">Monthly Observed Panel Coverage (%)</h2>
         <div className="h-44 w-full">
           <ResponsiveContainer width="100%" height="100%">
@@ -246,7 +246,7 @@ export function TrendsPage() {
 
       {/* Backtest Table */}
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 text-xs shadow-sm">
+        <div className="liquid-glass animate-fade-up rounded-2xl p-4 text-xs shadow-sm">
           <h2 className="text-sm font-bold text-slate-100">Rolling-Origin Backtest Comparison</h2>
           <table className="mt-3 w-full text-left">
             <thead className="border-b border-slate-800 text-[11px] uppercase text-slate-400">
@@ -273,7 +273,7 @@ export function TrendsPage() {
           </table>
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 text-xs shadow-sm">
+        <div className="liquid-glass animate-fade-up rounded-2xl p-4 text-xs shadow-sm">
           <h2 className="text-sm font-bold text-slate-100">Forward Corridor Forecast Table</h2>
           {data.forecast_series.length === 0 ? (
             <p className="mt-2 text-slate-400">No forward forecast available under current coverage criteria.</p>

@@ -122,7 +122,7 @@ export function AdminPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3 liquid-glass animate-fade-up rounded-2xl p-4 shadow-sm">
         <div>
           <h1 className="text-xl font-bold tracking-tight text-slate-100">
             System Administration &amp; Settings
@@ -154,7 +154,7 @@ export function AdminPage() {
 
       {/* Profile, Notification Settings & App Config (all roles) */}
       <div className="grid gap-4 lg:grid-cols-3">
-        <section className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 text-xs shadow-sm">
+        <section className="liquid-glass animate-fade-up rounded-2xl p-4 text-xs shadow-sm">
           <h2 className="text-sm font-bold text-slate-100">Operator Profile</h2>
           <dl className="mt-3 space-y-2">
             <div className="flex justify-between">
@@ -172,7 +172,7 @@ export function AdminPage() {
           </dl>
         </section>
 
-        <section className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 text-xs shadow-sm">
+        <section className="liquid-glass animate-fade-up rounded-2xl p-4 text-xs shadow-sm">
           <div className="flex items-center gap-2">
             <Bell className="h-4 w-4 text-[#14B8A6]" />
             <h2 className="text-sm font-bold text-slate-100">Notification Settings</h2>
@@ -213,7 +213,7 @@ export function AdminPage() {
           </div>
         </section>
 
-        <section className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 text-xs shadow-sm">
+        <section className="liquid-glass animate-fade-up rounded-2xl p-4 text-xs shadow-sm">
           <div className="flex items-center gap-2">
             <SettingsIcon className="h-4 w-4 text-slate-300" />
             <h2 className="text-sm font-bold text-slate-100">Application Configuration</h2>
@@ -240,14 +240,14 @@ export function AdminPage() {
       </div>
 
       {!isAdmin ? (
-        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 text-xs text-slate-400 shadow-sm">
+        <div className="liquid-glass animate-fade-up rounded-2xl p-4 text-xs text-slate-400 shadow-sm">
           User role management, model version activation/rollback, and full audit logs require an{" "}
           <strong>Administrator</strong> account.
         </div>
       ) : (
         <>
           {/* Model Versions */}
-          <section className="overflow-hidden rounded-xl border border-slate-800 bg-[#0D1424] shadow-sm">
+          <section className="overflow-hidden liquid-glass animate-fade-up rounded-2xl">
             <div className="flex items-center gap-2 border-b border-slate-800 px-4 py-3">
               <ShieldCheck className="h-4 w-4 text-[#14B8A6]" />
               <h2 className="text-sm font-bold text-slate-100">Model Versions &amp; Rollback Control</h2>
@@ -309,7 +309,7 @@ export function AdminPage() {
           </section>
 
           {/* Users & Roles */}
-          <section className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm">
+          <section className="liquid-glass animate-fade-up rounded-2xl p-4 shadow-sm">
             <div className="flex items-center gap-2">
               <UserPlus className="h-4 w-4 text-slate-300" />
               <h2 className="text-sm font-bold text-slate-100">Users &amp; Roles</h2>
@@ -385,7 +385,7 @@ export function AdminPage() {
           </section>
 
           {/* Audit History */}
-          <section className="overflow-hidden rounded-xl border border-slate-800 bg-[#0D1424] shadow-sm">
+          <section className="overflow-hidden liquid-glass animate-fade-up rounded-2xl">
             <div className="border-b border-slate-800 px-4 py-3">
               <h2 className="text-sm font-bold text-slate-100">Audit Event Log</h2>
             </div>

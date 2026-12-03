@@ -212,7 +212,7 @@ export function SegmentDetailPage() {
   return (
     <div className="space-y-5">
       {/* Segment Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3 liquid-glass animate-fade-up rounded-2xl p-4 shadow-sm">
         <div className="flex items-center gap-3">
           <Link
             to={`/app/network${buildQueryString()}`}
@@ -241,7 +241,7 @@ export function SegmentDetailPage() {
 
       {/* Top Row: Severity Prediction, Adaptive Baseline & Uncertainty, Inspector Review */}
       <div className="grid gap-4 lg:grid-cols-3">
-        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm">
+        <div className="liquid-glass animate-fade-up rounded-2xl p-4 shadow-sm">
           <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
             Severity Prediction &amp; Confidence
           </div>
@@ -297,7 +297,7 @@ export function SegmentDetailPage() {
           ) : null}
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm">
+        <div className="liquid-glass animate-fade-up rounded-2xl p-4 shadow-sm">
           <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
             Adaptive Baseline &amp; 30-Day Horizon
           </div>
@@ -362,7 +362,7 @@ export function SegmentDetailPage() {
           {reinspMsg ? <p className="mt-1 text-[11px] text-emerald-400">{reinspMsg}</p> : null}
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm">
+        <div className="liquid-glass animate-fade-up rounded-2xl p-4 shadow-sm">
           <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
             Priority &amp; Inspector Verification
           </div>
@@ -420,7 +420,7 @@ export function SegmentDetailPage() {
 
       {/* Historical Condition Graph */}
       {trajectoryData.length > 1 ? (
-        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm">
+        <div className="liquid-glass animate-fade-up rounded-2xl p-4 shadow-sm">
           <h2 className="text-sm font-bold text-slate-100">
             Historical Longitudinal-Level Graph &amp; Adaptive Baseline
           </h2>
@@ -446,7 +446,7 @@ export function SegmentDetailPage() {
 
       {/* Measurements + Local SHAP Drivers */}
       <div className="grid gap-4 lg:grid-cols-12">
-        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm lg:col-span-5">
+        <div className="liquid-glass animate-fade-up rounded-2xl p-4 shadow-sm lg:col-span-5">
           <h2 className="text-sm font-bold text-slate-100">Inspection Measurements</h2>
           {latestInsp ? (
             <dl className="mt-3 divide-y divide-slate-800/80 text-xs">
@@ -486,7 +486,7 @@ export function SegmentDetailPage() {
           )}
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm lg:col-span-7">
+        <div className="liquid-glass animate-fade-up rounded-2xl p-4 shadow-sm lg:col-span-7">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-sm font-bold text-slate-100">Local SHAP Drivers</h2>
             {shapData?.status === "available" ? (
@@ -537,7 +537,7 @@ export function SegmentDetailPage() {
 
       {/* Maintenance History & Coverage */}
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm">
+        <div className="liquid-glass animate-fade-up rounded-2xl p-4 shadow-sm">
           <h2 className="text-sm font-bold text-slate-100">Maintenance History</h2>
           {maintenance_events.length === 0 ? (
             <p className="mt-2 text-xs text-slate-400">No recorded maintenance interventions on this segment.</p>
@@ -562,7 +562,7 @@ export function SegmentDetailPage() {
           )}
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm">
+        <div className="liquid-glass animate-fade-up rounded-2xl p-4 shadow-sm">
           <h2 className="text-sm font-bold text-slate-100">Coverage &amp; Open Work Orders</h2>
           <div className="mt-2 space-y-1.5 text-xs">
             {maintenance_coverages.map((c) => (
@@ -599,7 +599,7 @@ export function SegmentDetailPage() {
       </div>
 
       {/* Inspection History */}
-      <div className="overflow-hidden rounded-xl border border-slate-800 bg-[#0D1424] shadow-sm">
+      <div className="overflow-hidden liquid-glass animate-fade-up rounded-2xl">
         <div className="flex items-center justify-between border-b border-slate-800 px-4 py-3">
           <h2 className="text-sm font-bold text-slate-100">Inspection &amp; Review History (UTC)</h2>
           <div className="flex items-center gap-2 text-xs">

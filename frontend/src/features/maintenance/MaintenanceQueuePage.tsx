@@ -127,7 +127,7 @@ export function MaintenanceQueuePage() {
       </div>
 
       {/* Filters */}
-      <div className="grid gap-3 rounded-xl border border-slate-800 bg-[#0D1424] p-4 text-xs shadow-sm sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-3 liquid-glass animate-fade-up rounded-2xl p-4 text-xs shadow-sm sm:grid-cols-2 lg:grid-cols-4">
         <label className="font-medium text-slate-300">
           Severity
           <select
@@ -257,7 +257,7 @@ export function MaintenanceQueuePage() {
       ) : null}
 
       {queueQuery.data ? (
-        <div className="max-h-[560px] overflow-auto rounded-2xl border border-slate-800 bg-[#0D1424] shadow-sm">
+        <div className="max-h-[560px] overflow-auto liquid-glass animate-fade-up rounded-2xl">
           <table className="w-full text-left text-xs">
             <thead className="sticky top-0 z-10 border-b border-slate-800 bg-[#070B14] text-[11px] font-semibold uppercase tracking-wider text-slate-400 shadow-sm">
               <tr>

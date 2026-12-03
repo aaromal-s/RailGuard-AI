@@ -212,7 +212,7 @@ export function InspectionsPage() {
       </div>
 
       {/* Mode Tabs */}
-      <div className="inline-flex rounded-xl border border-slate-800 bg-[#0D1424] p-1 text-xs shadow-sm">
+      <div className="inline-flex liquid-glass animate-fade-up rounded-2xl p-1 text-xs shadow-sm">
         <button
           type="button"
           onClick={() => setActiveTab("csv")}
@@ -237,7 +237,7 @@ export function InspectionsPage() {
 
       {activeTab === "csv" ? (
         <>
-          <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-5 shadow-sm">
+          <div className="liquid-glass animate-fade-up rounded-2xl p-5 shadow-sm">
             <h2 className="text-sm font-bold text-slate-100">Stage New Inspection CSV</h2>
             {!canUpload ? (
               <p className="mt-2 text-xs text-slate-400">
@@ -361,7 +361,7 @@ export function InspectionsPage() {
             <ErrorState message={(importsQuery.error as Error).message} onRetry={() => importsQuery.refetch()} />
           ) : null}
           {importsQuery.data ? (
-            <div className="overflow-x-auto rounded-xl border border-slate-800 bg-[#0D1424] shadow-sm">
+            <div className="overflow-x-auto liquid-glass animate-fade-up rounded-2xl">
               <table className="w-full text-left text-xs">
                 <thead className="border-b border-slate-800 bg-[#070B14] text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                   <tr>

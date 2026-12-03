@@ -60,7 +60,7 @@ export function TrvWaveformStrip({
   }, [segments, currentTrack]);
 
   return (
-    <div className="rounded-2xl border border-slate-800 bg-[#0B1220] p-4 text-slate-100 shadow-lg">
+    <div className="liquid-glass-dark animate-fade-up rounded-2xl p-4 text-slate-100 shadow-lg">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5">
         <div>
           <h3 className="text-sm font-bold tracking-tight text-white">

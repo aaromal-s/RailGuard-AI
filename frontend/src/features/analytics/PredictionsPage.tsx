@@ -37,7 +37,7 @@ export function PredictionsPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-start justify-between gap-3 rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm">
+      <div className="flex flex-wrap items-start justify-between gap-3 liquid-glass animate-fade-up rounded-2xl p-4 shadow-sm">
         <div>
           <h1 className="text-xl font-bold tracking-tight text-slate-100">
             AI Predictions &amp; Explainability Workbench
@@ -65,7 +65,7 @@ export function PredictionsPage() {
 
       <div className="grid gap-4 lg:grid-cols-12">
         {/* Segment Selector List */}
-        <div className="rounded-xl border border-slate-800 bg-[#0D1424] shadow-sm lg:col-span-4">
+        <div className="liquid-glass animate-fade-up rounded-2xl lg:col-span-4">
           <div className="border-b border-slate-800 px-4 py-3">
             <h2 className="text-sm font-bold text-slate-100">Assessed Segments ({segments.length})</h2>
           </div>
@@ -98,7 +98,7 @@ export function PredictionsPage() {
 
         {/* Selected Prediction Card & Explanation */}
         <div className="space-y-4 lg:col-span-8">
-          <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-5 shadow-sm">
+          <div className="liquid-glass animate-fade-up rounded-2xl p-5 shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-3">
               <div>
                 <Link
@@ -179,7 +179,7 @@ export function PredictionsPage() {
           </div>
 
           {/* SHAP Visualization & Explanation */}
-          <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-5 shadow-sm">
+          <div className="liquid-glass animate-fade-up rounded-2xl p-5 shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-sm font-bold text-slate-100">SHAP Feature-Importance Attribution</h2>
               {shapData?.status === "available" ? (

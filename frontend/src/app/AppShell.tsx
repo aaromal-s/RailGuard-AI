@@ -230,10 +230,17 @@ export function AppShell() {
   );
 
   return (
-    <div className="flex min-h-screen bg-[#070B14] text-slate-100">
-      {/* Dark Navy Sidebar (#0F172A) */}
+    <div className="relative flex min-h-screen text-slate-100">
+      {/* Ambient Atmospheric Orbs for Liquid Glass Refraction */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+        <div className="animate-float-orb absolute -left-24 -top-24 h-96 w-96 rounded-full bg-[#0D9488]/15 blur-3xl" />
+        <div className="animate-float-orb absolute right-10 top-1/3 h-80 w-80 rounded-full bg-sky-500/10 blur-3xl [animation-delay:-3s]" />
+        <div className="animate-float-orb absolute -bottom-24 left-1/3 h-96 w-96 rounded-full bg-teal-400/10 blur-3xl [animation-delay:-5s]" />
+      </div>
+
+      {/* Liquid Glass Obsidian Sidebar */}
       <aside
-        className={`hidden shrink-0 flex-col border-r border-slate-800/60 bg-[#050811] text-slate-100 transition-all lg:flex ${
+        className={`liquid-glass-dark relative z-20 hidden shrink-0 flex-col border-r border-white/10 text-slate-100 transition-all lg:flex ${
           sidebarCollapsed ? "w-16" : "w-64"
         }`}
       >
@@ -264,7 +271,7 @@ export function AppShell() {
         {renderSidebarLinks(undefined, sidebarCollapsed)}
 
         {!sidebarCollapsed ? (
-          <div className="mx-3 mb-3 rounded-lg border border-white/10 bg-[#0D1424]/5 p-3 text-xs">
+          <div className="liquid-glass mx-3 mb-3 rounded-xl p-3 text-xs">
             <div className="font-semibold text-white truncate">{user?.full_name}</div>
             <div className="mt-0.5 text-[10px] font-medium uppercase tracking-wider text-teal-300">
               {user?.role}
@@ -272,7 +279,7 @@ export function AppShell() {
             <button
               type="button"
               onClick={handleLogout}
-              className="mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-md border border-white/15 bg-[#0D1424]/5 px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-800/80"
+              className="mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:bg-white/10"
             >
               <LogOut className="h-3.5 w-3.5" />
               <span>Sign out</span>
@@ -289,7 +296,7 @@ export function AppShell() {
             onClick={() => setMobileOpen(false)}
             aria-hidden="true"
           />
-          <aside className="relative flex w-64 flex-col bg-[#050811] text-slate-100 shadow-2xl">
+          <aside className="liquid-glass-dark relative flex w-64 flex-col text-slate-100 shadow-2xl">
             <div className="flex h-16 items-center justify-between border-b border-white/10 px-4">
               <div className="flex items-center gap-2">
                 <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0D9488] text-white">
@@ -439,7 +446,7 @@ export function AppShell() {
       ) : null}
 
       {/* Main Content Column */}
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="relative z-10 flex min-w-0 flex-1 flex-col">
         <header className="liquid-glass sticky top-0 z-30 border-b border-slate-800 px-4 py-2.5 lg:px-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2.5">

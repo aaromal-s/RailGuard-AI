@@ -169,7 +169,7 @@ export function ModelsPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-start justify-between gap-3 rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm">
+      <div className="flex flex-wrap items-start justify-between gap-3 liquid-glass animate-fade-up rounded-2xl p-4 shadow-sm">
         <div>
           <h1 className="text-xl font-bold tracking-tight text-slate-100">
             Model Performance &amp; Analytics Reports
@@ -209,14 +209,14 @@ export function ModelsPage() {
 
       {/* Key Metrics Summary */}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-3.5 text-xs shadow-sm">
+        <div className="liquid-glass animate-fade-up rounded-2xl p-3.5 text-xs shadow-sm">
           <div className="text-slate-400">Critical-Class (High) Recall</div>
           <div className="mt-1 text-2xl font-bold tabular-nums text-red-400">
             {(cls.selected_metrics.high_recall * 100).toFixed(1)}%
           </div>
           <div className="mt-0.5 text-[11px] text-slate-400">{cls.selected_model}</div>
         </div>
-        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-3.5 text-xs shadow-sm">
+        <div className="liquid-glass animate-fade-up rounded-2xl p-3.5 text-xs shadow-sm">
           <div className="text-slate-400">Test Macro-F1</div>
           <div className="mt-1 text-2xl font-bold tabular-nums text-[#14B8A6]">
             {cls.selected_metrics.macro_f1.toFixed(4)}
@@ -225,7 +225,7 @@ export function ModelsPage() {
             Rule agreement {(cls.rule_agreement_on_test * 100).toFixed(1)}%
           </div>
         </div>
-        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-3.5 text-xs shadow-sm">
+        <div className="liquid-glass animate-fade-up rounded-2xl p-3.5 text-xs shadow-sm">
           <div className="text-slate-400">Inspection Snapshot Statistics</div>
           <div className="mt-1 text-lg font-bold tabular-nums text-slate-100">
             {m.provenance.snapshot_row_count} records
@@ -234,7 +234,7 @@ export function ModelsPage() {
             Train {m.provenance.train_rows} / Test {m.provenance.test_rows}
           </div>
         </div>
-        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-3.5 text-xs shadow-sm">
+        <div className="liquid-glass animate-fade-up rounded-2xl p-3.5 text-xs shadow-sm">
           <div className="text-slate-400">Eligible 30d Regression Pairs</div>
           <div className="mt-1 text-2xl font-bold tabular-nums text-slate-100">
             {reg.eligible_pair_count}
@@ -246,7 +246,7 @@ export function ModelsPage() {
       </div>
 
       {/* Classification Comparison Table */}
-      <div className="overflow-hidden rounded-xl border border-slate-800 bg-[#0D1424] shadow-sm">
+      <div className="overflow-hidden liquid-glass animate-fade-up rounded-2xl">
         <div className="border-b border-slate-800 px-4 py-3">
           <h2 className="text-sm font-bold text-slate-100">
             Syllabus Units II &amp; III — Severity Classification Comparison (Test Support: {cls.test_support_total})
@@ -296,7 +296,7 @@ export function ModelsPage() {
 
       {/* Confusion Matrix + Permutation Importance */}
       <div className="grid gap-4 lg:grid-cols-12">
-        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm lg:col-span-5">
+        <div className="liquid-glass animate-fade-up rounded-2xl p-4 shadow-sm lg:col-span-5">
           <h2 className="text-sm font-bold text-slate-100">Test Confusion Matrix ({cls.selected_model})</h2>
           <p className="mt-0.5 text-[11px] text-slate-400">Rows = Verified True Grade · Columns = Predicted Grade</p>
           <div className="mt-3 overflow-x-auto">
@@ -335,7 +335,7 @@ export function ModelsPage() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm lg:col-span-7">
+        <div className="liquid-glass animate-fade-up rounded-2xl p-4 shadow-sm lg:col-span-7">
           <h2 className="text-sm font-bold text-slate-100">
             Held-Out Permutation Feature Importance (Input Feature Level)
           </h2>
@@ -359,7 +359,7 @@ export function ModelsPage() {
 
       {/* Zone-wise Comparison + Regression */}
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm">
+        <div className="liquid-glass animate-fade-up rounded-2xl p-4 shadow-sm">
           <h2 className="text-sm font-bold text-slate-100">Zone-Wise Track Comparison</h2>
           <p className="mt-0.5 text-xs text-slate-400">Mean longitudinal level (mm) &amp; critical count by track zone</p>
           <div className="mt-3 h-52 w-full">
@@ -376,7 +376,7 @@ export function ModelsPage() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 text-xs shadow-sm">
+        <div className="liquid-glass animate-fade-up rounded-2xl p-4 text-xs shadow-sm">
           <h2 className="text-sm font-bold text-slate-100">
             Syllabus Unit IV — 30-Day Longitudinal Regression Comparison
           </h2>
@@ -418,7 +418,7 @@ export function ModelsPage() {
       {/* Unit VI Curves */}
       {cls.learning_curve && cls.validation_curve ? (
         <div className="grid gap-4 lg:grid-cols-2">
-          <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm">
+          <div className="liquid-glass animate-fade-up rounded-2xl p-4 shadow-sm">
             <h2 className="text-sm font-bold text-slate-100">Syllabus Unit VI — Learning Curve</h2>
             <div className="mt-2 h-52 w-full">
               <ResponsiveContainer width="100%" height="100%">
@@ -434,7 +434,7 @@ export function ModelsPage() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm">
+          <div className="liquid-glass animate-fade-up rounded-2xl p-4 shadow-sm">
             <h2 className="text-sm font-bold text-slate-100">Syllabus Unit VI — Validation Curve (max_depth)</h2>
             <div className="mt-2 h-52 w-full">
               <ResponsiveContainer width="100%" height="100%">
@@ -453,7 +453,7 @@ export function ModelsPage() {
       ) : null}
 
       {/* EDA Diagnostics */}
-      <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm">
+      <div className="liquid-glass animate-fade-up rounded-2xl p-4 shadow-sm">
         <h2 className="text-sm font-bold text-slate-100">Syllabus Unit I — EDA Diagnostic Gallery</h2>
         <div className="mt-3 grid gap-4 sm:grid-cols-2">
           {[
@@ -476,7 +476,7 @@ export function ModelsPage() {
 
       {/* Provided Multi-Class Railway Defect Vision Dataset Analysis */}
       {visionQuery.data?.dataset_report?.available ? (
-        <div className="space-y-4 rounded-xl border border-slate-800 bg-[#0D1424] p-5 shadow-sm">
+        <div className="space-y-4 liquid-glass animate-fade-up rounded-2xl p-5 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-3">
             <div>
               <h2 className="text-sm font-bold text-slate-100">

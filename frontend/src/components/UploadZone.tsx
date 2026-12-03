@@ -29,10 +29,10 @@ export function UploadZone({
         const f = e.dataTransfer.files?.[0];
         if (f) onFileSelect(f);
       }}
-      className={`flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed p-6 text-center transition ${
+      className={`liquid-card flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed p-6 text-center transition ${
         dragOver
-          ? "border-[#0D9488] bg-sky-950/50"
-          : "border-slate-700 bg-[#070B14] hover:border-[#0D9488]/70 hover:bg-slate-900/70"
+          ? "border-[#14B8A6] bg-teal-950/40"
+          : "border-slate-700/80 hover:border-[#14B8A6]/70"
       }`}
     >
       <UploadCloud className="h-8 w-8 text-[#14B8A6]" />

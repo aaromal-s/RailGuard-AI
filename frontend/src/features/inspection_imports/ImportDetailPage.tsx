@@ -60,7 +60,7 @@ export function ImportDetailPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3 liquid-glass animate-fade-up rounded-2xl p-4 shadow-sm">
         <div className="flex items-center gap-3">
           <Link
             to={`/app/inspections${buildQueryString()}`}
@@ -108,7 +108,7 @@ export function ImportDetailPage() {
       </div>
 
       {/* Pipeline Stepper */}
-      <div className="grid grid-cols-2 gap-2 rounded-xl border border-slate-800 bg-[#0D1424] p-3 text-xs sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2 liquid-glass animate-fade-up rounded-2xl p-3 text-xs sm:grid-cols-4">
         {[
           { step: "1. Upload & Validate", done: true },
           { step: "2. Review Preview", done: true },
@@ -129,7 +129,7 @@ export function ImportDetailPage() {
 
       {/* Summary KPIs */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-3.5 shadow-sm">
+        <div className="liquid-glass animate-fade-up rounded-2xl p-3.5 shadow-sm">
           <div className="text-[11px] text-slate-400">Total Rows</div>
           <div className="mt-1 text-xl font-extrabold tabular-nums">{imp.total_rows}</div>
         </div>
@@ -137,7 +137,7 @@ export function ImportDetailPage() {
           <div className="text-[11px] text-emerald-400">Accepted</div>
           <div className="mt-1 text-xl font-extrabold tabular-nums text-emerald-300">{imp.accepted_rows}</div>
         </div>
-        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-3.5 shadow-sm">
+        <div className="liquid-glass animate-fade-up rounded-2xl p-3.5 shadow-sm">
           <div className="text-[11px] text-slate-400">Duplicates (Skipped)</div>
           <div className="mt-1 text-xl font-extrabold tabular-nums">{imp.duplicate_rows}</div>
         </div>
@@ -185,7 +185,7 @@ export function ImportDetailPage() {
 
       {/* Validation Issues Table */}
       {imp.issues.length > 0 ? (
-        <div className="overflow-hidden rounded-xl border border-slate-800 bg-[#0D1424] shadow-sm">
+        <div className="overflow-hidden liquid-glass animate-fade-up rounded-2xl">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 px-4 py-3">
             <h2 className="text-sm font-bold text-slate-100">Validation Errors, Warnings &amp; Duplicates</h2>
             <div className="flex gap-1.5 text-[11px]">
@@ -247,7 +247,7 @@ export function ImportDetailPage() {
       ) : null}
 
       {/* Row Preview */}
-      <div className="overflow-hidden rounded-xl border border-slate-800 bg-[#0D1424] shadow-sm">
+      <div className="overflow-hidden liquid-glass animate-fade-up rounded-2xl">
         <div className="border-b border-slate-800 px-4 py-3">
           <h2 className="text-sm font-bold text-slate-100">Row Preview</h2>
         </div>

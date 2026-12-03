@@ -113,7 +113,7 @@ export function WorkOrdersPage() {
                       <Link
                         key={wo.id}
                         to={`/app/maintenance/work-orders/${wo.id}${buildQueryString()}`}
-                        className="block rounded-lg border border-slate-800 bg-[#0D1424] p-3 shadow-sm transition hover:border-sky-500/35 hover:shadow"
+                        className="liquid-card block rounded-xl p-3 transition hover:border-sky-500/35 hover:shadow"
                       >
                         <div className="flex items-center justify-between">
                           <span className="font-mono text-xs font-bold text-blue-700">#{wo.id}</span>
@@ -136,7 +136,7 @@ export function WorkOrdersPage() {
       ) : null}
 
       {wosQuery.data && viewMode === "table" ? (
-        <div className="overflow-hidden rounded-xl border border-slate-800 bg-[#0D1424] shadow-sm">
+        <div className="overflow-hidden liquid-glass animate-fade-up rounded-2xl">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead className="border-b border-slate-800 bg-slate-900/70 text-[11px] font-semibold uppercase tracking-wider text-slate-400">

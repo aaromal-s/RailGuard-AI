@@ -88,7 +88,7 @@ export function WorkOrderDetailPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3 liquid-glass animate-fade-up rounded-2xl p-4 shadow-sm">
         <div className="flex items-center gap-3">
           <Link
             to={`/app/maintenance/work-orders${buildQueryString()}`}
@@ -120,7 +120,7 @@ export function WorkOrderDetailPage() {
       </div>
 
       {/* Lifecycle Stepper */}
-      <div className="grid grid-cols-2 gap-2 rounded-xl border border-slate-800 bg-[#0D1424] p-3 text-xs sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2 liquid-glass animate-fade-up rounded-2xl p-3 text-xs sm:grid-cols-4">
         {STAGES.map((stage, idx) => {
           const reached = idx <= currentStageIdx;
           return (
@@ -142,7 +142,7 @@ export function WorkOrderDetailPage() {
       <div className="grid gap-4 lg:grid-cols-12">
         {/* Left: Linked Evidence & Lifecycle Actions */}
         <div className="space-y-4 lg:col-span-7">
-          <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 text-xs shadow-sm">
+          <div className="liquid-glass animate-fade-up rounded-2xl p-4 text-xs shadow-sm">
             <h2 className="text-sm font-bold text-slate-100">Assessment &amp; Policy Snapshot</h2>
             <p className="mt-2 rounded-lg bg-slate-900/70 p-2.5 text-slate-300">{wo.priority_reason_snapshot}</p>
             <dl className="mt-3 grid gap-2 border-t border-slate-800/80 pt-3 sm:grid-cols-2">
@@ -174,7 +174,7 @@ export function WorkOrderDetailPage() {
           </div>
 
           {canManage && wo.status !== "Closed" ? (
-            <div className="space-y-4 rounded-xl border border-slate-800 bg-[#0D1424] p-4 text-xs shadow-sm">
+            <div className="space-y-4 liquid-glass animate-fade-up rounded-2xl p-4 text-xs shadow-sm">
               <h2 className="text-sm font-bold text-slate-100">Planner Workflow Controls</h2>
 
               <form onSubmit={handleAssign} className="flex flex-wrap items-center gap-2">
@@ -243,7 +243,7 @@ export function WorkOrderDetailPage() {
         </div>
 
         {/* Right: Status History Timeline */}
-        <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm lg:col-span-5">
+        <div className="liquid-glass animate-fade-up rounded-2xl p-4 shadow-sm lg:col-span-5">
           <h2 className="text-sm font-bold text-slate-100">Status Transition History</h2>
           <ol className="mt-3 space-y-3 border-l-2 border-sky-500/35 pl-4 text-xs">
             {wo.events.map((ev) => (

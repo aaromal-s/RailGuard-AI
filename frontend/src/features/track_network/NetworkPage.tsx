@@ -177,7 +177,7 @@ export function NetworkPage() {
       </div>
 
       {/* Search & Filters */}
-      <div className="grid gap-3 rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm sm:grid-cols-2 lg:grid-cols-5">
+      <div className="grid gap-3 liquid-glass animate-fade-up rounded-2xl p-4 shadow-sm sm:grid-cols-2 lg:grid-cols-5">
         <label className="text-xs font-medium text-slate-300">
           Search Segment / Zone
           <div className="relative mt-1">
@@ -252,7 +252,7 @@ export function NetworkPage() {
         <>
           <div className="grid gap-4 lg:grid-cols-12">
             {geoPoints ? (
-              <div className="rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm lg:col-span-5">
+              <div className="liquid-glass animate-fade-up rounded-2xl p-4 shadow-sm lg:col-span-5">
                 <div className="mb-2 flex items-center justify-between">
                   <h2 className="text-sm font-bold text-slate-100">Corridor Geographic Map</h2>
                   <span className="font-mono text-[10px] text-slate-400">WGS84 Source Coordinates</span>
@@ -304,7 +304,7 @@ export function NetworkPage() {
               </div>
             ) : null}
 
-            <div className={`rounded-xl border border-slate-800 bg-[#0D1424] p-4 shadow-sm ${geoPoints ? "lg:col-span-7" : "lg:col-span-12"}`}>
+            <div className={`liquid-glass animate-fade-up rounded-2xl p-4 shadow-sm ${geoPoints ? "lg:col-span-7" : "lg:col-span-12"}`}>
               <div className="mb-3 flex items-center justify-between">
                 <h2 className="text-sm font-bold text-slate-100">Linear Chainage View</h2>
                 <span className="text-xs font-semibold tabular-nums text-slate-400">{segments.length} segments</span>
@@ -422,7 +422,7 @@ export function NetworkPage() {
           ) : null}
 
           {/* Sortable Track Segment Table */}
-          <div className="max-h-[560px] overflow-auto rounded-2xl border border-slate-800 bg-[#0D1424] shadow-sm">
+          <div className="max-h-[560px] overflow-auto liquid-glass animate-fade-up rounded-2xl">
             <table className="w-full text-left text-xs">
               <thead className="sticky top-0 z-10 border-b border-slate-800 bg-[#070B14] text-[11px] font-semibold uppercase tracking-wider text-slate-400 shadow-sm">
                 <tr>

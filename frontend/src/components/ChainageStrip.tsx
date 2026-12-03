@@ -299,7 +299,7 @@ export function ChainageStrip({
       })}
 
       {/* Interactive Live Inspector Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-800 bg-[#0D1424] px-3.5 py-2.5 text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 liquid-glass rounded-xl px-3.5 py-2.5 text-xs">
         <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-400">
           <span className="inline-flex items-center gap-1.5 font-medium">
             <span className="h-2.5 w-2.5 rounded-sm bg-red-600" /> High
