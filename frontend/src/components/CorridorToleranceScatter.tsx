@@ -97,14 +97,14 @@ export function CorridorToleranceScatter({
             Chainage measurements plotted inside Safe, Warning, and Critical engineering bounds · click any node
           </p>
         </div>
-        <div className="inline-flex rounded-lg border border-white/15 bg-[#181412]/5 p-0.5 text-[11px]">
+        <div className="inline-flex rounded-lg border border-white/15 bg-[#0F172A]/5 p-0.5 text-[11px]">
           {(Object.keys(CHANNEL_META) as ChannelKey[]).map((key) => (
             <button
               key={key}
               type="button"
               onClick={() => setChannel(key)}
               className={`rounded-md px-2.5 py-1 font-medium transition ${
-                channel === key ? "bg-[#F97316] text-white" : "text-slate-300 hover:text-white"
+                channel === key ? "bg-[#0284C7] text-white" : "text-slate-300 hover:text-white"
               }`}
             >
               {CHANNEL_META[key].label.split(" ")[0]}
@@ -115,7 +115,7 @@ export function CorridorToleranceScatter({
 
       <div className="grid items-center gap-4 md:grid-cols-12">
         {/* Left Ring Gauge Summary (Cemit Visualizer Style) */}
-        <div className="flex flex-row items-center justify-around gap-4 rounded-xl border border-white/10 bg-[#181412]/[0.03] p-3.5 md:col-span-4 md:flex-col md:justify-center">
+        <div className="flex flex-row items-center justify-around gap-4 rounded-xl border border-white/10 bg-[#0F172A]/[0.03] p-3.5 md:col-span-4 md:flex-col md:justify-center">
           <div className="relative h-28 w-28 shrink-0">
             <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90">
               <circle cx="50" cy="50" r={radius} fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="10" />
@@ -205,7 +205,7 @@ export function CorridorToleranceScatter({
                   if (!active || !payload?.length) return null;
                   const p = payload[0].payload as (typeof points)[number];
                   return (
-                    <div className="rounded-lg border border-white/15 bg-[#0C0A09]/95 px-3 py-2 text-xs text-[#F8FAFC] shadow-xl">
+                    <div className="rounded-lg border border-white/15 bg-[#080D16]/95 px-3 py-2 text-xs text-[#F8FAFC] shadow-xl">
                       <div className="font-mono font-bold text-amber-300">{p.code}</div>
                       <div className="mt-0.5 tabular-nums">
                         {meta.label}: <strong>{p.value} {meta.unit}</strong>
@@ -241,7 +241,7 @@ export function CorridorToleranceScatter({
                     <Cell
                       key={p.id}
                       fill={fill}
-                      stroke={isSel ? "#FACC15" : "#1c1917"}
+                      stroke={isSel ? "#FACC15" : "#1e293b"}
                       strokeWidth={isSel ? 3.5 : 1.2}
                     />
                   );

@@ -216,7 +216,7 @@ export function SegmentDetailPage() {
         <div className="flex items-center gap-3">
           <Link
             to={`/app/network${buildQueryString()}`}
-            className="inline-flex items-center gap-1 rounded-lg border border-stone-700 bg-[#0C0A09] px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:bg-stone-800/80"
+            className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-[#080D16] px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:bg-slate-800/80"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Track Segments</span>
@@ -274,7 +274,7 @@ export function SegmentDetailPage() {
             </div>
           </dl>
           {Object.keys(latest.class_probabilities || {}).length > 0 ? (
-            <div className="mt-3 space-y-1 border-t border-stone-800/80 pt-2">
+            <div className="mt-3 space-y-1 border-t border-slate-800/80 pt-2">
               {["High", "Moderate", "Low", "Normal"].map((cls) => {
                 const p = latest.class_probabilities[cls] ?? 0;
                 const barColor =
@@ -286,7 +286,7 @@ export function SegmentDetailPage() {
                 return (
                   <div key={cls} className="flex items-center gap-2 text-[11px]">
                     <span className="w-16 text-slate-400">{cls}</span>
-                    <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-stone-800/80">
+                    <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-800/80">
                       <div className={`h-full rounded-full ${barColor}`} style={{ width: `${Math.round(p * 100)}%` }} />
                     </div>
                     <span className="w-9 text-right tabular-nums text-slate-300">{(p * 100).toFixed(0)}%</span>
@@ -301,7 +301,7 @@ export function SegmentDetailPage() {
           <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
             Adaptive Baseline &amp; 30-Day Horizon
           </div>
-          <div className="mt-2 grid grid-cols-3 gap-2 rounded-lg bg-[#0C0A09] p-2.5 text-xs">
+          <div className="mt-2 grid grid-cols-3 gap-2 rounded-lg bg-[#080D16] p-2.5 text-xs">
             <div>
               <div className="text-[10px] text-slate-400">Baseline</div>
               <div className="text-sm font-bold tabular-nums text-[#F8FAFC]">
@@ -321,7 +321,7 @@ export function SegmentDetailPage() {
               </div>
             </div>
           </div>
-          <div className="mt-2.5 rounded-lg border border-stone-800 bg-stone-900/70 p-2.5 text-xs">
+          <div className="mt-2.5 rounded-lg border border-slate-800 bg-slate-900/70 p-2.5 text-xs">
             <div className="font-semibold text-slate-200">
               {baseline.statusLabel} ({baseline.deviationFromBaselineMm >= 0 ? "+" : ""}
               {baseline.deviationFromBaselineMm.toFixed(2)} mm vs {segment.track_type} baseline)
@@ -346,13 +346,13 @@ export function SegmentDetailPage() {
                 value={reinspReason}
                 onChange={(e) => setReinspReason(e.target.value)}
                 placeholder="Reason for reinspection..."
-                className="flex-1 rounded-md border border-stone-700 px-2 py-1 text-xs"
+                className="flex-1 rounded-md border border-slate-700 px-2 py-1 text-xs"
               />
               <button
                 type="button"
                 onClick={() => reinspectionMutation.mutate()}
                 disabled={reinspectionMutation.isPending}
-                className="inline-flex items-center gap-1 rounded-md bg-stone-800 border border-stone-700 px-2.5 py-1 text-xs font-medium text-white"
+                className="inline-flex items-center gap-1 rounded-md bg-slate-800 border border-slate-700 px-2.5 py-1 text-xs font-medium text-white"
               >
                 <RefreshCw className="h-3 w-3" />
                 <span>Request Reinspection</span>
@@ -366,7 +366,7 @@ export function SegmentDetailPage() {
           <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
             Priority &amp; Inspector Verification
           </div>
-          <p className="mt-2 rounded-lg bg-[#0C0A09] p-2.5 text-xs text-slate-300">
+          <p className="mt-2 rounded-lg bg-[#080D16] p-2.5 text-xs text-slate-300">
             {latest.priority_reason || "Not yet prioritized."}
           </p>
           <div className="mt-1.5 font-mono text-[11px] text-slate-400">
@@ -374,14 +374,14 @@ export function SegmentDetailPage() {
           </div>
 
           {canReview && latest.inspection_id ? (
-            <form onSubmit={handleReviewSubmit} className="mt-3 space-y-2 border-t border-stone-800/80 pt-3">
+            <form onSubmit={handleReviewSubmit} className="mt-3 space-y-2 border-t border-slate-800/80 pt-3">
               <div className="text-xs font-semibold text-slate-200">Confirm or Correct Severity Grade</div>
               <div className="flex items-center gap-2">
                 <select
                   aria-label="Verified severity grade"
                   value={reviewGrade}
                   onChange={(e) => setReviewGrade(e.target.value as SeverityGrade)}
-                  className="rounded-md border border-stone-700 bg-[#181412] px-2.5 py-1.5 text-xs font-semibold"
+                  className="rounded-md border border-slate-700 bg-[#0F172A] px-2.5 py-1.5 text-xs font-semibold"
                 >
                   <option value="Normal">Normal</option>
                   <option value="Low">Low</option>
@@ -391,7 +391,7 @@ export function SegmentDetailPage() {
                 <button
                   type="submit"
                   disabled={reviewMutation.isPending}
-                  className="inline-flex items-center gap-1.5 rounded-md bg-[#F97316] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#EA580C] disabled:opacity-60"
+                  className="inline-flex items-center gap-1.5 rounded-md bg-[#0284C7] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0369A1] disabled:opacity-60"
                 >
                   <CheckCircle2 className="h-3.5 w-3.5" />
                   <span>{needsCorrectionReason ? "Submit Correction" : "Confirm Grade"}</span>
@@ -411,7 +411,7 @@ export function SegmentDetailPage() {
               {reviewErr ? <p className="text-xs font-medium text-red-400">{reviewErr}</p> : null}
             </form>
           ) : (
-            <div className="mt-3 border-t border-stone-800/80 pt-2 text-[11px] text-slate-400">
+            <div className="mt-3 border-t border-slate-800/80 pt-2 text-[11px] text-slate-400">
               Grade verification is restricted to authorized Inspectors and Administrators.
             </div>
           )}
@@ -430,7 +430,7 @@ export function SegmentDetailPage() {
           <div className="h-60 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={trajectoryData} margin={{ top: 10, right: 20, bottom: 5, left: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#292524" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
                 <XAxis dataKey="date" tick={{ fontSize: 10 }} />
                 <YAxis unit=" mm" tick={{ fontSize: 11 }} domain={[0, "auto"]} />
                 <Tooltip formatter={(v: unknown, name: string) => [`${Number(v).toFixed(2)} mm`, name]} />
@@ -449,7 +449,7 @@ export function SegmentDetailPage() {
         <div className="liquid-glass animate-fade-up rounded-2xl p-4 shadow-sm lg:col-span-5">
           <h2 className="text-sm font-bold text-[#F8FAFC]">Inspection Measurements</h2>
           {latestInsp ? (
-            <dl className="mt-3 divide-y divide-stone-800/80 text-xs">
+            <dl className="mt-3 divide-y divide-slate-800/80 text-xs">
               <div className="flex justify-between py-2">
                 <dt className="text-slate-400">Longitudinal level abs max</dt>
                 <dd className="font-bold tabular-nums text-[#F8FAFC]">
@@ -490,7 +490,7 @@ export function SegmentDetailPage() {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-sm font-bold text-[#F8FAFC]">Local SHAP Drivers</h2>
             {shapData?.status === "available" ? (
-              <span className="rounded-full border border-stone-800 bg-[#0C0A09] px-2.5 py-0.5 text-[11px] text-slate-400">
+              <span className="rounded-full border border-slate-800 bg-[#080D16] px-2.5 py-0.5 text-[11px] text-slate-400">
                 Explaining class <strong>{shapData.target_class}</strong> ({shapData.output_type} · {shapData.estimator})
               </span>
             ) : null}
@@ -510,11 +510,11 @@ export function SegmentDetailPage() {
                       {typeof d.value === "number" ? d.value.toFixed(2) : String(d.value)}
                     </div>
                     <div className="col-span-3 flex items-center">
-                      <div className="flex h-2.5 w-1/2 justify-end overflow-hidden rounded-l bg-stone-800/80">
-                        {!pos ? <div className="h-full bg-[#F97316]" style={{ width: `${Math.max(8, halfPct)}%` }} /> : null}
+                      <div className="flex h-2.5 w-1/2 justify-end overflow-hidden rounded-l bg-slate-800/80">
+                        {!pos ? <div className="h-full bg-[#0284C7]" style={{ width: `${Math.max(8, halfPct)}%` }} /> : null}
                       </div>
                       <div className="h-4 w-px bg-slate-400" />
-                      <div className="flex h-2.5 w-1/2 justify-start overflow-hidden rounded-r bg-stone-800/80">
+                      <div className="flex h-2.5 w-1/2 justify-start overflow-hidden rounded-r bg-slate-800/80">
                         {pos ? <div className="h-full bg-red-600" style={{ width: `${Math.max(8, halfPct)}%` }} /> : null}
                       </div>
                     </div>
@@ -527,7 +527,7 @@ export function SegmentDetailPage() {
               })}
             </div>
           ) : (
-            <div className="mt-3 flex items-center gap-2 rounded-lg border border-stone-800 bg-stone-900/70 p-3 text-xs text-slate-400">
+            <div className="mt-3 flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-900/70 p-3 text-xs text-slate-400">
               <AlertCircle className="h-4 w-4 text-slate-400" />
               <span>{shapData?.reason || "SHAP explanation unavailable for this assessment."}</span>
             </div>
@@ -542,12 +542,12 @@ export function SegmentDetailPage() {
           {maintenance_events.length === 0 ? (
             <p className="mt-2 text-xs text-slate-400">No recorded maintenance interventions on this segment.</p>
           ) : (
-            <ul className="mt-2 divide-y divide-stone-800/80 text-xs">
+            <ul className="mt-2 divide-y divide-slate-800/80 text-xs">
               {maintenance_events.map((ev) => (
                 <li key={ev.id} className="py-2">
                   <div className="flex items-center justify-between font-medium text-[#F8FAFC]">
                     <span>{ev.activity_type}</span>
-                    <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${ev.geometry_changed ? "border border-amber-500/35 bg-amber-950/60 text-amber-300" : "bg-stone-800/80 text-slate-300"}`}>
+                    <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${ev.geometry_changed ? "border border-amber-500/35 bg-amber-950/60 text-amber-300" : "bg-slate-800/80 text-slate-300"}`}>
                       {ev.geometry_changed ? "Geometry Changed" : "Non-geometry"}
                     </span>
                   </div>
@@ -566,7 +566,7 @@ export function SegmentDetailPage() {
           <h2 className="text-sm font-bold text-[#F8FAFC]">Coverage &amp; Open Work Orders</h2>
           <div className="mt-2 space-y-1.5 text-xs">
             {maintenance_coverages.map((c) => (
-              <div key={c.id} className="rounded-lg border border-stone-800 bg-[#0C0A09] px-3 py-2">
+              <div key={c.id} className="rounded-lg border border-slate-800 bg-[#080D16] px-3 py-2">
                 <div className="font-medium tabular-nums text-slate-200">
                   Covered: {formatUtcDate(c.covered_from)} → {formatUtcDate(c.covered_to)}
                 </div>
@@ -577,7 +577,7 @@ export function SegmentDetailPage() {
             ))}
           </div>
           {open_work_orders.length > 0 ? (
-            <div className="mt-3 border-t border-stone-800/80 pt-2">
+            <div className="mt-3 border-t border-slate-800/80 pt-2">
               <div className="text-[11px] font-semibold text-slate-400">Open Work Orders</div>
               <div className="mt-1 space-y-1">
                 {open_work_orders.map((wo) => (
@@ -600,14 +600,14 @@ export function SegmentDetailPage() {
 
       {/* Inspection History */}
       <div className="overflow-hidden liquid-glass animate-fade-up rounded-2xl">
-        <div className="flex items-center justify-between border-b border-stone-800 px-4 py-3">
+        <div className="flex items-center justify-between border-b border-slate-800 px-4 py-3">
           <h2 className="text-sm font-bold text-[#F8FAFC]">Inspection &amp; Review History (UTC)</h2>
           <div className="flex items-center gap-2 text-xs">
             <button
               type="button"
               disabled={historyPage <= 1}
               onClick={() => setHistoryPage((p) => Math.max(1, p - 1))}
-              className="rounded border border-stone-700 px-2 py-1 disabled:opacity-40"
+              className="rounded border border-slate-700 px-2 py-1 disabled:opacity-40"
             >
               Prev
             </button>
@@ -618,7 +618,7 @@ export function SegmentDetailPage() {
               type="button"
               disabled={historyPage * 10 >= (historyQuery.data?.total || 0)}
               onClick={() => setHistoryPage((p) => p + 1)}
-              className="rounded border border-stone-700 px-2 py-1 disabled:opacity-40"
+              className="rounded border border-slate-700 px-2 py-1 disabled:opacity-40"
             >
               Next
             </button>
@@ -626,7 +626,7 @@ export function SegmentDetailPage() {
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-stone-800 bg-[#0C0A09] text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            <thead className="border-b border-slate-800 bg-[#080D16] text-[11px] font-semibold uppercase tracking-wider text-slate-400">
               <tr>
                 <th className="px-4 py-2">Observed (UTC)</th>
                 <th className="px-3 py-2">Source ID</th>
@@ -638,9 +638,9 @@ export function SegmentDetailPage() {
                 <th className="px-3 py-2">Verified</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-800/80">
+            <tbody className="divide-y divide-slate-800/80">
               {(historyQuery.data?.items || []).map((item) => (
-                <tr key={item.inspection_id} className="hover:bg-stone-900/70">
+                <tr key={item.inspection_id} className="hover:bg-slate-900/70">
                   <td className="px-4 py-2 tabular-nums">{formatUtcDate(item.observed_at, true)}</td>
                   <td className="px-3 py-2 font-mono text-[11px] text-slate-300">{item.source_record_id}</td>
                   <td className="px-3 py-2 text-slate-400">{item.measurement_basis}</td>

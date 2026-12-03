@@ -66,10 +66,10 @@ export function PredictionsPage() {
       <div className="grid gap-4 lg:grid-cols-12">
         {/* Segment Selector List */}
         <div className="liquid-glass animate-fade-up rounded-2xl lg:col-span-4">
-          <div className="border-b border-stone-800 px-4 py-3">
+          <div className="border-b border-slate-800 px-4 py-3">
             <h2 className="text-sm font-bold text-[#F8FAFC]">Assessed Segments ({segments.length})</h2>
           </div>
-          <ul className="max-h-[580px] divide-y divide-stone-800/80 overflow-y-auto">
+          <ul className="max-h-[580px] divide-y divide-slate-800/80 overflow-y-auto">
             {segments.map((s) => {
               const unc = railguardService.deriveUncertainty(s);
               const isSel = s.id === active.id;
@@ -79,7 +79,7 @@ export function PredictionsPage() {
                     type="button"
                     onClick={() => setSelectedSegId(s.id)}
                     className={`flex w-full items-center justify-between px-4 py-3 text-left text-xs transition ${
-                      isSel ? "bg-sky-950/50" : "hover:bg-stone-900/70"
+                      isSel ? "bg-sky-950/50" : "hover:bg-slate-900/70"
                     }`}
                   >
                     <div>
@@ -99,7 +99,7 @@ export function PredictionsPage() {
         {/* Selected Prediction Card & Explanation */}
         <div className="space-y-4 lg:col-span-8">
           <div className="liquid-glass animate-fade-up rounded-2xl p-5 shadow-sm">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-800/80 pb-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-3">
               <div>
                 <Link
                   to={`/app/segments/${active.id}${qs}`}
@@ -115,19 +115,19 @@ export function PredictionsPage() {
             </div>
 
             <div className="mt-4 grid gap-3 sm:grid-cols-3 text-xs">
-              <div className="rounded-lg border border-stone-800 bg-[#0C0A09] p-3">
+              <div className="rounded-lg border border-slate-800 bg-[#080D16] p-3">
                 <div className="text-[11px] text-slate-400">Model Confidence (Statistical)</div>
                 <div className="mt-1 text-xl font-bold tabular-nums text-[#F8FAFC]">
                   {(uncertainty.modelConfidence * 100).toFixed(1)}%
                 </div>
                 <div className="mt-0.5 text-[11px] text-slate-400">Max class probability</div>
               </div>
-              <div className="rounded-lg border border-stone-800 bg-[#0C0A09] p-3">
+              <div className="rounded-lg border border-slate-800 bg-[#080D16] p-3">
                 <div className="text-[11px] text-slate-400">Engineering Certainty</div>
                 <div className="mt-1 text-sm font-bold text-[#F8FAFC]">{uncertainty.engineeringCertainty}</div>
                 <div className="mt-0.5 text-[11px] text-slate-400">Sensor: {uncertainty.sensorReliability}</div>
               </div>
-              <div className="rounded-lg border border-stone-800 bg-[#0C0A09] p-3">
+              <div className="rounded-lg border border-slate-800 bg-[#080D16] p-3">
                 <div className="text-[11px] text-slate-400">Adaptive Baseline Analysis</div>
                 <div className="mt-1 text-sm font-bold text-[#F8FAFC]">{baseline.statusLabel}</div>
                 <div className="mt-0.5 text-[11px] text-slate-400 tabular-nums">
@@ -143,13 +143,13 @@ export function PredictionsPage() {
                 {["High", "Moderate", "Low", "Normal"].map((cls) => {
                   const p = active.latest.class_probabilities?.[cls] ?? 0;
                   return (
-                    <div key={cls} className="rounded-lg border border-stone-800 p-2.5 text-xs">
+                    <div key={cls} className="rounded-lg border border-slate-800 p-2.5 text-xs">
                       <div className="flex items-center justify-between">
                         <span className="font-semibold text-slate-300">{cls}</span>
                         <span className="font-mono font-bold tabular-nums">{(p * 100).toFixed(1)}%</span>
                       </div>
-                      <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-stone-800/80">
-                        <div className="h-full bg-[#F97316]" style={{ width: `${Math.round(p * 100)}%` }} />
+                      <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-slate-800/80">
+                        <div className="h-full bg-[#0284C7]" style={{ width: `${Math.round(p * 100)}%` }} />
                       </div>
                     </div>
                   );
@@ -183,7 +183,7 @@ export function PredictionsPage() {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-sm font-bold text-[#F8FAFC]">SHAP Feature-Importance Attribution</h2>
               {shapData?.status === "available" ? (
-                <span className="rounded-full border border-stone-800 bg-[#0C0A09] px-2.5 py-0.5 text-[11px] text-slate-400">
+                <span className="rounded-full border border-slate-800 bg-[#080D16] px-2.5 py-0.5 text-[11px] text-slate-400">
                   Target: <strong>{shapData.target_class}</strong> ({shapData.output_type})
                 </span>
               ) : null}
@@ -203,11 +203,11 @@ export function PredictionsPage() {
                         {typeof d.value === "number" ? d.value.toFixed(2) : String(d.value)}
                       </div>
                       <div className="col-span-3 flex items-center">
-                        <div className="flex h-2.5 w-1/2 justify-end overflow-hidden rounded-l bg-stone-800/80">
-                          {!pos ? <div className="h-full bg-[#F97316]" style={{ width: `${Math.max(8, halfPct)}%` }} /> : null}
+                        <div className="flex h-2.5 w-1/2 justify-end overflow-hidden rounded-l bg-slate-800/80">
+                          {!pos ? <div className="h-full bg-[#0284C7]" style={{ width: `${Math.max(8, halfPct)}%` }} /> : null}
                         </div>
                         <div className="h-4 w-px bg-slate-400" />
-                        <div className="flex h-2.5 w-1/2 justify-start overflow-hidden rounded-r bg-stone-800/80">
+                        <div className="flex h-2.5 w-1/2 justify-start overflow-hidden rounded-r bg-slate-800/80">
                           {pos ? <div className="h-full bg-red-600" style={{ width: `${Math.max(8, halfPct)}%` }} /> : null}
                         </div>
                       </div>
@@ -220,7 +220,7 @@ export function PredictionsPage() {
                 })}
               </div>
             ) : (
-              <div className="mt-3 flex items-center gap-2 rounded-lg border border-stone-800 bg-stone-900/70 p-3 text-xs text-slate-400">
+              <div className="mt-3 flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-900/70 p-3 text-xs text-slate-400">
                 <AlertTriangle className="h-4 w-4" />
                 <span>{shapData?.reason || "SHAP attributions unavailable."}</span>
               </div>

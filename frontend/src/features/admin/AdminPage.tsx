@@ -136,7 +136,7 @@ export function AdminPage() {
             type="button"
             onClick={() => retrainMutation.mutate()}
             disabled={retrainMutation.isPending}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#F97316] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#EA580C] disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#0284C7] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#0369A1] disabled:opacity-50"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${retrainMutation.isPending ? "animate-spin" : ""}`} />
             <span>{retrainMutation.isPending ? "Retraining..." : "Trigger Offline Retrain"}</span>
@@ -186,7 +186,7 @@ export function AdminPage() {
                   setNotifyCritical(e.target.checked);
                   setPrefsSaved(false);
                 }}
-                className="rounded border-stone-700 text-[#FACC15]"
+                className="rounded border-slate-700 text-[#FACC15]"
               />
               <span>Alert on unreviewed High/Critical defects</span>
             </label>
@@ -198,14 +198,14 @@ export function AdminPage() {
                   setNotifyStale(e.target.checked);
                   setPrefsSaved(false);
                 }}
-                className="rounded border-stone-700 text-[#FACC15]"
+                className="rounded border-slate-700 text-[#FACC15]"
               />
               <span>Alert on post-repair stale forecasts</span>
             </label>
             <button
               type="button"
               onClick={() => setPrefsSaved(true)}
-              className="mt-2 rounded-lg border border-stone-700 bg-[#0C0A09] px-3 py-1.5 font-semibold text-slate-200 hover:bg-stone-800/80"
+              className="mt-2 rounded-lg border border-slate-700 bg-[#080D16] px-3 py-1.5 font-semibold text-slate-200 hover:bg-slate-800/80"
             >
               Save Preferences
             </button>
@@ -248,7 +248,7 @@ export function AdminPage() {
         <>
           {/* Model Versions */}
           <section className="overflow-hidden liquid-glass animate-fade-up rounded-2xl">
-            <div className="flex items-center gap-2 border-b border-stone-800 px-4 py-3">
+            <div className="flex items-center gap-2 border-b border-slate-800 px-4 py-3">
               <ShieldCheck className="h-4 w-4 text-[#FACC15]" />
               <h2 className="text-sm font-bold text-[#F8FAFC]">Model Versions &amp; Rollback Control</h2>
             </div>
@@ -256,7 +256,7 @@ export function AdminPage() {
             {modelsQuery.data ? (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="border-b border-stone-800 bg-[#0C0A09] text-[11px] font-semibold uppercase text-slate-400">
+                  <thead className="border-b border-slate-800 bg-[#080D16] text-[11px] font-semibold uppercase text-slate-400">
                     <tr>
                       <th className="px-4 py-2.5">Version Tag</th>
                       <th className="px-3 py-2.5">Status</th>
@@ -267,7 +267,7 @@ export function AdminPage() {
                       <th className="px-3 py-2.5">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-800/80">
+                  <tbody className="divide-y divide-slate-800/80">
                     {modelsQuery.data.map((mv) => (
                       <tr key={mv.id}>
                         <td className="px-4 py-2.5 font-mono font-semibold text-[#F8FAFC]">{mv.version_tag}</td>
@@ -276,7 +276,7 @@ export function AdminPage() {
                             className={`rounded-full border px-2 py-0.5 text-[11px] font-semibold ${
                               mv.status === "active"
                                 ? "border-emerald-500/35 bg-emerald-950/45 text-emerald-300"
-                                : "border-stone-800 bg-stone-800/80 text-slate-300"
+                                : "border-slate-800 bg-slate-800/80 text-slate-300"
                             }`}
                           >
                             {mv.status}
@@ -322,7 +322,7 @@ export function AdminPage() {
                 placeholder="Email"
                 value={newEmail}
                 onChange={(e) => setNewEmail(e.target.value)}
-                className="rounded-lg border border-stone-700 px-2.5 py-1.5 text-xs"
+                className="rounded-lg border border-slate-700 px-2.5 py-1.5 text-xs"
               />
               <input
                 type="text"
@@ -330,7 +330,7 @@ export function AdminPage() {
                 placeholder="Full name"
                 value={newName}
                 onChange={(e) => setNewName(e.target.value)}
-                className="rounded-lg border border-stone-700 px-2.5 py-1.5 text-xs"
+                className="rounded-lg border border-slate-700 px-2.5 py-1.5 text-xs"
               />
               <input
                 type="password"
@@ -338,12 +338,12 @@ export function AdminPage() {
                 placeholder="Password"
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
-                className="rounded-lg border border-stone-700 px-2.5 py-1.5 text-xs"
+                className="rounded-lg border border-slate-700 px-2.5 py-1.5 text-xs"
               />
               <select
                 value={newRole}
                 onChange={(e) => setNewRole(e.target.value as UserRole)}
-                className="rounded-lg border border-stone-700 bg-[#181412] px-2.5 py-1.5 text-xs"
+                className="rounded-lg border border-slate-700 bg-[#0F172A] px-2.5 py-1.5 text-xs"
               >
                 <option value="inspector">inspector</option>
                 <option value="planner">planner</option>
@@ -352,7 +352,7 @@ export function AdminPage() {
               <button
                 type="submit"
                 disabled={createUserMutation.isPending}
-                className="rounded-lg bg-stone-800 border border-stone-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-stone-800"
+                className="rounded-lg bg-slate-800 border border-slate-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800"
               >
                 Add User
               </button>
@@ -361,7 +361,7 @@ export function AdminPage() {
             {usersQuery.data ? (
               <div className="mt-4 overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="border-b border-stone-800 bg-[#0C0A09] text-[11px] uppercase text-slate-400">
+                  <thead className="border-b border-slate-800 bg-[#080D16] text-[11px] uppercase text-slate-400">
                     <tr>
                       <th className="px-3 py-2">Name</th>
                       <th className="px-3 py-2">Email</th>
@@ -369,7 +369,7 @@ export function AdminPage() {
                       <th className="px-3 py-2">Active</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-800/80">
+                  <tbody className="divide-y divide-slate-800/80">
                     {usersQuery.data.map((u) => (
                       <tr key={u.id}>
                         <td className="px-3 py-2 font-medium text-[#F8FAFC]">{u.full_name}</td>
@@ -386,13 +386,13 @@ export function AdminPage() {
 
           {/* Audit History */}
           <section className="overflow-hidden liquid-glass animate-fade-up rounded-2xl">
-            <div className="border-b border-stone-800 px-4 py-3">
+            <div className="border-b border-slate-800 px-4 py-3">
               <h2 className="text-sm font-bold text-[#F8FAFC]">Audit Event Log</h2>
             </div>
             {auditQuery.data ? (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="border-b border-stone-800 bg-[#0C0A09] text-[11px] uppercase text-slate-400">
+                  <thead className="border-b border-slate-800 bg-[#080D16] text-[11px] uppercase text-slate-400">
                     <tr>
                       <th className="px-4 py-2">Timestamp (UTC)</th>
                       <th className="px-3 py-2">Actor</th>
@@ -401,7 +401,7 @@ export function AdminPage() {
                       <th className="px-3 py-2">Details</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-800/80">
+                  <tbody className="divide-y divide-slate-800/80">
                     {auditQuery.data.items.map((ev) => (
                       <tr key={ev.id}>
                         <td className="px-4 py-2 tabular-nums text-slate-400">{formatUtcDate(ev.created_at, true)}</td>

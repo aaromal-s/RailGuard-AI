@@ -92,7 +92,7 @@ export function WorkOrderDetailPage() {
         <div className="flex items-center gap-3">
           <Link
             to={`/app/maintenance/work-orders${buildQueryString()}`}
-            className="inline-flex items-center gap-1 rounded-lg border border-stone-700 bg-stone-900/70 px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:bg-stone-800/80"
+            className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900/70 px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:bg-slate-800/80"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Work Orders</span>
@@ -127,7 +127,7 @@ export function WorkOrderDetailPage() {
             <div
               key={stage}
               className={`flex items-center gap-2 rounded-lg px-3 py-2 font-semibold ${
-                reached ? "bg-sky-950/50 text-blue-900" : "bg-stone-900/70 text-slate-400"
+                reached ? "bg-sky-950/50 text-blue-900" : "bg-slate-900/70 text-slate-400"
               }`}
             >
               <CheckCircle2 className={`h-4 w-4 ${reached ? "text-blue-600" : "text-slate-300"}`} />
@@ -144,8 +144,8 @@ export function WorkOrderDetailPage() {
         <div className="space-y-4 lg:col-span-7">
           <div className="liquid-glass animate-fade-up rounded-2xl p-4 text-xs shadow-sm">
             <h2 className="text-sm font-bold text-[#F8FAFC]">Assessment &amp; Policy Snapshot</h2>
-            <p className="mt-2 rounded-lg bg-stone-900/70 p-2.5 text-slate-300">{wo.priority_reason_snapshot}</p>
-            <dl className="mt-3 grid gap-2 border-t border-stone-800/80 pt-3 sm:grid-cols-2">
+            <p className="mt-2 rounded-lg bg-slate-900/70 p-2.5 text-slate-300">{wo.priority_reason_snapshot}</p>
+            <dl className="mt-3 grid gap-2 border-t border-slate-800/80 pt-3 sm:grid-cols-2">
               <div>
                 <dt className="text-slate-400">Requested by</dt>
                 <dd className="font-semibold text-[#F8FAFC]">{wo.requested_by_name}</dd>
@@ -182,7 +182,7 @@ export function WorkOrderDetailPage() {
                   aria-label="Assign owner"
                   value={assigneeId}
                   onChange={(e) => setAssigneeId(e.target.value)}
-                  className="rounded-md border border-stone-700 bg-[#181412] px-2.5 py-1.5 text-xs"
+                  className="rounded-md border border-slate-700 bg-[#0F172A] px-2.5 py-1.5 text-xs"
                 >
                   <option value="">Select owner...</option>
                   {assignableUsers.map((u) => (
@@ -194,7 +194,7 @@ export function WorkOrderDetailPage() {
                 <button
                   type="submit"
                   disabled={!assigneeId || patchMutation.isPending}
-                  className="rounded-md border border-stone-700 bg-stone-800/80 px-3 py-1.5 font-semibold text-slate-200 hover:bg-stone-700/70 disabled:opacity-50"
+                  className="rounded-md border border-slate-700 bg-slate-800/80 px-3 py-1.5 font-semibold text-slate-200 hover:bg-slate-700/70 disabled:opacity-50"
                 >
                   Assign Owner
                 </button>
@@ -210,7 +210,7 @@ export function WorkOrderDetailPage() {
                 ) : null}
               </form>
 
-              <form onSubmit={handleClose} className="space-y-3 border-t border-stone-800/80 pt-3">
+              <form onSubmit={handleClose} className="space-y-3 border-t border-slate-800/80 pt-3">
                 <div className="font-semibold text-slate-200">Close Work Order &amp; Record Maintenance Event</div>
                 <textarea
                   required
@@ -218,14 +218,14 @@ export function WorkOrderDetailPage() {
                   value={completionNotes}
                   onChange={(e) => setCompletionNotes(e.target.value)}
                   placeholder="Describe work performed (e.g. Mechanized tamping 100 m completed, ballast dressed)..."
-                  className="w-full rounded-md border border-stone-700 px-2.5 py-1.5 text-xs"
+                  className="w-full rounded-md border border-slate-700 px-2.5 py-1.5 text-xs"
                 />
                 <label className="flex items-center gap-2 font-medium text-slate-300">
                   <input
                     type="checkbox"
                     checked={geometryChanged}
                     onChange={(e) => setGeometryChanged(e.target.checked)}
-                    className="rounded border-stone-700 text-blue-600"
+                    className="rounded border-slate-700 text-blue-600"
                   />
                   <span>Geometry changed by this repair (marks pre-repair forecast stale until next run)</span>
                 </label>
@@ -247,7 +247,7 @@ export function WorkOrderDetailPage() {
           <h2 className="text-sm font-bold text-[#F8FAFC]">Status Transition History</h2>
           <ol className="mt-3 space-y-3 border-l-2 border-sky-500/35 pl-4 text-xs">
             {wo.events.map((ev) => (
-              <li key={ev.id} className="relative rounded-lg border border-stone-800/80 bg-stone-900/70 p-3">
+              <li key={ev.id} className="relative rounded-lg border border-slate-800/80 bg-slate-900/70 p-3">
                 <span className="absolute -left-[22px] top-3.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-blue-600" />
                 <div className="flex items-center justify-between font-semibold text-[#F8FAFC]">
                   <span>

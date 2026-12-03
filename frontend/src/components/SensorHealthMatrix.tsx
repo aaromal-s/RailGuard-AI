@@ -60,7 +60,7 @@ export function SensorHealthMatrix({ segments }: { segments: SegmentSummary[] })
             <ShieldCheck className="h-3 w-3" />
             Tabular: {activeVersion}
           </span>
-          <span className="inline-flex items-center gap-1 rounded-full border border-orange-500/40 bg-orange-950/45 px-2.5 py-0.5 font-mono font-semibold text-[#FACC15]">
+          <span className="inline-flex items-center gap-1 rounded-full border border-orange-500/40 bg-sky-950/45 px-2.5 py-0.5 font-mono font-semibold text-[#FACC15]">
             <Eye className="h-3 w-3" />
             Vision: vision-v1.0.0
           </span>
@@ -74,7 +74,7 @@ export function SensorHealthMatrix({ segments }: { segments: SegmentSummary[] })
           return (
             <div
               key={ch.label}
-              className="rounded-xl border border-stone-800 bg-[#0C0A09]/80 p-3 text-xs"
+              className="rounded-xl border border-slate-800 bg-[#080D16]/80 p-3 text-xs"
             >
               <div className="flex items-center justify-between gap-1">
                 <span className="truncate font-semibold text-slate-200">{ch.label}</span>
@@ -88,7 +88,7 @@ export function SensorHealthMatrix({ segments }: { segments: SegmentSummary[] })
                 <span className="font-mono text-base font-bold tabular-nums text-white">{pct}%</span>
                 <span className="text-[10px] text-slate-400">{ch.unit}</span>
               </div>
-              <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-stone-800">
+              <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-slate-800">
                 <div
                   className={`h-full rounded-full ${healthy ? "bg-[#FACC15]" : "bg-amber-500"}`}
                   style={{ width: `${pct}%` }}
@@ -98,7 +98,7 @@ export function SensorHealthMatrix({ segments }: { segments: SegmentSummary[] })
           );
         })}
 
-        <div className="rounded-xl border border-stone-800 bg-[#0C0A09]/80 p-3 text-xs">
+        <div className="rounded-xl border border-slate-800 bg-[#080D16]/80 p-3 text-xs">
           <div className="flex items-center justify-between">
             <span className="font-semibold text-slate-200">Basis Parity</span>
             <Database className="h-3.5 w-3.5 text-[#FACC15]" />

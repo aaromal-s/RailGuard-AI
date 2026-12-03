@@ -29,7 +29,7 @@ export function NotificationDropdown() {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-label="Notifications"
-        className="relative rounded-xl border border-stone-800 bg-stone-900/80 p-1.5 text-slate-400 shadow-sm backdrop-blur-md transition hover:bg-stone-800/80 hover:text-[#F8FAFC]"
+        className="relative rounded-xl border border-slate-800 bg-slate-900/80 p-1.5 text-slate-400 shadow-sm backdrop-blur-md transition hover:bg-slate-800/80 hover:text-[#F8FAFC]"
       >
         <Bell className="h-4 w-4" />
         {alerts.length > 0 ? (
@@ -43,9 +43,9 @@ export function NotificationDropdown() {
         <>
           <div className="fixed inset-0 z-30" onClick={() => setOpen(false)} aria-hidden="true" />
           <div className="liquid-glass animate-fade-up absolute right-0 z-40 mt-2 w-80 overflow-hidden rounded-2xl shadow-2xl">
-            <div className="flex items-center justify-between border-b border-stone-800 px-3.5 py-2.5">
+            <div className="flex items-center justify-between border-b border-slate-800 px-3.5 py-2.5">
               <span className="text-xs font-bold text-[#F8FAFC]">Active Track Alerts</span>
-              <span className="rounded-full bg-stone-900/80 px-2 py-0.5 text-[10px] font-semibold text-slate-400">
+              <span className="rounded-full bg-slate-900/80 px-2 py-0.5 text-[10px] font-semibold text-slate-400">
                 {alerts.length}
               </span>
             </div>
@@ -54,13 +54,13 @@ export function NotificationDropdown() {
                 No unreviewed critical defects or stale post-repair forecasts.
               </div>
             ) : (
-              <ul className="max-h-72 divide-y divide-stone-800 overflow-y-auto">
+              <ul className="max-h-72 divide-y divide-slate-800 overflow-y-auto">
                 {alerts.map((a) => (
                   <li key={a.segment_id}>
                     <Link
                       to={`/app/overview${buildQueryString({ focus_seg: String(a.segment_id) })}`}
                       onClick={() => setOpen(false)}
-                      className="flex items-start gap-2.5 px-3.5 py-2.5 text-xs transition hover:bg-stone-900/80"
+                      className="flex items-start gap-2.5 px-3.5 py-2.5 text-xs transition hover:bg-slate-900/80"
                     >
                       {a.forecast_status === "stale_repair" ? (
                         <RefreshCw className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600" />

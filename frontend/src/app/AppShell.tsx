@@ -216,8 +216,8 @@ export function AppShell() {
             className={({ isActive }) =>
               `flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                 isActive
-                  ? "bg-[#F97316] text-white shadow-sm"
-                  : "text-slate-300 hover:bg-stone-800/80 hover:text-white"
+                  ? "bg-[#0284C7] text-white shadow-sm"
+                  : "text-slate-300 hover:bg-slate-800/80 hover:text-white"
               }`
             }
           >
@@ -233,7 +233,7 @@ export function AppShell() {
     <div className="relative flex min-h-screen text-[#F8FAFC]">
       {/* Ambient Atmospheric Orbs for Liquid Glass Refraction */}
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-        <div className="animate-float-orb absolute -left-24 -top-24 h-96 w-96 rounded-full bg-[#F97316]/15 blur-3xl" />
+        <div className="animate-float-orb absolute -left-24 -top-24 h-96 w-96 rounded-full bg-[#0284C7]/15 blur-3xl" />
         <div className="animate-float-orb absolute right-10 top-1/3 h-80 w-80 rounded-full bg-[#FACC15]/10 blur-3xl [animation-delay:-3s]" />
         <div className="animate-float-orb absolute -bottom-24 left-1/3 h-96 w-96 rounded-full bg-amber-400/10 blur-3xl [animation-delay:-5s]" />
       </div>
@@ -246,7 +246,7 @@ export function AppShell() {
       >
         <div className="flex h-16 items-center justify-between border-b border-white/10 px-3.5">
           <Link to={`/app/overview${preserveFilterSearch}`} className="flex items-center gap-2.5 min-w-0">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#F97316] text-white">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#0284C7] text-white">
               <Activity className="h-4 w-4" />
             </div>
             {!sidebarCollapsed ? (
@@ -262,7 +262,7 @@ export function AppShell() {
             type="button"
             onClick={() => setSidebarCollapsed((c) => !c)}
             aria-label="Toggle sidebar"
-            className="rounded p-1 text-slate-400 hover:bg-stone-800/80 hover:text-white"
+            className="rounded p-1 text-slate-400 hover:bg-slate-800/80 hover:text-white"
           >
             <Menu className="h-4 w-4" />
           </button>
@@ -292,14 +292,14 @@ export function AppShell() {
       {mobileOpen ? (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-[#0C0A09]/60"
+            className="fixed inset-0 bg-[#080D16]/60"
             onClick={() => setMobileOpen(false)}
             aria-hidden="true"
           />
           <aside className="liquid-glass-dark relative flex w-64 flex-col text-[#F8FAFC] shadow-2xl">
             <div className="flex h-16 items-center justify-between border-b border-white/10 px-4">
               <div className="flex items-center gap-2">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F97316] text-white">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0284C7] text-white">
                   <Activity className="h-4 w-4" />
                 </div>
                 <div>
@@ -311,7 +311,7 @@ export function AppShell() {
                 type="button"
                 onClick={() => setMobileOpen(false)}
                 aria-label="Close navigation"
-                className="rounded p-1 text-slate-400 hover:bg-stone-800/80 hover:text-white"
+                className="rounded p-1 text-slate-400 hover:bg-slate-800/80 hover:text-white"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -322,7 +322,7 @@ export function AppShell() {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="mt-2 inline-flex items-center gap-1.5 rounded bg-[#181412]/10 px-2.5 py-1.5 text-slate-200 hover:bg-stone-800/80"
+                className="mt-2 inline-flex items-center gap-1.5 rounded bg-[#0F172A]/10 px-2.5 py-1.5 text-slate-200 hover:bg-slate-800/80"
               >
                 <LogOut className="h-3.5 w-3.5" />
                 <span>Sign out</span>
@@ -335,14 +335,14 @@ export function AppShell() {
       {/* Global Command Palette Modal */}
       {searchOpen ? (
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center bg-[#0C0A09]/40 px-4 pt-20 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-[#080D16]/40 px-4 pt-20 backdrop-blur-md"
           onClick={() => setSearchOpen(false)}
         >
           <div
             className="liquid-glass animate-fade-up w-full max-w-lg overflow-hidden rounded-2xl shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center gap-2 border-b border-stone-800 px-4 py-3">
+            <div className="flex items-center gap-2 border-b border-slate-800 px-4 py-3">
               <Search className="h-4 w-4 text-slate-400" />
               <input
                 autoFocus
@@ -372,12 +372,12 @@ export function AppShell() {
               <button
                 type="button"
                 onClick={() => setSearchOpen(false)}
-                className="rounded border border-stone-800 px-1.5 py-0.5 text-[10px] font-medium text-slate-400"
+                className="rounded border border-slate-800 px-1.5 py-0.5 text-[10px] font-medium text-slate-400"
               >
                 ESC
               </button>
             </div>
-            <div className="max-h-80 divide-y divide-stone-800/80 overflow-y-auto">
+            <div className="max-h-80 divide-y divide-slate-800/80 overflow-y-auto">
               {filteredCommands.length > 0 ? (
                 <div className="p-1.5">
                   <div className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
@@ -395,14 +395,14 @@ export function AppShell() {
                           navigate(c.to);
                         }}
                         className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs transition ${
-                          isFocused ? "bg-[#F97316]/10 text-[#FACC15]" : "text-slate-300 hover:bg-stone-900/70"
+                          isFocused ? "bg-[#0284C7]/10 text-[#FACC15]" : "text-slate-300 hover:bg-slate-900/70"
                         }`}
                       >
                         <span className="flex items-center gap-2 font-medium">
                           <Command className="h-3.5 w-3.5 opacity-75" />
                           <span>{c.label}</span>
                         </span>
-                        <span className="rounded bg-stone-800/80 px-1.5 py-0.5 text-[10px] text-slate-400">
+                        <span className="rounded bg-slate-800/80 px-1.5 py-0.5 text-[10px] text-slate-400">
                           {c.hint}
                         </span>
                       </button>
@@ -426,7 +426,7 @@ export function AppShell() {
                         navigate(`/app/segments/${s.id}${buildQueryString()}`);
                       }}
                       className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs transition ${
-                        isFocused ? "bg-[#F97316]/10" : "hover:bg-stone-900/70"
+                        isFocused ? "bg-[#0284C7]/10" : "hover:bg-slate-900/70"
                       }`}
                     >
                       <div>
@@ -447,14 +447,14 @@ export function AppShell() {
 
       {/* Main Content Column */}
       <div className="relative z-10 flex min-w-0 flex-1 flex-col">
-        <header className="liquid-glass sticky top-0 z-30 border-b border-stone-800 px-4 py-2.5 lg:px-6">
+        <header className="liquid-glass sticky top-0 z-30 border-b border-slate-800 px-4 py-2.5 lg:px-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2.5">
               <button
                 type="button"
                 onClick={() => setMobileOpen(true)}
                 aria-label="Open navigation"
-                className="rounded-lg border border-stone-800 p-1.5 text-slate-300 hover:bg-stone-800/80 lg:hidden"
+                className="rounded-lg border border-slate-800 p-1.5 text-slate-300 hover:bg-slate-800/80 lg:hidden"
               >
                 <Menu className="h-4 w-4" />
               </button>
@@ -484,11 +484,11 @@ export function AppShell() {
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
-                className="inline-flex items-center gap-2 rounded-lg border border-stone-800 bg-[#0C0A09] px-2.5 py-1.5 text-xs text-slate-400 hover:border-stone-700"
+                className="inline-flex items-center gap-2 rounded-lg border border-slate-800 bg-[#080D16] px-2.5 py-1.5 text-xs text-slate-400 hover:border-slate-700"
               >
                 <Search className="h-3.5 w-3.5" />
                 <span className="hidden md:inline">Global search...</span>
-                <kbd className="hidden rounded border border-stone-700 bg-[#181412] px-1 font-mono text-[10px] md:inline">
+                <kbd className="hidden rounded border border-slate-700 bg-[#0F172A] px-1 font-mono text-[10px] md:inline">
                   Ctrl+K
                 </kbd>
               </button>
@@ -497,7 +497,7 @@ export function AppShell() {
                 aria-label="Corridor filter"
                 value={corridor}
                 onChange={(e) => setCorridor(e.target.value)}
-                className="rounded-lg border border-stone-800 bg-[#181412] px-2.5 py-1.5 text-xs font-medium text-slate-300 focus:border-[#F97316] focus:outline-none"
+                className="rounded-lg border border-slate-800 bg-[#0F172A] px-2.5 py-1.5 text-xs font-medium text-slate-300 focus:border-[#0EA5E9] focus:outline-none"
               >
                 <option value="">All corridors</option>
                 {corridors.map((c) => (
@@ -511,7 +511,7 @@ export function AppShell() {
                 aria-label="Track filter"
                 value={track}
                 onChange={(e) => setTrack(e.target.value)}
-                className="rounded-lg border border-stone-800 bg-[#181412] px-2.5 py-1.5 text-xs font-medium text-slate-300 focus:border-[#F97316] focus:outline-none"
+                className="rounded-lg border border-slate-800 bg-[#0F172A] px-2.5 py-1.5 text-xs font-medium text-slate-300 focus:border-[#0EA5E9] focus:outline-none"
               >
                 <option value="">All tracks</option>
                 {availableTracks.map((t) => (
@@ -524,7 +524,7 @@ export function AppShell() {
               {activeScoringJobs > 0 ? (
                 <Link
                   to={`/app/inspections${preserveFilterSearch}`}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-orange-500/40 bg-orange-950/45 px-2.5 py-1 text-[11px] font-semibold text-[#FACC15]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-orange-500/40 bg-sky-950/45 px-2.5 py-1 text-[11px] font-semibold text-[#FACC15]"
                 >
                   <Loader2 className="h-3 w-3 animate-spin" />
                   <span>Scoring {activeScoringJobs} job(s)</span>
@@ -538,9 +538,9 @@ export function AppShell() {
                 <button
                   type="button"
                   onClick={() => setProfileMenuOpen((v) => !v)}
-                  className="flex items-center gap-2 rounded-lg border border-stone-800 bg-[#181412] px-2.5 py-1 text-xs font-medium text-slate-300 hover:bg-stone-900/70"
+                  className="flex items-center gap-2 rounded-lg border border-slate-800 bg-[#0F172A] px-2.5 py-1 text-xs font-medium text-slate-300 hover:bg-slate-900/70"
                 >
-                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#F97316] text-[10px] font-bold text-white">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#0284C7] text-[10px] font-bold text-white">
                     {user?.full_name?.[0] || "U"}
                   </span>
                   <span className="hidden md:inline">{user?.role.toUpperCase()}</span>
@@ -553,17 +553,17 @@ export function AppShell() {
                       aria-hidden="true"
                     />
                     <div className="liquid-glass animate-fade-up absolute right-0 z-40 mt-2 w-56 rounded-2xl p-2 text-xs shadow-2xl">
-                      <div className="border-b border-stone-800/80 px-2.5 py-2">
+                      <div className="border-b border-slate-800/80 px-2.5 py-2">
                         <div className="font-semibold text-[#F8FAFC]">{user?.full_name}</div>
                         <div className="text-[11px] text-slate-400">{user?.email}</div>
                         {demoMode ? (
-                          <div className="mt-1 inline-block rounded bg-orange-950/45 px-1.5 py-0.5 text-[10px] font-medium text-[#FACC15]">
+                          <div className="mt-1 inline-block rounded bg-sky-950/45 px-1.5 py-0.5 text-[10px] font-medium text-[#FACC15]">
                             Simulated Academic Demo
                           </div>
                         ) : null}
                       </div>
                       {demoMode ? (
-                        <div className="border-b border-stone-800/80 px-2.5 py-2">
+                        <div className="border-b border-slate-800/80 px-2.5 py-2">
                           <div className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
                             Quick Role Switch
                           </div>
@@ -576,8 +576,8 @@ export function AppShell() {
                                 onClick={() => void handleRoleSwitch(r)}
                                 className={`rounded-md px-1.5 py-1 text-[10px] font-semibold capitalize transition ${
                                   user?.role === r
-                                    ? "bg-[#F97316] text-white"
-                                    : "bg-stone-800/80 text-slate-300 hover:bg-stone-700/70"
+                                    ? "bg-[#0284C7] text-white"
+                                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/70"
                                 }`}
                               >
                                 {r}
@@ -589,7 +589,7 @@ export function AppShell() {
                       <Link
                         to={`/app/admin${preserveFilterSearch}`}
                         onClick={() => setProfileMenuOpen(false)}
-                        className="mt-1 flex items-center gap-2 rounded-lg px-2.5 py-2 text-slate-300 hover:bg-stone-900/70"
+                        className="mt-1 flex items-center gap-2 rounded-lg px-2.5 py-2 text-slate-300 hover:bg-slate-900/70"
                       >
                         <UserIcon className="h-3.5 w-3.5" />
                         <span>Profile &amp; Settings</span>

@@ -45,12 +45,12 @@ export function WorkOrdersPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-lg border border-stone-700 bg-[#181412] p-0.5 text-xs">
+          <div className="inline-flex rounded-lg border border-slate-700 bg-[#0F172A] p-0.5 text-xs">
             <button
               type="button"
               onClick={() => setViewMode("table")}
               className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-medium transition ${
-                viewMode === "table" ? "bg-stone-900 text-white" : "text-slate-400 hover:text-[#F8FAFC]"
+                viewMode === "table" ? "bg-slate-900 text-white" : "text-slate-400 hover:text-[#F8FAFC]"
               }`}
             >
               <List className="h-3.5 w-3.5" />
@@ -60,7 +60,7 @@ export function WorkOrdersPage() {
               type="button"
               onClick={() => setViewMode("board")}
               className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-medium transition ${
-                viewMode === "board" ? "bg-stone-900 text-white" : "text-slate-400 hover:text-[#F8FAFC]"
+                viewMode === "board" ? "bg-slate-900 text-white" : "text-slate-400 hover:text-[#F8FAFC]"
               }`}
             >
               <LayoutGrid className="h-3.5 w-3.5" />
@@ -75,7 +75,7 @@ export function WorkOrdersPage() {
               setStatusFilter(e.target.value);
               setPage(1);
             }}
-            className="rounded-lg border border-stone-700 bg-[#181412] px-3 py-1.5 text-xs font-medium text-slate-200 shadow-sm"
+            className="rounded-lg border border-slate-700 bg-[#0F172A] px-3 py-1.5 text-xs font-medium text-slate-200 shadow-sm"
           >
             <option value="">All statuses</option>
             <option value="Open">Open</option>
@@ -96,7 +96,7 @@ export function WorkOrdersPage() {
           {COLUMNS.map((colStatus) => {
             const colItems = wosQuery.data.items.filter((w) => w.status === colStatus);
             return (
-              <div key={colStatus} className="rounded-xl border border-stone-800 bg-stone-800/80 p-3">
+              <div key={colStatus} className="rounded-xl border border-slate-800 bg-slate-800/80 p-3">
                 <div className="mb-2.5 flex items-center justify-between">
                   <WorkOrderStatusBadge status={colStatus} />
                   <span className="font-mono text-xs font-bold tabular-nums text-slate-400">
@@ -105,7 +105,7 @@ export function WorkOrdersPage() {
                 </div>
                 <div className="space-y-2.5">
                   {colItems.length === 0 ? (
-                    <div className="rounded-lg border border-dashed border-stone-700 bg-stone-900/80 p-4 text-center text-[11px] text-slate-400">
+                    <div className="rounded-lg border border-dashed border-slate-700 bg-slate-900/80 p-4 text-center text-[11px] text-slate-400">
                       Empty
                     </div>
                   ) : (
@@ -121,7 +121,7 @@ export function WorkOrdersPage() {
                         </div>
                         <div className="mt-1.5 text-xs font-semibold text-[#F8FAFC]">{wo.title}</div>
                         <div className="mt-1 font-mono text-[11px] text-slate-400">{wo.segment_code}</div>
-                        <div className="mt-2 flex items-center justify-between border-t border-stone-800/80 pt-2 text-[11px] text-slate-400">
+                        <div className="mt-2 flex items-center justify-between border-t border-slate-800/80 pt-2 text-[11px] text-slate-400">
                           <span>{wo.assigned_to_name || "Unassigned"}</span>
                           <span className="tabular-nums">{formatUtcDate(wo.updated_at)}</span>
                         </div>
@@ -139,7 +139,7 @@ export function WorkOrdersPage() {
         <div className="overflow-hidden liquid-glass animate-fade-up rounded-2xl">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-stone-800 bg-stone-900/70 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              <thead className="border-b border-slate-800 bg-slate-900/70 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                 <tr>
                   <th className="px-4 py-2.5">WO #</th>
                   <th className="px-3 py-2.5">Segment</th>
@@ -150,7 +150,7 @@ export function WorkOrdersPage() {
                   <th className="px-3 py-2.5">Updated (UTC)</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-stone-800/80">
+              <tbody className="divide-y divide-slate-800/80">
                 {wosQuery.data.items.length === 0 ? (
                   <tr>
                     <td colSpan={7} className="px-4 py-6 text-center text-slate-400">
@@ -159,7 +159,7 @@ export function WorkOrdersPage() {
                   </tr>
                 ) : (
                   wosQuery.data.items.map((wo) => (
-                    <tr key={wo.id} className="hover:bg-stone-900/70">
+                    <tr key={wo.id} className="hover:bg-slate-900/70">
                       <td className="px-4 py-2.5 font-mono font-semibold text-blue-700">
                         <Link
                           to={`/app/maintenance/work-orders/${wo.id}${buildQueryString()}`}
@@ -193,14 +193,14 @@ export function WorkOrdersPage() {
               </tbody>
             </table>
           </div>
-          <div className="flex items-center justify-between border-t border-stone-800 px-4 py-2.5 text-xs text-slate-400">
+          <div className="flex items-center justify-between border-t border-slate-800 px-4 py-2.5 text-xs text-slate-400">
             <span className="tabular-nums">Total: {wosQuery.data.total}</span>
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 disabled={page <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
-                className="rounded border border-stone-700 px-2.5 py-1 disabled:opacity-40"
+                className="rounded border border-slate-700 px-2.5 py-1 disabled:opacity-40"
               >
                 Prev
               </button>
@@ -208,7 +208,7 @@ export function WorkOrdersPage() {
                 type="button"
                 disabled={page * 15 >= wosQuery.data.total}
                 onClick={() => setPage((p) => p + 1)}
-                className="rounded border border-stone-700 px-2.5 py-1 disabled:opacity-40"
+                className="rounded border border-slate-700 px-2.5 py-1 disabled:opacity-40"
               >
                 Next
               </button>

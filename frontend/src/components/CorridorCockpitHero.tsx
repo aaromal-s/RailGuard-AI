@@ -148,7 +148,7 @@ const MicroWaveformChannel = memo(function MicroWaveformChannel({ label, value, 
   const hoveredSample = hoverIdx !== null ? samples[hoverIdx] : null;
 
   return (
-    <div className="rounded-lg border border-stone-800/80 bg-[#080706]/85 px-2.5 py-1.5 transition hover:border-stone-700">
+    <div className="rounded-lg border border-slate-800/80 bg-[#050912]/85 px-2.5 py-1.5 transition hover:border-slate-700">
       <div className="mb-1 flex items-center justify-between text-[10px]">
         <span className="truncate font-medium text-slate-300">{label}</span>
         <span
@@ -171,7 +171,7 @@ const MicroWaveformChannel = memo(function MicroWaveformChannel({ label, value, 
         onMouseLeave={() => setHoverIdx(null)}
       >
         <line x1="0" y1="6" x2="240" y2="6" stroke="#ef4444" strokeWidth="0.5" strokeDasharray="3 4" strokeOpacity="0.45" />
-        <line x1="0" y1="14" x2="240" y2="14" stroke="#292524" strokeWidth="0.7" strokeDasharray="2 3" />
+        <line x1="0" y1="14" x2="240" y2="14" stroke="#1e293b" strokeWidth="0.7" strokeDasharray="2 3" />
         <line x1="0" y1="22" x2="240" y2="22" stroke="#ef4444" strokeWidth="0.5" strokeDasharray="3 4" strokeOpacity="0.45" />
         <path d={baselinePath} fill="none" stroke="#64748b" strokeWidth="1" strokeOpacity="0.65" />
         {anomalyPath ? (
@@ -206,7 +206,7 @@ function DatasetImageWithBoxes({
 }) {
   if (!sample) {
     return (
-      <div className="flex h-full w-full items-center justify-center bg-[#080706] text-xs text-slate-400">
+      <div className="flex h-full w-full items-center justify-center bg-[#050912] text-xs text-slate-400">
         Loading dataset inspection frame...
       </div>
     );
@@ -214,7 +214,7 @@ function DatasetImageWithBoxes({
   const boxes: ImageDefectBox[] = sample.ground_truth_boxes || [];
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-[#080706]">
+    <div className="relative h-full w-full overflow-hidden bg-[#050912]">
       <img
         src={sample.image_url}
         alt={`${sample.split} dataset sample ${sample.filename}`}
@@ -241,7 +241,7 @@ function DatasetImageWithBoxes({
               {!compact && idx < 3 ? (
                 <span
                   className={`absolute -top-4 left-0 whitespace-nowrap rounded px-1 py-0.5 font-mono text-[9px] font-bold shadow ${
-                    isCrit ? "bg-red-600 text-white" : "bg-[#FACC15] text-[#0C0A09]"
+                    isCrit ? "bg-red-600 text-white" : "bg-[#FACC15] text-[#080D16]"
                   }`}
                 >
                   {box.category}
@@ -434,18 +434,18 @@ export function CorridorCockpitHero({
     <>
       <section
         aria-label="Corridor Interactive Visual Cockpit"
-        className="liquid-glass-dark animate-fade-up overflow-hidden rounded-2xl border border-stone-800/90 shadow-2xl"
+        className="liquid-glass-dark animate-fade-up overflow-hidden rounded-2xl border border-slate-800/90 shadow-2xl"
       >
         {/* Top Mode Switcher + Cab-Ride Playback Controls */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-800/90 bg-[#080706]/90 px-4 py-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/90 bg-[#050912]/90 px-4 py-2.5">
           <div className="flex flex-wrap items-center gap-2">
-            <div className="inline-flex items-center gap-1 rounded-full border border-stone-700/80 bg-[#14110F] p-1 text-xs">
+            <div className="inline-flex items-center gap-1 rounded-full border border-slate-700/80 bg-[#0F172A] p-1 text-xs">
               <button
                 type="button"
                 onClick={() => setMode("exceptions")}
                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-semibold transition ${
                   mode === "exceptions"
-                    ? "bg-[#F97316] text-white shadow-sm"
+                    ? "bg-[#0284C7] text-white shadow-sm"
                     : "text-slate-300 hover:text-[#F8FAFC]"
                 }`}
               >
@@ -457,7 +457,7 @@ export function CorridorCockpitHero({
                 onClick={() => setMode("map")}
                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-semibold transition ${
                   mode === "map"
-                    ? "bg-[#F97316] text-white shadow-sm"
+                    ? "bg-[#0284C7] text-white shadow-sm"
                     : "text-slate-300 hover:text-[#F8FAFC]"
                 }`}
               >
@@ -469,7 +469,7 @@ export function CorridorCockpitHero({
                 onClick={() => setMode("tqi")}
                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-semibold transition ${
                   mode === "tqi"
-                    ? "bg-[#F97316] text-white shadow-sm"
+                    ? "bg-[#0284C7] text-white shadow-sm"
                     : "text-slate-300 hover:text-[#F8FAFC]"
                 }`}
               >
@@ -478,10 +478,10 @@ export function CorridorCockpitHero({
               </button>
             </div>
 
-            <span className="hidden items-center gap-1.5 rounded-full border border-stone-800 bg-[#14110F] px-2.5 py-1 font-mono text-[11px] text-slate-300 xl:inline-flex">
+            <span className="hidden items-center gap-1.5 rounded-full border border-slate-800 bg-[#0F172A] px-2.5 py-1 font-mono text-[11px] text-slate-300 xl:inline-flex">
               <span
                 className={`h-1.5 w-1.5 rounded-full ${
-                  isPlaying ? "bg-[#F97316] animate-ping" : "bg-emerald-400 animate-pulse"
+                  isPlaying ? "bg-[#0284C7] animate-ping" : "bg-emerald-400 animate-pulse"
                 }`}
               />
               <span>TRV-CAR-02 · {activeSegment.segment_code}</span>
@@ -489,12 +489,12 @@ export function CorridorCockpitHero({
           </div>
 
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <div className="inline-flex items-center gap-1 rounded-lg border border-stone-700 bg-[#14110F] p-0.5">
+            <div className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-[#0F172A] p-0.5">
               <button
                 type="button"
                 onClick={() => setIsPlaying((p) => !p)}
                 className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-semibold transition ${
-                  isPlaying ? "bg-[#F97316] text-white" : "text-[#FACC15] hover:bg-stone-800"
+                  isPlaying ? "bg-[#0284C7] text-white" : "text-[#FACC15] hover:bg-slate-800"
                 }`}
               >
                 {isPlaying ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
@@ -503,7 +503,7 @@ export function CorridorCockpitHero({
               <button
                 type="button"
                 onClick={() => setPlaySpeed((s) => (s === 1 ? 2 : 1))}
-                className="rounded-md px-1.5 py-1 font-mono text-[10px] font-bold text-slate-300 hover:bg-stone-800"
+                className="rounded-md px-1.5 py-1 font-mono text-[10px] font-bold text-slate-300 hover:bg-slate-800"
                 title="Playback Speed"
               >
                 {playSpeed}×
@@ -513,12 +513,12 @@ export function CorridorCockpitHero({
             <span className="font-mono text-[11px] text-slate-400">
               Exception {activeIndex + 1} of {Math.max(1, flaggedSegments.length)}
             </span>
-            <div className="inline-flex overflow-hidden rounded-lg border border-stone-700 bg-[#14110F]">
+            <div className="inline-flex overflow-hidden rounded-lg border border-slate-700 bg-[#0F172A]">
               <button
                 type="button"
                 onClick={() => stepException(-1)}
                 aria-label="Previous exception segment"
-                className="px-2 py-1 text-slate-300 hover:bg-stone-800 hover:text-[#FACC15]"
+                className="px-2 py-1 text-slate-300 hover:bg-slate-800 hover:text-[#FACC15]"
               >
                 <ChevronLeft className="h-3.5 w-3.5" />
               </button>
@@ -526,7 +526,7 @@ export function CorridorCockpitHero({
                 type="button"
                 onClick={() => stepException(1)}
                 aria-label="Next exception segment"
-                className="border-l border-stone-700 px-2 py-1 text-slate-300 hover:bg-stone-800 hover:text-[#FACC15]"
+                className="border-l border-slate-700 px-2 py-1 text-slate-300 hover:bg-slate-800 hover:text-[#FACC15]"
               >
                 <ChevronRight className="h-3.5 w-3.5" />
               </button>
@@ -537,11 +537,11 @@ export function CorridorCockpitHero({
         {/* MODE 1: Original Dataset YOLOv8 Image HUD + True GeoJSON Minimap + 3-Panel Dock */}
         {mode === "exceptions" ? (
           <div>
-            <div className="grid bg-[#080706] lg:grid-cols-12">
+            <div className="grid bg-[#050912] lg:grid-cols-12">
               {/* Primary Authentic YOLOv8 Dataset Viewport */}
               <div className="relative h-[300px] overflow-hidden sm:h-[340px] lg:col-span-8">
                 <DatasetImageWithBoxes sample={primarySample} showBoxes={showRoiBoxes} />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0C0A09]/90 via-transparent to-[#0C0A09]/55" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080D16]/90 via-transparent to-[#080D16]/55" />
 
                 {/* Top-Left TSR, CTRI & Dataset Provenance Badges */}
                 <div className="absolute left-3 top-3 flex flex-wrap items-center gap-2">
@@ -558,20 +558,20 @@ export function CorridorCockpitHero({
                     <span>{tsr.label}</span>
                   </span>
 
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-500/45 bg-[#0C0A09]/85 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#FACC15] backdrop-blur-md">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-500/45 bg-[#080D16]/85 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#FACC15] backdrop-blur-md">
                     <ShieldAlert className="h-3.5 w-3.5 text-[#F97316]" />
                     <span>CTRI {ctri.score}/100 · {ctri.tier}</span>
                   </span>
 
                   {primarySample ? (
-                    <span className="rounded-full border border-stone-700/80 bg-[#0C0A09]/85 px-2.5 py-1 font-mono text-[10px] text-slate-300 backdrop-blur-md">
+                    <span className="rounded-full border border-slate-700/80 bg-[#080D16]/85 px-2.5 py-1 font-mono text-[10px] text-slate-300 backdrop-blur-md">
                       YOLOv8 v18i ({primarySample.split}) · {primarySample.ground_truth_count} GT boxes
                     </span>
                   ) : null}
                 </div>
 
                 {/* Bottom-Left Authentic GeoJSON Telemetry Card */}
-                <div className="absolute bottom-3 left-3 rounded-xl border border-emerald-400/35 bg-[#0C0A09]/85 px-3 py-2 backdrop-blur-md shadow-lg">
+                <div className="absolute bottom-3 left-3 rounded-xl border border-emerald-400/35 bg-[#080D16]/85 px-3 py-2 backdrop-blur-md shadow-lg">
                   <div className="flex items-center gap-2 text-xs font-bold text-emerald-300">
                     <Radar className="h-3.5 w-3.5" />
                     <span>{activeSegment.segment_code} · GeoJSON Anchored</span>
@@ -583,7 +583,7 @@ export function CorridorCockpitHero({
 
                 {/* Bottom-Right Authentic Dataset Defect Caption */}
                 {primarySample ? (
-                  <div className="hidden sm:block absolute bottom-3 right-3 max-w-xs rounded-xl border border-stone-700/80 bg-[#0C0A09]/88 px-3 py-2 backdrop-blur-md shadow-xl">
+                  <div className="hidden sm:block absolute bottom-3 right-3 max-w-xs rounded-xl border border-slate-700/80 bg-[#080D16]/88 px-3 py-2 backdrop-blur-md shadow-xl">
                     <div className="text-[11px] font-bold text-[#F8FAFC]">
                       {primarySample.classes.slice(0, 2).join(" · ")}
                     </div>
@@ -595,7 +595,7 @@ export function CorridorCockpitHero({
               </div>
 
               {/* Right Column inside Hero: True GeoJSON Corridor Minimap */}
-              <div className="flex flex-col justify-between border-t border-stone-800/90 bg-[#0C0A09] p-4 lg:col-span-4 lg:border-l lg:border-t-0">
+              <div className="flex flex-col justify-between border-t border-slate-800/90 bg-[#080D16] p-4 lg:col-span-4 lg:border-l lg:border-t-0">
                 <div>
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-bold text-[#F8FAFC]">{activeSegment.corridor_code} True GeoJSON Alignment</span>
@@ -605,11 +605,11 @@ export function CorridorCockpitHero({
                     {miniMapProjection.minLat.toFixed(4)}°N – {miniMapProjection.maxLat.toFixed(4)}°N · Click any segment vector
                   </p>
 
-                  <div className="mt-2.5 overflow-hidden rounded-xl border border-stone-800 bg-[#080706] p-1">
+                  <div className="mt-2.5 overflow-hidden rounded-xl border border-slate-800 bg-[#050912] p-1">
                     <svg viewBox="0 0 280 150" className="h-40 w-full">
                       <defs>
                         <pattern id="miniGeoGrid" width="28" height="25" patternUnits="userSpaceOnUse">
-                          <path d="M 28 0 L 0 0 0 25" fill="none" stroke="#1c1917" strokeWidth="0.7" />
+                          <path d="M 28 0 L 0 0 0 25" fill="none" stroke="#1e293b" strokeWidth="0.7" />
                         </pattern>
                       </defs>
                       <rect width="280" height="150" fill="url(#miniGeoGrid)" />
@@ -639,7 +639,7 @@ export function CorridorCockpitHero({
                               cy={line.midY}
                               r={isSel ? 4.5 : 2.5}
                               fill={isSel ? "#FACC15" : stroke}
-                              stroke="#0C0A09"
+                              stroke="#080D16"
                               strokeWidth="1"
                             />
                           </g>
@@ -649,7 +649,7 @@ export function CorridorCockpitHero({
                   </div>
                 </div>
 
-                <div className="mt-3 rounded-xl border border-stone-800 bg-[#14110F] p-2.5 text-[11px]">
+                <div className="mt-3 rounded-xl border border-slate-800 bg-[#0F172A] p-2.5 text-[11px]">
                   <div className="flex items-center justify-between">
                     <span className="font-mono font-bold text-[#FACC15]">{activeSegment.segment_code}</span>
                     <SeverityBadge grade={activeSegment.latest.effective_grade} />
@@ -665,7 +665,7 @@ export function CorridorCockpitHero({
             </div>
 
             {/* Bottom 3-Column Bento Dock (Exception Summary + 7-Ch Waveforms + Original Dataset Gallery) */}
-            <div className="grid divide-y divide-stone-800/90 border-t border-stone-800/90 bg-[#0C0A09]/95 lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+            <div className="grid divide-y divide-slate-800/90 border-t border-slate-800/90 bg-[#080D16]/95 lg:grid-cols-12 lg:divide-x lg:divide-y-0">
               {/* Col 1: Active Exception Card */}
               <div className="flex flex-col justify-between p-4 lg:col-span-4">
                 <div>
@@ -685,13 +685,13 @@ export function CorridorCockpitHero({
                       : "Elevated Track Geometry Drift"}
                   </h3>
 
-                  <div className="mt-2.5 rounded-xl border border-stone-800 bg-[#14110F] p-2.5">
+                  <div className="mt-2.5 rounded-xl border border-slate-800 bg-[#0F172A] p-2.5">
                     <div className="flex items-center justify-between text-[11px]">
                       <span className="font-semibold text-slate-300">Composite Track Risk (CTRI)</span>
                       <span className="font-mono font-bold text-[#F97316]">{ctri.score}/100</span>
                     </div>
-                    <div className="mt-1.5 flex h-1.5 w-full overflow-hidden rounded-full bg-stone-800">
-                      <div className="bg-[#F97316]" style={{ width: `${ctri.geometryPts}%` }} />
+                    <div className="mt-1.5 flex h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+                      <div className="bg-[#0284C7]" style={{ width: `${ctri.geometryPts}%` }} />
                       <div className="bg-[#FACC15]" style={{ width: `${ctri.visionPts}%` }} />
                     </div>
                     <div className="mt-1 flex justify-between font-mono text-[10px] text-slate-400">
@@ -728,7 +728,7 @@ export function CorridorCockpitHero({
                   <button
                     type="button"
                     onClick={() => onOpenDrawer(activeSegment.id)}
-                    className="inline-flex items-center justify-center gap-1 rounded-lg bg-[#F97316] px-2.5 py-2 text-xs font-semibold text-white hover:bg-[#EA580C]"
+                    className="inline-flex items-center justify-center gap-1 rounded-lg bg-[#0284C7] px-2.5 py-2 text-xs font-semibold text-white hover:bg-[#0369A1]"
                   >
                     <Activity className="h-3.5 w-3.5" />
                     <span>Exception Drawer</span>
@@ -736,7 +736,7 @@ export function CorridorCockpitHero({
                   <button
                     type="button"
                     onClick={() => navigate(`/app/segments/${activeSegment.id}${queryString}`)}
-                    className="inline-flex items-center justify-center gap-1 rounded-lg border border-stone-700 bg-[#181412] px-2.5 py-2 text-xs font-semibold text-[#FACC15] hover:bg-stone-800"
+                    className="inline-flex items-center justify-center gap-1 rounded-lg border border-slate-700 bg-[#0F172A] px-2.5 py-2 text-xs font-semibold text-[#FACC15] hover:bg-slate-800"
                   >
                     <span>Geometry Data</span>
                     <ExternalLink className="h-3 w-3" />
@@ -776,7 +776,7 @@ export function CorridorCockpitHero({
                       type="button"
                       onClick={() => setShowRoiBoxes((v) => !v)}
                       className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-semibold ${
-                        showRoiBoxes ? "bg-[#F97316] text-white" : "bg-stone-800 text-slate-300"
+                        showRoiBoxes ? "bg-[#0284C7] text-white" : "bg-slate-800 text-slate-300"
                       }`}
                     >
                       <Eye className="h-2.5 w-2.5" />
@@ -786,7 +786,7 @@ export function CorridorCockpitHero({
                       type="button"
                       onClick={() => setZoomCrops((z) => !z)}
                       className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-semibold ${
-                        zoomCrops ? "bg-[#FACC15] text-[#0C0A09]" : "bg-stone-800 text-slate-300"
+                        zoomCrops ? "bg-[#FACC15] text-[#080D16]" : "bg-slate-800 text-slate-300"
                       }`}
                     >
                       <ZoomIn className="h-2.5 w-2.5" />
@@ -808,12 +808,12 @@ export function CorridorCockpitHero({
                       key={sample.filename}
                       type="button"
                       onClick={() => setManualSampleIdx(sampleGlobalIdx)}
-                      className="group relative block h-28 w-full overflow-hidden rounded-xl border border-stone-800 bg-[#080706] text-left transition hover:border-[#F97316]/70"
+                      className="group relative block h-28 w-full overflow-hidden rounded-xl border border-slate-800 bg-[#050912] text-left transition hover:border-[#0EA5E9]/70"
                     >
                       <DatasetImageWithBoxes sample={sample} showBoxes={showRoiBoxes} zoom={zoomCrops} compact />
-                      <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-[#0C0A09] via-[#0C0A09]/85 to-transparent px-2.5 py-1.5 text-[10px]">
+                      <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-[#080D16] via-[#080D16]/85 to-transparent px-2.5 py-1.5 text-[10px]">
                         <span className="truncate font-semibold text-[#F8FAFC]">{sample.classes[0]}</span>
-                        <span className="rounded bg-[#F97316]/90 px-1.5 py-0.5 font-mono text-[9px] font-bold text-white">
+                        <span className="rounded bg-[#0284C7]/90 px-1.5 py-0.5 font-mono text-[9px] font-bold text-white">
                           {sample.split} · {sample.ground_truth_count} GT
                         </span>
                       </div>
@@ -828,7 +828,7 @@ export function CorridorCockpitHero({
         {/* MODE 2: Enhanced Cartographic GeoJSON Corridor Map + Filters + Inline Dispatch */}
         {mode === "map" ? (
           <div>
-            <div className="grid divide-y divide-stone-800/90 lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+            <div className="grid divide-y divide-slate-800/90 lg:grid-cols-12 lg:divide-x lg:divide-y-0">
               {(() => {
                 const mapW = 900;
                 const mapH = 380;
@@ -863,7 +863,7 @@ export function CorridorCockpitHero({
                 const inspectCtri = computeCompositeRiskIndex(inspectSeg, visionBySegment[inspectSeg.segment_code]);
 
                 return (
-                  <div className="relative h-[380px] overflow-hidden bg-[#080706] lg:col-span-9">
+                  <div className="relative h-[380px] overflow-hidden bg-[#050912] lg:col-span-9">
                     <svg
                       viewBox={`${vbX.toFixed(1)} ${vbY.toFixed(1)} ${vbW.toFixed(1)} ${vbH.toFixed(1)}`}
                       className="h-full w-full transition-all duration-300"
@@ -871,16 +871,16 @@ export function CorridorCockpitHero({
                     >
                       <defs>
                         <pattern id="trueGeoGrid" width="75" height="47.5" patternUnits="userSpaceOnUse">
-                          <path d="M 75 0 L 0 0 0 47.5" fill="none" stroke="#1c1917" strokeWidth="0.9" />
+                          <path d="M 75 0 L 0 0 0 47.5" fill="none" stroke="#1e293b" strokeWidth="0.9" />
                           <circle cx="0" cy="0" r="1" fill="#44403c" />
                         </pattern>
                         <radialGradient id="corridorAura" cx="50%" cy="50%" r="55%">
                           <stop offset="0%" stopColor="#F97316" stopOpacity="0.14" />
-                          <stop offset="100%" stopColor="#080706" stopOpacity="0" />
+                          <stop offset="100%" stopColor="#050912" stopOpacity="0" />
                         </radialGradient>
                       </defs>
 
-                      <rect width={mapW} height={mapH} fill="#080706" />
+                      <rect width={mapW} height={mapH} fill="#050912" />
                       <rect width={mapW} height={mapH} fill="url(#trueGeoGrid)" />
                       <ellipse cx={mapW * 0.5} cy={mapH * 0.5} rx="420" ry="155" fill="url(#corridorAura)" />
 
@@ -888,21 +888,21 @@ export function CorridorCockpitHero({
                       <path
                         d="M 40 315 Q 290 250 510 175 T 880 55"
                         fill="none"
-                        stroke="#292524"
+                        stroke="#1e293b"
                         strokeWidth="1"
                         strokeDasharray="5 5"
                       />
                       <path
                         d="M 20 265 Q 250 180 460 115 T 845 18"
                         fill="none"
-                        stroke="#292524"
+                        stroke="#1e293b"
                         strokeWidth="0.8"
                         strokeDasharray="3 6"
                       />
                       <path
                         d="M 95 360 Q 345 290 565 215 T 895 105"
                         fill="none"
-                        stroke="#292524"
+                        stroke="#1e293b"
                         strokeWidth="0.8"
                         strokeDasharray="3 6"
                       />
@@ -915,7 +915,7 @@ export function CorridorCockpitHero({
                           y1={line.y1}
                           x2={line.x2}
                           y2={line.y2}
-                          stroke="#1c1917"
+                          stroke="#1e293b"
                           strokeWidth="14"
                           strokeLinecap="round"
                         />
@@ -973,7 +973,7 @@ export function CorridorCockpitHero({
                               cy={line.midY}
                               r={isSel || isHov ? 8.5 : isHigh ? 6.5 : 4.5}
                               fill={stroke}
-                              stroke={isSel ? "#FACC15" : "#0C0A09"}
+                              stroke={isSel ? "#FACC15" : "#080D16"}
                               strokeWidth={isSel ? 2.5 : 1.8}
                             />
 
@@ -1009,7 +1009,7 @@ export function CorridorCockpitHero({
 
                     {/* Top GIS Control Toolbar */}
                     <div className="absolute left-3 right-3 top-3 flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-stone-700/80 bg-[#0C0A09]/90 px-2.5 py-1.5 text-[11px] backdrop-blur-md">
+                      <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-slate-700/80 bg-[#080D16]/90 px-2.5 py-1.5 text-[11px] backdrop-blur-md">
                         <span className="font-bold text-[#F8FAFC]">Corridor Geospatial Cluster View</span>
                         <span className="hidden font-mono text-[10px] text-[#FACC15] sm:inline">
                           · True GeoJSON ({visibleLines.length}/{segments.length})
@@ -1018,14 +1018,14 @@ export function CorridorCockpitHero({
 
                       <div className="flex flex-wrap items-center gap-1.5">
                         {/* Track Filter */}
-                        <div className="inline-flex rounded-lg border border-stone-700/80 bg-[#0C0A09]/90 p-0.5 text-[10px] backdrop-blur-md">
+                        <div className="inline-flex rounded-lg border border-slate-700/80 bg-[#080D16]/90 p-0.5 text-[10px] backdrop-blur-md">
                           {(["ALL", "UP", "DOWN"] as const).map((tf) => (
                             <button
                               key={tf}
                               type="button"
                               onClick={() => setMapTrackFilter(tf)}
                               className={`rounded px-2 py-1 font-semibold ${
-                                mapTrackFilter === tf ? "bg-[#F97316] text-white" : "text-slate-300 hover:text-[#F8FAFC]"
+                                mapTrackFilter === tf ? "bg-[#0284C7] text-white" : "text-slate-300 hover:text-[#F8FAFC]"
                               }`}
                             >
                               {tf === "ALL" ? "Both Tracks" : `Track ${tf}`}
@@ -1034,7 +1034,7 @@ export function CorridorCockpitHero({
                         </div>
 
                         {/* Severity Filter */}
-                        <div className="inline-flex rounded-lg border border-stone-700/80 bg-[#0C0A09]/90 p-0.5 text-[10px] backdrop-blur-md">
+                        <div className="inline-flex rounded-lg border border-slate-700/80 bg-[#080D16]/90 p-0.5 text-[10px] backdrop-blur-md">
                           {[
                             { id: "ALL" as const, lbl: "All" },
                             { id: "ModPlus" as const, lbl: "Mod+" },
@@ -1046,7 +1046,7 @@ export function CorridorCockpitHero({
                               onClick={() => setMapSeverityFilter(sf.id)}
                               className={`rounded px-2 py-1 font-semibold ${
                                 mapSeverityFilter === sf.id
-                                  ? "bg-[#FACC15] text-[#0C0A09]"
+                                  ? "bg-[#FACC15] text-[#080D16]"
                                   : "text-slate-300 hover:text-[#F8FAFC]"
                               }`}
                             >
@@ -1056,14 +1056,14 @@ export function CorridorCockpitHero({
                         </div>
 
                         {/* Map Zoom */}
-                        <div className="inline-flex rounded-lg border border-stone-700/80 bg-[#0C0A09]/90 p-0.5 font-mono text-[10px] backdrop-blur-md">
+                        <div className="inline-flex rounded-lg border border-slate-700/80 bg-[#080D16]/90 p-0.5 font-mono text-[10px] backdrop-blur-md">
                           {([1, 1.5, 2] as const).map((z) => (
                             <button
                               key={z}
                               type="button"
                               onClick={() => setMapZoom(z)}
                               className={`rounded px-2 py-1 font-bold ${
-                                mapZoom === z ? "bg-[#F97316] text-white" : "text-slate-300 hover:text-[#F8FAFC]"
+                                mapZoom === z ? "bg-[#0284C7] text-white" : "text-slate-300 hover:text-[#F8FAFC]"
                               }`}
                             >
                               {z}×
@@ -1074,7 +1074,7 @@ export function CorridorCockpitHero({
                     </div>
 
                     {/* Bottom-Left Live GIS Feature Inspector Pill */}
-                    <div className="absolute bottom-3 left-3 max-w-sm rounded-xl border border-stone-700/85 bg-[#0C0A09]/92 px-3 py-2 text-[11px] backdrop-blur-md shadow-xl">
+                    <div className="absolute bottom-3 left-3 max-w-sm rounded-xl border border-slate-700/85 bg-[#080D16]/92 px-3 py-2 text-[11px] backdrop-blur-md shadow-xl">
                       <div className="flex items-center gap-2">
                         <span className="font-mono font-bold text-[#FACC15]">{inspectSeg.segment_code}</span>
                         <SeverityBadge grade={inspectSeg.latest.effective_grade} />
@@ -1093,7 +1093,7 @@ export function CorridorCockpitHero({
                     </div>
 
                     {/* Bottom-Right Compass + Scale Legend */}
-                    <div className="hidden sm:flex absolute bottom-3 right-3 items-center gap-3 rounded-xl border border-stone-800 bg-[#0C0A09]/90 px-3 py-1.5 font-mono text-[10px] text-slate-300 backdrop-blur-md">
+                    <div className="hidden sm:flex absolute bottom-3 right-3 items-center gap-3 rounded-xl border border-slate-800 bg-[#080D16]/90 px-3 py-1.5 font-mono text-[10px] text-slate-300 backdrop-blur-md">
                       <span className="inline-flex items-center gap-1 font-bold text-[#FACC15]">
                         <span>N ↑</span>
                       </span>
@@ -1106,8 +1106,8 @@ export function CorridorCockpitHero({
                 );
               })()}
 
-              <div className="flex flex-col items-center justify-center bg-[#120F0E] p-6 text-center lg:col-span-3">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-orange-500/35 bg-orange-950/40 text-[#FACC15]">
+              <div className="flex flex-col items-center justify-center bg-[#0B1220] p-6 text-center lg:col-span-3">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-orange-500/35 bg-sky-950/40 text-[#FACC15]">
                   <CalendarClock className="h-6 w-6" />
                 </div>
                 <h3 className="mt-3 text-sm font-bold text-[#F8FAFC]">
@@ -1119,22 +1119,22 @@ export function CorridorCockpitHero({
                 <button
                   type="button"
                   onClick={() => setShowQuickWoModal(true)}
-                  className="mt-4 w-full rounded-xl bg-[#F97316] px-4 py-2.5 text-xs font-bold text-white shadow-md hover:bg-[#EA580C]"
+                  className="mt-4 w-full rounded-xl bg-[#0284C7] px-4 py-2.5 text-xs font-bold text-white shadow-md hover:bg-[#0369A1]"
                 >
                   CREATE SCHEDULE / WORK ORDER
                 </button>
                 <button
                   type="button"
                   onClick={() => onOpenDrawer(activeSegment.id)}
-                  className="mt-2 w-full rounded-xl border border-stone-700 bg-stone-900/70 px-4 py-2 text-xs font-semibold text-slate-200 hover:bg-stone-800"
+                  className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-900/70 px-4 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-800"
                 >
                   Inspect Telemetry Drawer
                 </button>
               </div>
             </div>
 
-            <div className="border-t border-stone-800/90 bg-[#0C0A09]">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-800/80 px-4 py-2.5">
+            <div className="border-t border-slate-800/90 bg-[#080D16]">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 px-4 py-2.5">
                 <div className="flex items-center gap-2 text-xs font-bold text-[#F8FAFC]">
                   <AlertOctagon className="h-4 w-4 text-[#F97316]" />
                   <span>Ranked Defect Exceptions ({prioritySegments.length})</span>
@@ -1149,7 +1149,7 @@ export function CorridorCockpitHero({
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-[#080706] text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                  <thead className="bg-[#050912] text-[10px] font-semibold uppercase tracking-wider text-slate-400">
                     <tr>
                       <th className="px-4 py-2">Segment ID</th>
                       <th className="px-3 py-2">Track</th>
@@ -1160,15 +1160,15 @@ export function CorridorCockpitHero({
                       <th className="px-3 py-2">Dispatch</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-800/70">
+                  <tbody className="divide-y divide-slate-800/70">
                     {prioritySegments.slice(0, 5).map((item) => (
                       <tr
                         key={item.segment_id}
                         onClick={() => onSelectSegment(item.segment_id)}
                         className={`cursor-pointer transition ${
                           item.segment_id === activeSegment.id
-                            ? "bg-orange-950/35"
-                            : "hover:bg-stone-900/60"
+                            ? "bg-sky-950/35"
+                            : "hover:bg-slate-900/60"
                         }`}
                       >
                         <td className="px-4 py-2 font-mono font-semibold text-[#FACC15]">{item.segment_code}</td>
@@ -1205,7 +1205,7 @@ export function CorridorCockpitHero({
 
         {/* MODE 3: Dataset TQI Twin (Real Chainage TQI Profile + Real Dataset Frame + Selected Location HUD) */}
         {mode === "tqi" ? (
-          <div className="grid divide-y divide-stone-800/90 bg-[#080706] lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+          <div className="grid divide-y divide-slate-800/90 bg-[#050912] lg:grid-cols-12 lg:divide-x lg:divide-y-0">
             {/* Left Canvas: Real Corridor TQI Profile + Real Dataset Evidence */}
             <div className="flex flex-col justify-between gap-4 p-5 lg:col-span-8">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1217,15 +1217,15 @@ export function CorridorCockpitHero({
                     Computed from real CORR-01 segment observations (0–1200 m, 25 m chord basis)
                   </p>
                 </div>
-                <span className="rounded-full border border-stone-700 bg-[#14110F] px-2.5 py-1 font-mono text-[10px] text-[#FACC15]">
+                <span className="rounded-full border border-slate-700 bg-[#0F172A] px-2.5 py-1 font-mono text-[10px] text-[#FACC15]">
                   GeoJSON Bounds: {coordLat}°N, {coordLon}°E
                 </span>
               </div>
 
-              <div className="h-56 w-full rounded-xl border border-stone-800 bg-[#0C0A09] p-3">
+              <div className="h-56 w-full rounded-xl border border-slate-800 bg-[#080D16] p-3">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={chainageTqiData}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#292524" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
                     <XAxis dataKey="chainage" tick={{ fontSize: 10, fill: "#94a3b8" }} />
                     <YAxis domain={[0, 10]} tick={{ fontSize: 10, fill: "#94a3b8" }} />
                     <RechartsTooltip />
@@ -1263,10 +1263,10 @@ export function CorridorCockpitHero({
                   <Link
                     key={sample.filename}
                     to={`/app/inspections${queryString}`}
-                    className="group relative h-28 overflow-hidden rounded-xl border border-stone-800 bg-[#0C0A09]"
+                    className="group relative h-28 overflow-hidden rounded-xl border border-slate-800 bg-[#080D16]"
                   >
                     <DatasetImageWithBoxes sample={sample} showBoxes={showRoiBoxes} compact />
-                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0C0A09] via-[#0C0A09]/85 to-transparent px-2.5 py-1.5 text-[10px]">
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#080D16] via-[#080D16]/85 to-transparent px-2.5 py-1.5 text-[10px]">
                       <div className="truncate font-semibold text-[#F8FAFC]">{sample.classes[0]}</div>
                       <div className="font-mono text-[9px] text-[#FACC15]">
                         Frame #{idx + 1} · {sample.split} · {sample.ground_truth_count} GT
@@ -1278,8 +1278,8 @@ export function CorridorCockpitHero({
             </div>
 
             {/* Right Selected Location TQI Glass Panel */}
-            <div className="bg-[#0C0A09]/95 p-5 lg:col-span-4">
-              <div className="flex items-center justify-between border-b border-stone-800 pb-2.5">
+            <div className="bg-[#080D16]/95 p-5 lg:col-span-4">
+              <div className="flex items-center justify-between border-b border-slate-800 pb-2.5">
                 <div>
                   <h3 className="text-sm font-bold text-[#F8FAFC]">Selected Location</h3>
                   <p className="font-mono text-[11px] text-[#FACC15]">{activeSegment.segment_code}</p>
@@ -1308,7 +1308,7 @@ export function CorridorCockpitHero({
                     {[0.4, 0.55, 0.45, 0.68, 0.62, 0.85, 0.95].map((h, i) => (
                       <span
                         key={i}
-                        className="w-1.5 rounded-sm bg-[#F97316]"
+                        className="w-1.5 rounded-sm bg-[#0284C7]"
                         style={{ height: `${Math.round(h * 22)}px`, opacity: i >= 5 ? 1 : 0.45 }}
                       />
                     ))}
@@ -1316,7 +1316,7 @@ export function CorridorCockpitHero({
                 </div>
               </div>
 
-              <div className="mt-3 rounded-xl border border-stone-800 bg-[#14110F] p-2.5">
+              <div className="mt-3 rounded-xl border border-slate-800 bg-[#0F172A] p-2.5">
                 <div className="flex items-center justify-between text-[10px] font-semibold uppercase text-slate-400">
                   <span className="inline-flex items-center gap-1 text-[#FACC15]">
                     <TrendingUp className="h-3 w-3" />
@@ -1336,7 +1336,7 @@ export function CorridorCockpitHero({
                 </div>
               </div>
 
-              <div className="mt-3 space-y-2 border-t border-stone-800 pt-2.5">
+              <div className="mt-3 space-y-2 border-t border-slate-800 pt-2.5">
                 <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
                   Track Quality Comparison
                 </div>
@@ -1345,9 +1345,9 @@ export function CorridorCockpitHero({
                     <span className="text-slate-300">Current Track Section</span>
                     <span className="font-mono font-bold text-[#F97316]">{currentTqi}</span>
                   </div>
-                  <div className="h-2 w-full overflow-hidden rounded-full bg-stone-800">
+                  <div className="h-2 w-full overflow-hidden rounded-full bg-slate-800">
                     <div
-                      className="h-full rounded-full bg-[#F97316]"
+                      className="h-full rounded-full bg-[#0284C7]"
                       style={{ width: `${Math.min(100, currentTqi * 10)}%` }}
                     />
                   </div>
@@ -1357,7 +1357,7 @@ export function CorridorCockpitHero({
                     <span className="text-slate-300">Entire Corridor Avg</span>
                     <span className="font-mono font-bold text-[#F8FAFC]">{networkTqi}</span>
                   </div>
-                  <div className="h-2 w-full overflow-hidden rounded-full bg-stone-800">
+                  <div className="h-2 w-full overflow-hidden rounded-full bg-slate-800">
                     <div
                       className="h-full rounded-full bg-[#F8FAFC]"
                       style={{ width: `${Math.min(100, networkTqi * 10)}%` }}
@@ -1366,7 +1366,7 @@ export function CorridorCockpitHero({
                 </div>
               </div>
 
-              <div className="mt-3 border-t border-stone-800 pt-2.5">
+              <div className="mt-3 border-t border-slate-800 pt-2.5">
                 <div className="mb-1 flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider text-slate-400">
                   <span>Track Quality Trend</span>
                   <span className="font-mono text-[#FACC15]">Timeline</span>
@@ -1401,14 +1401,14 @@ export function CorridorCockpitHero({
                 <button
                   type="button"
                   onClick={() => stepException(-1)}
-                  className="rounded-lg border border-stone-700 bg-stone-900/70 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:bg-stone-800"
+                  className="rounded-lg border border-slate-700 bg-slate-900/70 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:bg-slate-800"
                 >
                   Prev Section
                 </button>
                 <button
                   type="button"
                   onClick={() => navigate(`/app/segments/${activeSegment.id}${queryString}`)}
-                  className="rounded-lg bg-[#F97316] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#EA580C]"
+                  className="rounded-lg bg-[#0284C7] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0369A1]"
                 >
                   Inspect Detail
                 </button>

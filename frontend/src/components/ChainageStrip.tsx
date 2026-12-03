@@ -33,7 +33,7 @@ const CELL_STYLES: Record<string, { bg: string; bar: string; ring: string }> = {
     ring: "ring-blue-500",
   },
   Normal: {
-    bg: "bg-gradient-to-b from-slate-800 to-slate-900 text-slate-200 border-stone-700",
+    bg: "bg-gradient-to-b from-slate-800 to-slate-900 text-slate-200 border-slate-700",
     bar: "bg-slate-400/35",
     ring: "ring-slate-400",
   },
@@ -127,12 +127,12 @@ export function ChainageStrip({
             Interactive dual-track 100 m geometry strip · click any block to inspect
           </span>
           {activePeriod ? (
-            <span className="rounded-full bg-[#F97316]/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#FACC15]">
+            <span className="rounded-full bg-[#0284C7]/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#FACC15]">
               Replay: {activePeriod}
             </span>
           ) : null}
           {isScanning && lidarMatch.length > 0 ? (
-            <span className="rounded-full border border-orange-500/40 bg-orange-950/55 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#FACC15]">
+            <span className="rounded-full border border-orange-500/40 bg-sky-950/55 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#FACC15]">
               LiDAR {lidarChainage}m:{" "}
               {lidarMatch.map((m) => `${m.track_code} ${formatMm(m.observed_longitudinal_mm)}`).join(" · ")}
             </span>
@@ -140,7 +140,7 @@ export function ChainageStrip({
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {periods.length > 1 ? (
-            <div className="flex items-center gap-1.5 rounded-full border border-stone-800 bg-stone-900/80 px-2.5 py-1 text-[11px]">
+            <div className="flex items-center gap-1.5 rounded-full border border-slate-800 bg-slate-900/80 px-2.5 py-1 text-[11px]">
               <button
                 type="button"
                 onClick={() => {
@@ -185,8 +185,8 @@ export function ChainageStrip({
             onClick={() => setIsScanning((prev) => !prev)}
             className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold transition ${
               isScanning
-                ? "border-[#F97316]/40 bg-[#F97316]/10 text-[#FACC15] shadow-sm"
-                : "border-stone-800 bg-stone-900/80 text-slate-300 hover:bg-stone-800/80"
+                ? "border-[#0EA5E9]/40 bg-[#0284C7]/10 text-[#FACC15] shadow-sm"
+                : "border-slate-800 bg-slate-900/80 text-slate-300 hover:bg-slate-800/80"
             }`}
           >
             <Radio className={`h-3.5 w-3.5 ${isScanning ? "animate-rail-pulse text-[#FACC15]" : "text-slate-400"}`} />
@@ -199,11 +199,11 @@ export function ChainageStrip({
         return (
           <div
             key={track}
-            className="rounded-xl border border-stone-800 bg-stone-900/70 p-3 shadow-inner"
+            className="rounded-xl border border-slate-800 bg-slate-900/70 p-3 shadow-inner"
           >
             <div className="mb-2 flex items-center justify-between text-xs">
               <div className="flex items-center gap-2">
-                <span className="inline-flex h-5 items-center rounded bg-stone-900 px-2 font-mono text-[11px] font-semibold text-white">
+                <span className="inline-flex h-5 items-center rounded bg-slate-900 px-2 font-mono text-[11px] font-semibold text-white">
                   TRACK {track}
                 </span>
                 <span className="text-[11px] text-slate-400">
@@ -222,13 +222,13 @@ export function ChainageStrip({
                   aria-hidden="true"
                   className="animate-lidar-x pointer-events-none absolute inset-y-0 z-20 w-14 -skew-x-6 bg-gradient-to-r from-transparent via-[#F97316]/25 to-transparent"
                 >
-                  <div className="mx-auto h-full w-0.5 bg-[#F97316] shadow-[0_0_12px_#F97316]" />
+                  <div className="mx-auto h-full w-0.5 bg-[#0284C7] shadow-[0_0_12px_#F97316]" />
                 </div>
               ) : null}
               {/* Top & bottom sleeper rail lines */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 border-y-2 border-dashed border-stone-700 py-3"
+                className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 border-y-2 border-dashed border-slate-700 py-3"
               />
               <div className="relative z-10 grid grid-cols-4 gap-1.5 sm:grid-cols-6 md:grid-cols-12">
                 {list.map((seg) => {
@@ -258,7 +258,7 @@ export function ChainageStrip({
                       }}
                       onClick={() => onSelect(seg.segment_id)}
                       title={`${seg.segment_code} (${seg.start_chainage_m}–${seg.end_chainage_m}m) • ${seg.effective_grade} • ${formatMm(seg.observed_longitudinal_mm)}${vision ? ` • Vision: ${vision.overall_condition} (${vision.detections_count} defects)` : ""}`}
-                      className={`group relative overflow-hidden rounded-lg border px-2 py-2 text-left transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#F97316] ${st.bg} ${
+                      className={`group relative overflow-hidden rounded-lg border px-2 py-2 text-left transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#0EA5E9] ${st.bg} ${
                         isSelected || isLidarHit
                           ? "ring-2 ring-[#FACC15] ring-offset-2 -translate-y-0.5 shadow-md"
                           : ""

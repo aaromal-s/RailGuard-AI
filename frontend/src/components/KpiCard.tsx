@@ -33,7 +33,7 @@ export function KpiCard({
   compact?: boolean;
 }) {
   const toneStyles: Record<string, { bar: string; iconBox: string; stroke: string }> = {
-    primary: { bar: "bg-[#F97316]", iconBox: "bg-[#F97316]/12 text-[#FACC15]", stroke: "#F97316" },
+    primary: { bar: "bg-[#0284C7]", iconBox: "bg-[#0284C7]/12 text-[#FACC15]", stroke: "#F97316" },
     normal: { bar: "bg-emerald-600", iconBox: "bg-emerald-500/12 text-emerald-400", stroke: "#16a34a" },
     warning: { bar: "bg-amber-500", iconBox: "bg-amber-500/12 text-amber-400", stroke: "#d97706" },
     critical: { bar: "bg-red-600", iconBox: "bg-red-500/12 text-red-400", stroke: "#dc2626" },
@@ -60,7 +60,7 @@ export function KpiCard({
       ? "bg-red-950/50 text-red-400 border-red-500/35"
       : deltaTone === "good"
         ? "bg-emerald-950/45 text-emerald-400 border-emerald-500/35"
-        : "bg-stone-800/80 text-slate-400 border-stone-800";
+        : "bg-slate-800/80 text-slate-400 border-slate-800";
 
   const content = compact ? (
     <div className="liquid-card animate-fade-up flex h-full flex-col justify-between rounded-xl px-3 py-2.5">

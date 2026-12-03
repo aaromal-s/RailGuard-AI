@@ -73,7 +73,7 @@ export function AppRouter() {
             <FilterProvider>
               <Suspense
                 fallback={
-                  <div className="flex min-h-screen items-center justify-center bg-[#0C0A09] p-8">
+                  <div className="flex min-h-screen items-center justify-center bg-[#080D16] p-8">
                     <LoadingState label="Loading RailGuard workspace..." />
                   </div>
                 }

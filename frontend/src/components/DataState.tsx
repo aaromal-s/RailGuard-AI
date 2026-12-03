@@ -26,7 +26,7 @@ export function ErrorState({
         <button
           type="button"
           onClick={onRetry}
-          className="rounded-lg border border-red-500/35 bg-[#181412] px-3 py-1 text-xs font-medium text-red-300 hover:bg-red-950/75"
+          className="rounded-lg border border-red-500/35 bg-[#0F172A] px-3 py-1 text-xs font-medium text-red-300 hover:bg-red-950/75"
         >
           Retry
         </button>

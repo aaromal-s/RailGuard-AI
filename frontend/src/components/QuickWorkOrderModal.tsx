@@ -63,13 +63,13 @@ export function QuickWorkOrderModal({ segment, visionInfo, queryString, onClose 
   });
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0C0A09]/75 p-4 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#080D16]/75 p-4 backdrop-blur-sm">
       <div
         role="dialog"
         aria-label="Quick Work Order Dispatch"
-        className="liquid-glass-dark animate-fade-up w-full max-w-lg rounded-2xl border border-stone-700 p-5 shadow-2xl"
+        className="liquid-glass-dark animate-fade-up w-full max-w-lg rounded-2xl border border-slate-700 p-5 shadow-2xl"
       >
-        <div className="flex items-start justify-between gap-3 border-b border-stone-800 pb-3">
+        <div className="flex items-start justify-between gap-3 border-b border-slate-800 pb-3">
           <div>
             <div className="flex items-center gap-2">
               <Wrench className="h-4 w-4 text-[#F97316]" />
@@ -83,7 +83,7 @@ export function QuickWorkOrderModal({ segment, visionInfo, queryString, onClose 
             type="button"
             onClick={onClose}
             aria-label="Close dispatch modal"
-            className="rounded-lg border border-stone-800 bg-stone-900 p-1.5 text-slate-400 hover:text-[#F8FAFC]"
+            className="rounded-lg border border-slate-800 bg-slate-900 p-1.5 text-slate-400 hover:text-[#F8FAFC]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -102,14 +102,14 @@ export function QuickWorkOrderModal({ segment, visionInfo, queryString, onClose 
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-lg border border-stone-700 bg-stone-900 px-3 py-2 text-xs font-semibold text-slate-200"
+                className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-200"
               >
                 Return to Cockpit
               </button>
               <button
                 type="button"
                 onClick={() => navigate(`/app/maintenance/work-orders/${createdWo.id}${queryString}`)}
-                className="rounded-lg bg-[#F97316] px-3 py-2 text-xs font-semibold text-white hover:bg-[#EA580C]"
+                className="rounded-lg bg-[#0284C7] px-3 py-2 text-xs font-semibold text-white hover:bg-[#0369A1]"
               >
                 Open Work Order #{createdWo.id}
               </button>
@@ -152,8 +152,8 @@ export function QuickWorkOrderModal({ segment, visionInfo, queryString, onClose 
                     }}
                     className={`rounded-lg border px-2.5 py-1 text-[11px] font-medium transition ${
                       preset === p
-                        ? "border-[#F97316] bg-orange-950/45 text-[#FACC15]"
-                        : "border-stone-800 bg-[#14110F] text-slate-300 hover:border-stone-700"
+                        ? "border-[#0EA5E9] bg-sky-950/45 text-[#FACC15]"
+                        : "border-slate-800 bg-[#0F172A] text-slate-300 hover:border-slate-700"
                     }`}
                   >
                     {p}
@@ -169,7 +169,7 @@ export function QuickWorkOrderModal({ segment, visionInfo, queryString, onClose 
                 required
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="w-full rounded-lg border border-stone-700 bg-[#14110F] px-3 py-2 text-xs text-[#F8FAFC] outline-none focus:border-[#F97316]"
+                className="w-full rounded-lg border border-slate-700 bg-[#0F172A] px-3 py-2 text-xs text-[#F8FAFC] outline-none focus:border-[#0EA5E9]"
               />
             </div>
 
@@ -183,10 +183,10 @@ export function QuickWorkOrderModal({ segment, visionInfo, queryString, onClose 
                   type="date"
                   value={dueDate}
                   onChange={(e) => setDueDate(e.target.value)}
-                  className="w-full rounded-lg border border-stone-700 bg-[#14110F] px-3 py-2 text-xs text-[#F8FAFC] outline-none focus:border-[#F97316]"
+                  className="w-full rounded-lg border border-slate-700 bg-[#0F172A] px-3 py-2 text-xs text-[#F8FAFC] outline-none focus:border-[#0EA5E9]"
                 />
               </div>
-              <div className="rounded-lg border border-stone-800 bg-[#14110F] px-3 py-2">
+              <div className="rounded-lg border border-slate-800 bg-[#0F172A] px-3 py-2">
                 <div className="text-[10px] font-semibold uppercase text-slate-400">Composite Risk (CTRI)</div>
                 <div className="mt-0.5 font-mono text-sm font-bold text-[#F97316]">
                   {ctri.score} / 100 ({ctri.tier})
@@ -203,7 +203,7 @@ export function QuickWorkOrderModal({ segment, visionInfo, queryString, onClose 
                 rows={3}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                className="w-full rounded-lg border border-stone-700 bg-[#14110F] px-3 py-2 text-xs text-[#F8FAFC] outline-none focus:border-[#F97316]"
+                className="w-full rounded-lg border border-slate-700 bg-[#0F172A] px-3 py-2 text-xs text-[#F8FAFC] outline-none focus:border-[#0EA5E9]"
               />
             </div>
 
@@ -213,18 +213,18 @@ export function QuickWorkOrderModal({ segment, visionInfo, queryString, onClose 
               </div>
             ) : null}
 
-            <div className="flex justify-end gap-2 border-t border-stone-800 pt-3">
+            <div className="flex justify-end gap-2 border-t border-slate-800 pt-3">
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-lg border border-stone-700 bg-stone-900 px-3 py-2 font-semibold text-slate-300 hover:text-[#F8FAFC]"
+                className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 font-semibold text-slate-300 hover:text-[#F8FAFC]"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={!canPlan || createMutation.isPending}
-                className="rounded-lg bg-[#F97316] px-4 py-2 font-semibold text-white hover:bg-[#EA580C] disabled:cursor-not-allowed disabled:opacity-50"
+                className="rounded-lg bg-[#0284C7] px-4 py-2 font-semibold text-white hover:bg-[#0369A1] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {createMutation.isPending ? "Dispatching..." : "Dispatch Work Order"}
               </button>

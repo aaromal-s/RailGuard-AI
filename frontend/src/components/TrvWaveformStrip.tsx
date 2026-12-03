@@ -70,14 +70,14 @@ export function TrvWaveformStrip({
             Synchronized 4-channel linear track recording trace (0 m → 1200 m) · click any point to inspect
           </p>
         </div>
-        <div className="flex items-center gap-1.5 rounded-lg border border-white/15 bg-[#181412]/5 p-0.5 text-[11px]">
+        <div className="flex items-center gap-1.5 rounded-lg border border-white/15 bg-[#0F172A]/5 p-0.5 text-[11px]">
           {tracks.map((tr) => (
             <button
               key={tr}
               type="button"
               onClick={() => setActiveTrack(tr)}
               className={`rounded-md px-2.5 py-1 font-mono font-semibold transition ${
-                currentTrack === tr ? "bg-[#F97316] text-white" : "text-slate-300 hover:text-white"
+                currentTrack === tr ? "bg-[#0284C7] text-white" : "text-slate-300 hover:text-white"
               }`}
             >
               TRACK {tr}
@@ -88,7 +88,7 @@ export function TrvWaveformStrip({
 
       <div className="space-y-2">
         {CHANNELS.map((ch, idx) => (
-          <div key={ch.key} className="rounded-lg border border-white/10 bg-[#0C0A09]/70 px-3 py-2">
+          <div key={ch.key} className="rounded-lg border border-white/10 bg-[#080D16]/70 px-3 py-2">
             <div className="mb-1 flex items-center justify-between text-[11px]">
               <span className="flex items-center gap-2 font-mono font-semibold" style={{ color: ch.color }}>
                 <span className="h-2 w-2 rounded-full" style={{ backgroundColor: ch.color }} />

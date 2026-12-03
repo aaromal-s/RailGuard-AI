@@ -46,7 +46,7 @@ export function StackedHealthChart({ timeline }: { timeline?: CorridorTimelineRe
       <div className="h-44 w-full">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#292524" vertical={false} />
+            <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" vertical={false} />
             <XAxis dataKey="period" tick={{ fontSize: 10 }} />
             <YAxis unit="%" domain={[0, 100]} tick={{ fontSize: 10 }} />
             <Tooltip formatter={(val: unknown, name: unknown) => [`${val}%`, String(name)]} />

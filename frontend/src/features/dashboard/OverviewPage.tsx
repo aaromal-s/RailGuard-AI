@@ -296,7 +296,7 @@ export function OverviewPage() {
   const priorityAndRecentSection = (
     <div className="grid gap-4 lg:grid-cols-12">
       <section className="liquid-glass animate-fade-up overflow-hidden rounded-2xl lg:col-span-7">
-        <div className="flex items-center justify-between border-b border-stone-800 px-4 py-3">
+        <div className="flex items-center justify-between border-b border-slate-800 px-4 py-3">
           <div>
             <h2 className="text-sm font-bold text-[#F8FAFC]">High-Priority Maintenance Queue</h2>
             <p className="text-xs text-slate-400">Top ranked segments for planner intervention</p>
@@ -307,7 +307,7 @@ export function OverviewPage() {
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-stone-800 bg-[#0C0A09] text-[11px] font-semibold uppercase text-slate-400">
+            <thead className="border-b border-slate-800 bg-[#080D16] text-[11px] font-semibold uppercase text-slate-400">
               <tr>
                 <th className="px-4 py-2">Segment</th>
                 <th className="px-3 py-2">Severity</th>
@@ -316,7 +316,7 @@ export function OverviewPage() {
                 <th className="px-3 py-2">Freshness</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-800/80">
+            <tbody className="divide-y divide-slate-800/80">
               {filteredPriorityRows.slice(0, 6).map((row) => (
                 <tr
                   key={row.segment_id}
@@ -326,7 +326,7 @@ export function OverviewPage() {
                     setSelectedSegId(row.segment_id);
                     setDrawerSegId(row.segment_id);
                   }}
-                  className="cursor-pointer hover:bg-stone-900/70"
+                  className="cursor-pointer hover:bg-slate-900/70"
                 >
                   <td className="px-4 py-2.5 font-mono font-semibold text-[#FACC15]">
                     <Link
@@ -357,7 +357,7 @@ export function OverviewPage() {
       </section>
 
       <section className="liquid-glass animate-fade-up overflow-hidden rounded-2xl lg:col-span-5">
-        <div className="flex items-center justify-between border-b border-stone-800 px-4 py-3">
+        <div className="flex items-center justify-between border-b border-slate-800 px-4 py-3">
           <div>
             <h2 className="text-sm font-bold text-[#F8FAFC]">Recent Inspections</h2>
             <p className="text-xs text-slate-400">Latest recorded segment observations</p>
@@ -368,19 +368,19 @@ export function OverviewPage() {
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-stone-800 bg-[#0C0A09] text-[11px] font-semibold uppercase text-slate-400">
+            <thead className="border-b border-slate-800 bg-[#080D16] text-[11px] font-semibold uppercase text-slate-400">
               <tr>
                 <th className="px-4 py-2">Segment</th>
                 <th className="px-3 py-2">Review</th>
                 <th className="px-3 py-2">Observed (UTC)</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-800/80">
+            <tbody className="divide-y divide-slate-800/80">
               {[...data.priority_segments]
                 .sort((a, b) => (b.observed_at || "").localeCompare(a.observed_at || ""))
                 .slice(0, 6)
                 .map((row) => (
-                  <tr key={row.segment_id} className="hover:bg-stone-900/70">
+                  <tr key={row.segment_id} className="hover:bg-slate-900/70">
                     <td className="px-4 py-2.5 font-mono font-semibold text-slate-200">
                       <Link to={`/app/segments/${row.segment_id}${qs}`} className="hover:text-[#FACC15] hover:underline">
                         {row.segment_code}
@@ -402,12 +402,12 @@ export function OverviewPage() {
   );
 
   return (
-    <div className={focusMode ? "fixed inset-0 z-40 space-y-4 overflow-y-auto bg-[#0C0A09] p-4 lg:p-6" : "space-y-4"}>
+    <div className={focusMode ? "fixed inset-0 z-40 space-y-4 overflow-y-auto bg-[#080D16] p-4 lg:p-6" : "space-y-4"}>
       <div className="liquid-glass animate-fade-up flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3">
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-lg font-bold tracking-tight text-[#F8FAFC]">Corridor Operations Overview</h1>
-            <span className="rounded-full border border-orange-500/40 bg-orange-950/45 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#FACC15]">
+            <span className="rounded-full border border-orange-500/40 bg-sky-950/45 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#FACC15]">
               CONTROL ROOM
             </span>
           </div>
@@ -415,7 +415,7 @@ export function OverviewPage() {
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {/* Sub-view navigation tabs */}
-          <div className="inline-flex rounded-lg border border-stone-800 bg-stone-900/80 p-0.5 text-xs">
+          <div className="inline-flex rounded-lg border border-slate-800 bg-slate-900/80 p-0.5 text-xs">
             {[
               { id: "operations" as const, label: "Live Operations" },
               { id: "trends" as const, label: "Health & Trends" },
@@ -426,7 +426,7 @@ export function OverviewPage() {
                 type="button"
                 onClick={() => setOverviewTab(t.id)}
                 className={`rounded-md px-2.5 py-1.5 font-semibold transition ${
-                  overviewTab === t.id ? "bg-[#F97316] text-white" : "text-slate-400 hover:text-[#F8FAFC]"
+                  overviewTab === t.id ? "bg-[#0284C7] text-white" : "text-slate-400 hover:text-[#F8FAFC]"
                 }`}
               >
                 {t.label}
@@ -435,12 +435,12 @@ export function OverviewPage() {
           </div>
 
           {overviewTab === "operations" ? (
-            <div className="inline-flex rounded-lg border border-stone-800 bg-stone-900/80 p-0.5 text-xs">
+            <div className="inline-flex rounded-lg border border-slate-800 bg-slate-900/80 p-0.5 text-xs">
               <button
                 type="button"
                 onClick={() => setTelemetryMode("tolerance")}
                 className={`rounded-md px-2.5 py-1.5 font-semibold transition ${
-                  telemetryMode === "tolerance" ? "bg-[#F97316] text-white" : "text-slate-400 hover:text-[#F8FAFC]"
+                  telemetryMode === "tolerance" ? "bg-[#0284C7] text-white" : "text-slate-400 hover:text-[#F8FAFC]"
                 }`}
               >
                 Tolerance Bands
@@ -449,7 +449,7 @@ export function OverviewPage() {
                 type="button"
                 onClick={() => setTelemetryMode("waveform")}
                 className={`rounded-md px-2.5 py-1.5 font-semibold transition ${
-                  telemetryMode === "waveform" ? "bg-[#F97316] text-white" : "text-slate-400 hover:text-[#F8FAFC]"
+                  telemetryMode === "waveform" ? "bg-[#0284C7] text-white" : "text-slate-400 hover:text-[#F8FAFC]"
                 }`}
               >
                 TRV 4-Channel Trace
@@ -460,7 +460,7 @@ export function OverviewPage() {
           <button
             type="button"
             onClick={() => setFocusMode((f) => !f)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-stone-700 bg-stone-900/80 px-2.5 py-1.5 text-xs font-semibold text-slate-200 hover:bg-stone-800"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900/80 px-2.5 py-1.5 text-xs font-semibold text-slate-200 hover:bg-slate-800"
             title="Toggle Fullscreen Control Room Mode"
           >
             {focusMode ? <Minimize2 className="h-3.5 w-3.5 text-[#FACC15]" /> : <Maximize2 className="h-3.5 w-3.5 text-[#FACC15]" />}
@@ -470,7 +470,7 @@ export function OverviewPage() {
           <button
             type="button"
             onClick={() => setShowBriefModal(true)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-stone-700 bg-stone-900/80 px-2.5 py-1.5 text-xs font-semibold text-[#FACC15] hover:bg-stone-800"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900/80 px-2.5 py-1.5 text-xs font-semibold text-[#FACC15] hover:bg-slate-800"
           >
             <Printer className="h-3.5 w-3.5" />
             <span>Shift Brief / PDF</span>
@@ -479,7 +479,7 @@ export function OverviewPage() {
           <button
             type="button"
             onClick={handleGenerateReport}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#F97316] px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-[#EA580C]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#0284C7] px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-[#0369A1]"
           >
             <Download className="h-3.5 w-3.5" />
             <span>Generate Report</span>
@@ -517,7 +517,7 @@ export function OverviewPage() {
             <button
               type="button"
               onClick={() => setGradeFilter(null)}
-              className="inline-flex items-center gap-1 rounded-full border border-stone-800 bg-[#181412] px-2.5 py-0.5 font-semibold text-slate-300 hover:bg-stone-900/70"
+              className="inline-flex items-center gap-1 rounded-full border border-slate-800 bg-[#0F172A] px-2.5 py-0.5 font-semibold text-slate-300 hover:bg-slate-900/70"
             >
               <span>Filter: {gradeFilter.join(", ")}</span>
               <X className="h-3 w-3" />
@@ -649,7 +649,7 @@ export function OverviewPage() {
                 <button
                   type="button"
                   onClick={() => navigate(`/app/segments/${selectedSegId}${qs}`)}
-                  className="rounded-lg bg-[#F97316] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#EA580C]"
+                  className="rounded-lg bg-[#0284C7] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0369A1]"
                 >
                   Open Selected Segment
                 </button>
@@ -700,12 +700,12 @@ export function OverviewPage() {
                 }
                 actions={
                   <div className="flex flex-wrap items-center gap-2">
-                    <div className="inline-flex rounded-md border border-stone-800 bg-[#181412] p-0.5 text-[10px]">
+                    <div className="inline-flex rounded-md border border-slate-800 bg-[#0F172A] p-0.5 text-[10px]">
                       <button
                         type="button"
                         onClick={() => setTrendMode("stacked")}
                         className={`rounded px-2 py-0.5 font-semibold ${
-                          trendMode === "stacked" ? "bg-[#F97316] text-white" : "text-slate-400"
+                          trendMode === "stacked" ? "bg-[#0284C7] text-white" : "text-slate-400"
                         }`}
                       >
                         Health %
@@ -714,7 +714,7 @@ export function OverviewPage() {
                         type="button"
                         onClick={() => setTrendMode("line")}
                         className={`rounded px-2 py-0.5 font-semibold ${
-                          trendMode === "line" ? "bg-[#F97316] text-white" : "text-slate-400"
+                          trendMode === "line" ? "bg-[#0284C7] text-white" : "text-slate-400"
                         }`}
                       >
                         Median mm
@@ -726,7 +726,7 @@ export function OverviewPage() {
                           type="checkbox"
                           checked={showArimaForecast}
                           onChange={(e) => setShowArimaForecast(e.target.checked)}
-                          className="rounded border-stone-700 text-[#FACC15]"
+                          className="rounded border-slate-700 text-[#FACC15]"
                         />
                         <span>ARIMA</span>
                       </label>
@@ -743,7 +743,7 @@ export function OverviewPage() {
                   <div className="h-48 w-full">
                     <ResponsiveContainer width="100%" height="100%">
                       <LineChart data={trendData}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#292524" />
+                        <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
                         <XAxis dataKey="period" tick={{ fontSize: 10 }} />
                         <YAxis unit=" mm" domain={[0, "auto"]} tick={{ fontSize: 10 }} />
                         <Tooltip />
@@ -845,8 +845,8 @@ export function OverviewPage() {
                         onClick={() => toggleGradeFilter([key])}
                         className={`flex w-full items-center justify-between rounded-lg px-3 py-1.5 text-left transition ${
                           isSelected
-                            ? "border border-[#F97316] bg-orange-950/45 ring-1 ring-[#F97316]/30"
-                            : "bg-[#0C0A09] hover:bg-stone-700/70"
+                            ? "border border-[#0EA5E9] bg-sky-950/45 ring-1 ring-[#F97316]/30"
+                            : "bg-[#080D16] hover:bg-slate-700/70"
                         }`}
                       >
                         <span className="flex items-center gap-2 font-medium text-slate-300">
@@ -876,7 +876,7 @@ export function OverviewPage() {
                       else if (lbl.startsWith("Low")) toggleGradeFilter(["Low"]);
                     }}
                   >
-                    <CartesianGrid strokeDasharray="3 3" stroke="#292524" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
                     <XAxis dataKey="category" tick={{ fontSize: 10 }} />
                     <YAxis allowDecimals={false} tick={{ fontSize: 10 }} />
                     <Tooltip />
@@ -909,7 +909,7 @@ export function OverviewPage() {
                 <div className="h-52 w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={maintenanceStatusData}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#292524" />
+                      <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
                       <XAxis dataKey="status" tick={{ fontSize: 11 }} />
                       <YAxis allowDecimals={false} tick={{ fontSize: 10 }} />
                       <Tooltip />

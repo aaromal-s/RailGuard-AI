@@ -183,7 +183,7 @@ export function ModelsPage() {
         <div className="no-print flex flex-wrap items-center gap-2">
           <Link
             to={`/app/analytics/trends${qs}`}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-stone-700 bg-[#181412] px-3 py-1.5 text-xs font-semibold text-slate-300 hover:bg-stone-900/70"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-[#0F172A] px-3 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-900/70"
           >
             <TrendingUp className="h-3.5 w-3.5 text-[#FACC15]" />
             <span>Corridor Trends</span>
@@ -191,7 +191,7 @@ export function ModelsPage() {
           <button
             type="button"
             onClick={handleCsvExport}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-stone-700 bg-[#181412] px-3 py-1.5 text-xs font-semibold text-slate-300 hover:bg-stone-900/70"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-[#0F172A] px-3 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-900/70"
           >
             <Download className="h-3.5 w-3.5 text-[#FACC15]" />
             <span>Export CSV</span>
@@ -199,7 +199,7 @@ export function ModelsPage() {
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#F97316] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#EA580C]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#0284C7] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0369A1]"
           >
             <Printer className="h-3.5 w-3.5" />
             <span>Export PDF</span>
@@ -247,14 +247,14 @@ export function ModelsPage() {
 
       {/* Classification Comparison Table */}
       <div className="overflow-hidden liquid-glass animate-fade-up rounded-2xl">
-        <div className="border-b border-stone-800 px-4 py-3">
+        <div className="border-b border-slate-800 px-4 py-3">
           <h2 className="text-sm font-bold text-[#F8FAFC]">
             Syllabus Units II &amp; III — Severity Classification Comparison (Test Support: {cls.test_support_total})
           </h2>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-stone-800 bg-[#0C0A09] text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            <thead className="border-b border-slate-800 bg-[#080D16] text-[11px] font-semibold uppercase tracking-wider text-slate-400">
               <tr>
                 <th className="px-4 py-2.5">Candidate Model</th>
                 <th className="px-3 py-2.5 text-right">Val Macro F1</th>
@@ -265,7 +265,7 @@ export function ModelsPage() {
                 <th className="px-3 py-2.5 text-right">OvR ROC-AUC</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-800/80 tabular-nums">
+            <tbody className="divide-y divide-slate-800/80 tabular-nums">
               {Object.entries(cls.models).map(([name, stats]) => {
                 const isSelected = name === cls.selected_model;
                 return (
@@ -273,7 +273,7 @@ export function ModelsPage() {
                     <td className="px-4 py-2.5">
                       {name}{" "}
                       {isSelected ? (
-                        <span className="ml-1 rounded-full bg-[#F97316] px-2 py-0.5 text-[10px] text-white">
+                        <span className="ml-1 rounded-full bg-[#0284C7] px-2 py-0.5 text-[10px] text-white">
                           Selected
                         </span>
                       ) : null}
@@ -318,10 +318,10 @@ export function ModelsPage() {
                     {row.map((cell, cIdx) => {
                       const bgCls =
                         rIdx === cIdx
-                          ? "bg-[#F97316] text-white font-bold"
+                          ? "bg-[#0284C7] text-white font-bold"
                           : cell > 0
                           ? "bg-amber-950/60 text-amber-300 font-semibold"
-                          : "bg-stone-900/70 text-slate-400";
+                          : "bg-slate-900/70 text-slate-400";
                       return (
                         <td key={cIdx} className={`rounded-md p-2.5 ${bgCls}`}>
                           {cell}
@@ -346,7 +346,7 @@ export function ModelsPage() {
                 layout="vertical"
                 margin={{ top: 5, right: 20, left: 40, bottom: 5 }}
               >
-                <CartesianGrid strokeDasharray="3 3" stroke="#292524" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
                 <XAxis type="number" tick={{ fontSize: 11 }} />
                 <YAxis type="category" dataKey="label" width={180} tick={{ fontSize: 10 }} />
                 <Tooltip formatter={(val: unknown) => [Number(val).toFixed(4), "Macro F1 Drop"]} />
@@ -365,7 +365,7 @@ export function ModelsPage() {
           <div className="mt-3 h-52 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={zoneComparison}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#292524" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
                 <XAxis dataKey="zone" tick={{ fontSize: 11 }} />
                 <YAxis tick={{ fontSize: 11 }} />
                 <Tooltip />
@@ -382,7 +382,7 @@ export function ModelsPage() {
           </h2>
           {reg.models ? (
             <table className="mt-3 w-full text-left">
-              <thead className="border-b border-stone-800 text-[11px] uppercase text-slate-400">
+              <thead className="border-b border-slate-800 text-[11px] uppercase text-slate-400">
                 <tr>
                   <th className="py-2">Model</th>
                   <th className="py-2 text-right">Val MAE (mm)</th>
@@ -390,7 +390,7 @@ export function ModelsPage() {
                   <th className="py-2 text-right">Test RMSE (mm)</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-stone-800/80 tabular-nums">
+              <tbody className="divide-y divide-slate-800/80 tabular-nums">
                 {Object.entries(reg.models).map(([name, st]) => (
                   <tr key={name} className={name === reg.selected_model ? "bg-sky-950/50 font-semibold" : ""}>
                     <td className="py-2">{name}</td>
@@ -404,7 +404,7 @@ export function ModelsPage() {
           ) : null}
 
           {qr && qr.policy_capture_rate !== undefined ? (
-            <div className="mt-4 rounded-lg border border-stone-800 bg-[#0C0A09] p-3">
+            <div className="mt-4 rounded-lg border border-slate-800 bg-[#080D16] p-3">
               <div className="font-semibold text-slate-200">Priority Queue Replay (K={qr.capacity_k})</div>
               <div className="mt-1 flex items-center justify-between text-[11px] text-slate-400">
                 <span>Policy capture: {(qr.policy_capture_rate * 100).toFixed(1)}%</span>
@@ -423,7 +423,7 @@ export function ModelsPage() {
             <div className="mt-2 h-52 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={cls.learning_curve}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#292524" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
                   <XAxis dataKey="train_rows" tick={{ fontSize: 10 }} />
                   <YAxis domain={[0.4, 1.02]} tick={{ fontSize: 10 }} />
                   <Tooltip />
@@ -439,7 +439,7 @@ export function ModelsPage() {
             <div className="mt-2 h-52 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={cls.validation_curve}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#292524" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
                   <XAxis dataKey="param_value" tick={{ fontSize: 10 }} />
                   <YAxis domain={[0.4, 1.02]} tick={{ fontSize: 10 }} />
                   <Tooltip />
@@ -462,12 +462,12 @@ export function ModelsPage() {
             { file: "eda_repeat_intervals.png", title: "Repeat-Visit Intervals" },
             { file: "eda_feature_correlations.png", title: "Feature Correlations" },
           ].map((plot) => (
-            <div key={plot.file} className="overflow-hidden rounded-lg border border-stone-800 bg-[#0C0A09] p-2">
+            <div key={plot.file} className="overflow-hidden rounded-lg border border-slate-800 bg-[#080D16] p-2">
               <div className="mb-1 text-xs font-semibold text-slate-300">{plot.title}</div>
               <img
                 src={`/api/v1/models/active/eda/${plot.file}`}
                 alt={plot.title}
-                className="w-full rounded bg-[#181412] object-contain"
+                className="w-full rounded bg-[#0F172A] object-contain"
               />
             </div>
           ))}
@@ -477,7 +477,7 @@ export function ModelsPage() {
       {/* Provided Multi-Class Railway Defect Vision Dataset Analysis */}
       {visionQuery.data?.dataset_report?.available ? (
         <div className="space-y-4 liquid-glass animate-fade-up rounded-2xl p-5 shadow-sm">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-800/80 pb-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-3">
             <div>
               <h2 className="text-sm font-bold text-[#F8FAFC]">
                 Provided Multi-Class Railway Track Defect Vision Dataset &amp; Evaluation
@@ -494,13 +494,13 @@ export function ModelsPage() {
           </div>
 
           <div className="grid gap-3 sm:grid-cols-4 text-xs">
-            <div className="rounded-lg border border-stone-800 bg-[#0C0A09] p-3">
+            <div className="rounded-lg border border-slate-800 bg-[#080D16] p-3">
               <div className="text-slate-400">Total Images / Boxes</div>
               <div className="mt-1 text-lg font-bold tabular-nums text-[#F8FAFC]">
                 {visionQuery.data.dataset_report.total_images} / {visionQuery.data.dataset_report.total_boxes}
               </div>
             </div>
-            <div className="rounded-lg border border-stone-800 bg-[#0C0A09] p-3">
+            <div className="rounded-lg border border-slate-800 bg-[#080D16] p-3">
               <div className="text-slate-400">Held-Out Test Accuracy</div>
               <div className="mt-1 text-lg font-bold tabular-nums text-[#FACC15]">
                 {visionQuery.data.test_accuracy !== undefined
@@ -508,13 +508,13 @@ export function ModelsPage() {
                   : "—"}
               </div>
             </div>
-            <div className="rounded-lg border border-stone-800 bg-[#0C0A09] p-3">
+            <div className="rounded-lg border border-slate-800 bg-[#080D16] p-3">
               <div className="text-slate-400">Test Macro-F1</div>
               <div className="mt-1 text-lg font-bold tabular-nums text-[#F8FAFC]">
                 {visionQuery.data.test_macro_f1?.toFixed(4) ?? "—"}
               </div>
             </div>
-            <div className="rounded-lg border border-stone-800 bg-[#0C0A09] p-3">
+            <div className="rounded-lg border border-slate-800 bg-[#080D16] p-3">
               <div className="text-slate-400">Critical-Severity Recall</div>
               <div className="mt-1 text-lg font-bold tabular-nums text-red-400">
                 {visionQuery.data.critical_severity_recall !== undefined
@@ -532,7 +532,7 @@ export function ModelsPage() {
                   layout="vertical"
                   margin={{ top: 5, right: 20, left: 40, bottom: 5 }}
                 >
-                  <CartesianGrid strokeDasharray="3 3" stroke="#292524" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
                   <XAxis type="number" tick={{ fontSize: 10 }} />
                   <YAxis type="category" dataKey="name" width={200} tick={{ fontSize: 10 }} />
                   <Tooltip />

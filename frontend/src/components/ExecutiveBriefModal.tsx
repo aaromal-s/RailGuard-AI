@@ -39,13 +39,13 @@ export function ExecutiveBriefModal({
   const openWos = workOrders.filter((w) => w.status !== "Closed");
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#0C0A09]/80 p-4 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#080D16]/80 p-4 backdrop-blur-sm">
       <div
         role="dialog"
         aria-label="Corridor Shift Handover PDF Brief"
-        className="print-sheet liquid-glass-dark animate-fade-up w-full max-w-3xl rounded-2xl border border-stone-700 p-6 shadow-2xl"
+        className="print-sheet liquid-glass-dark animate-fade-up w-full max-w-3xl rounded-2xl border border-slate-700 p-6 shadow-2xl"
       >
-        <div className="no-print mb-4 flex items-center justify-between border-b border-stone-800 pb-3">
+        <div className="no-print mb-4 flex items-center justify-between border-b border-slate-800 pb-3">
           <div>
             <h2 className="text-base font-bold text-[#F8FAFC]">Executive Shift Handover Brief</h2>
             <p className="text-xs text-slate-400">Print-ready engineering summary (Save as PDF via browser dialog)</p>
@@ -54,7 +54,7 @@ export function ExecutiveBriefModal({
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#F97316] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#EA580C]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#0284C7] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0369A1]"
             >
               <Printer className="h-3.5 w-3.5" />
               <span>Print / Save PDF</span>
@@ -63,7 +63,7 @@ export function ExecutiveBriefModal({
               type="button"
               onClick={onClose}
               aria-label="Close brief modal"
-              className="rounded-lg border border-stone-700 bg-stone-900 p-1.5 text-slate-300 hover:text-[#F8FAFC]"
+              className="rounded-lg border border-slate-700 bg-slate-900 p-1.5 text-slate-300 hover:text-[#F8FAFC]"
             >
               <X className="h-4 w-4" />
             </button>
@@ -72,7 +72,7 @@ export function ExecutiveBriefModal({
 
         {/* Report Body */}
         <div className="space-y-5 text-xs">
-          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-stone-800 pb-3">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-800 pb-3">
             <div>
               <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#FACC15]">
                 RailGuard AI · EN 13848 Track Integrity Report
@@ -85,21 +85,21 @@ export function ExecutiveBriefModal({
           </div>
 
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <div className="rounded-xl border border-stone-800 bg-[#14110F] p-3">
+            <div className="rounded-xl border border-slate-800 bg-[#0F172A] p-3">
               <div className="text-[10px] uppercase text-slate-400">Corridor TQI</div>
               <div className="mt-1 text-2xl font-bold text-[#FACC15]">{corridorTqi} / 10</div>
             </div>
-            <div className="rounded-xl border border-stone-800 bg-[#14110F] p-3">
+            <div className="rounded-xl border border-slate-800 bg-[#0F172A] p-3">
               <div className="text-[10px] uppercase text-slate-400">Avg Composite Risk</div>
               <div className="mt-1 text-2xl font-bold text-[#F97316]">{avgCtri} / 100</div>
             </div>
-            <div className="rounded-xl border border-stone-800 bg-[#14110F] p-3">
+            <div className="rounded-xl border border-slate-800 bg-[#0F172A] p-3">
               <div className="text-[10px] uppercase text-slate-400">High Severity / TSR</div>
               <div className="mt-1 text-2xl font-bold text-red-400">
                 {highCount} / {tsrAlerts.length}
               </div>
             </div>
-            <div className="rounded-xl border border-stone-800 bg-[#14110F] p-3">
+            <div className="rounded-xl border border-slate-800 bg-[#0F172A] p-3">
               <div className="text-[10px] uppercase text-slate-400">Open Work Orders</div>
               <div className="mt-1 text-2xl font-bold text-[#F8FAFC]">{openWos.length}</div>
             </div>
@@ -110,7 +110,7 @@ export function ExecutiveBriefModal({
               Priority P1 Segments & Temporary Speed Advisories
             </h4>
             <table className="w-full border-collapse text-left text-[11px]">
-              <thead className="border-b border-stone-800 text-slate-400">
+              <thead className="border-b border-slate-800 text-slate-400">
                 <tr>
                   <th className="py-1.5 pr-2">Segment</th>
                   <th className="py-1.5 pr-2">Chainage</th>
@@ -120,7 +120,7 @@ export function ExecutiveBriefModal({
                   <th className="py-1.5">Last Observed</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-stone-800/70">
+              <tbody className="divide-y divide-slate-800/70">
                 {prioritySegments.slice(0, 6).map((row) => {
                   const fullSeg = segments.find((s) => s.id === row.segment_id);
                   const tsr = fullSeg ? computeTsrAdvisory(fullSeg) : null;
