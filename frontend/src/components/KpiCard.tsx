@@ -16,6 +16,7 @@ export function KpiCard({
   linkLabel,
   decimals = 0,
   suffix = "",
+  compact = false,
 }: {
   label: string;
   value: string | number;
@@ -29,6 +30,7 @@ export function KpiCard({
   linkLabel?: string;
   decimals?: number;
   suffix?: string;
+  compact?: boolean;
 }) {
   const toneStyles: Record<string, { bar: string; iconBox: string; stroke: string }> = {
     primary: { bar: "bg-[#0D9488]", iconBox: "bg-[#0D9488]/12 text-[#14B8A6]", stroke: "#0D9488" },
@@ -60,7 +62,41 @@ export function KpiCard({
         ? "bg-emerald-950/45 text-emerald-400 border-emerald-500/35"
         : "bg-slate-800/80 text-slate-400 border-slate-800";
 
-  const content = (
+  const content = compact ? (
+    <div className="liquid-card animate-fade-up flex h-full flex-col justify-between rounded-xl px-3 py-2.5">
+      <div className={`absolute inset-x-0 top-0 h-0.5 ${st.bar}`} />
+      <div className="flex items-center justify-between gap-1.5">
+        <span className="truncate text-[11px] font-medium text-slate-400">{label}</span>
+        <span className={`rounded-lg p-1 ${st.iconBox}`}>
+          <Icon className="h-3.5 w-3.5" />
+        </span>
+      </div>
+      <div className="mt-1 flex items-end justify-between gap-2">
+        <div className="flex items-baseline gap-1.5">
+          <span className="text-lg font-bold tabular-nums text-slate-100">
+            {typeof value === "number" ? (
+              <AnimatedCounter value={value} decimals={decimals} suffix={suffix} />
+            ) : (
+              value
+            )}
+          </span>
+          {sublabel ? <span className="text-[10px] text-slate-400 tabular-nums">{sublabel}</span> : null}
+        </div>
+        {sparkPoints ? (
+          <svg width="52" height="16" viewBox="0 0 68 22" className="shrink-0 overflow-visible" aria-hidden="true">
+            <polyline
+              fill="none"
+              stroke={st.stroke}
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              points={sparkPoints}
+            />
+          </svg>
+        ) : null}
+      </div>
+    </div>
+  ) : (
     <div className="liquid-card animate-fade-up flex h-full flex-col justify-between rounded-2xl p-4">
       <div className={`absolute inset-x-0 top-0 h-1 ${st.bar}`} />
       <div>

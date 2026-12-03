@@ -37,6 +37,15 @@ test.describe("RailGuard AI end-to-end verification", () => {
       await page.screenshot({ path: path.join(SCREENSHOT_DIR, "07_railguard_trv_waveform.png"), fullPage: true });
     }
     await page.getByRole("button", { name: /Tolerance Bands/i }).click();
+    await page.getByRole("button", { name: /Health & Trends/i }).click();
+    await expect(page.getByRole("heading", { name: /Fleet Health Evolution/i })).toBeVisible();
+    await page.getByRole("button", { name: /Dispatch & Sensors/i }).click();
+    await expect(page.getByRole("heading", { name: /Maintenance Gang & Repair Dispatch Schedule/i })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /TRV Sensor Telemetry & Model Pipeline Matrix/i })).toBeVisible();
+    if (SCREENSHOT_DIR) {
+      await page.screenshot({ path: path.join(SCREENSHOT_DIR, "08_railguard_dispatch_sensors.png"), fullPage: true });
+    }
+    await page.getByRole("button", { name: /Live Operations/i }).click();
     await page.keyboard.press("Control+k");
     await expect(page.getByText(/Quick Commands/i)).toBeVisible();
     await page.keyboard.press("Escape");

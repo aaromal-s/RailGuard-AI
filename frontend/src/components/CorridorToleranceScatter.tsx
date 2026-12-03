@@ -28,11 +28,15 @@ const CHANNEL_META: Record<
 export function CorridorToleranceScatter({
   segments,
   selectedSegmentId,
+  hoveredSegmentId,
   onSelectSegment,
+  onHoverSegment,
 }: {
   segments: SegmentSummary[];
   selectedSegmentId?: number | null;
+  hoveredSegmentId?: number | null;
   onSelectSegment: (segmentId: number) => void;
+  onHoverSegment?: (segmentId: number | null) => void;
 }) {
   const [channel, setChannel] = useState<ChannelKey>("longitudinal");
   const meta = CHANNEL_META[channel];
@@ -217,12 +221,16 @@ export function CorridorToleranceScatter({
                 name={meta.label}
                 data={points}
                 className="cursor-pointer"
+                onMouseEnter={(node: { id?: number }) => {
+                  if (node?.id) onHoverSegment?.(node.id);
+                }}
+                onMouseLeave={() => onHoverSegment?.(null)}
                 onClick={(node: { id?: number }) => {
                   if (node?.id) onSelectSegment(node.id);
                 }}
               >
                 {points.map((p) => {
-                  const isSel = p.id === selectedSegmentId;
+                  const isSel = p.id === selectedSegmentId || p.id === hoveredSegmentId;
                   const fill =
                     p.value >= meta.critLow
                       ? "#f87171"
@@ -234,7 +242,7 @@ export function CorridorToleranceScatter({
                       key={p.id}
                       fill={fill}
                       stroke={isSel ? "#14B8A6" : "#0f172a"}
-                      strokeWidth={isSel ? 3 : 1.2}
+                      strokeWidth={isSel ? 3.5 : 1.2}
                     />
                   );
                 })}

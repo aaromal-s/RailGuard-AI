@@ -31,9 +31,11 @@ const CHANNELS = [
 export function TrvWaveformStrip({
   segments,
   onSelectSegment,
+  onHoverSegment,
 }: {
   segments: SegmentSummary[];
   onSelectSegment: (segmentId: number) => void;
+  onHoverSegment?: (segmentId: number | null) => void;
 }) {
   const tracks = useMemo(
     () => Array.from(new Set(segments.map((s) => s.track_code))).sort(),
@@ -99,6 +101,11 @@ export function TrvWaveformStrip({
                 <LineChart
                   data={traceData}
                   syncId="trv-waveform"
+                  onMouseMove={(state: { activePayload?: Array<{ payload: TracePoint }> }) => {
+                    const segId = state?.activePayload?.[0]?.payload?.segmentId;
+                    if (segId) onHoverSegment?.(segId);
+                  }}
+                  onMouseLeave={() => onHoverSegment?.(null)}
                   onClick={(state: { activePayload?: Array<{ payload: TracePoint }> }) => {
                     const segId = state?.activePayload?.[0]?.payload?.segmentId;
                     if (segId) onSelectSegment(segId);

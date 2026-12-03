@@ -28,12 +28,16 @@ export function SpatialCorridorPanel({
   segments,
   visionBySegment,
   selectedSegmentId,
+  hoveredSegmentId,
   onSelectSegment,
+  onHoverSegment,
 }: {
   segments: SegmentSummary[];
   visionBySegment: Record<string, RecentVisionSummary>;
   selectedSegmentId?: number | null;
+  hoveredSegmentId?: number | null;
   onSelectSegment: (segmentId: number) => void;
+  onHoverSegment?: (segmentId: number | null) => void;
 }) {
   const [feedFilter, setFeedFilter] = useState<FeedFilter>("all");
   const [mapZoom, setMapZoom] = useState<1 | 1.35>(1);
@@ -184,23 +188,37 @@ export function SpatialCorridorPanel({
               const grade = seg.latest.effective_grade || "Normal";
               const color = GRADE_STROKE[grade] || GRADE_STROKE.Normal;
               const isSel = seg.id === selectedSegmentId;
+              const isHov = seg.id === hoveredSegmentId;
               const cx = (x1 + x2) / 2;
               const cy = (y1 + y2) / 2;
               const hasVision = Boolean(visionBySegment[seg.segment_code]);
               return (
-                <g key={seg.id} className="cursor-pointer" onClick={() => onSelectSegment(seg.id)}>
+                <g
+                  key={seg.id}
+                  className="cursor-pointer"
+                  onMouseEnter={() => onHoverSegment?.(seg.id)}
+                  onMouseLeave={() => onHoverSegment?.(null)}
+                  onClick={() => onSelectSegment(seg.id)}
+                >
                   <line
                     x1={x1}
                     y1={y1}
                     x2={x2}
                     y2={y2}
                     stroke={color}
-                    strokeWidth={isSel ? 9 : 5.5}
+                    strokeWidth={isSel || isHov ? 9.5 : 5.5}
                     strokeLinecap="round"
-                    strokeOpacity={0.85}
+                    strokeOpacity={isSel || isHov ? 1 : 0.85}
                   />
-                  {isSel ? (
-                    <circle cx={cx} cy={cy} r={11} fill="none" stroke="#0D9488" strokeWidth={2.5} />
+                  {isSel || isHov ? (
+                    <circle
+                      cx={cx}
+                      cy={cy}
+                      r={11.5}
+                      fill="none"
+                      stroke="#14B8A6"
+                      strokeWidth={2.5}
+                    />
                   ) : null}
                   <circle
                     cx={cx}
@@ -217,14 +235,40 @@ export function SpatialCorridorPanel({
               );
             })}
 
-            {/* Corridor boundary labels */}
-            <text x="38" y="236" fontSize="10" fill="#64748b" fontFamily="monospace">
-              PK 0+000 m
+            {/* Track direction & intermediate kilometre post markers */}
+            <text x="42" y="22" fontSize="10" fill="#14B8A6" fontFamily="monospace" fontWeight="bold">
+              TRACK UP ▸
             </text>
-            <text x="535" y="236" fontSize="10" fill="#64748b" fontFamily="monospace">
-              PK 1+200 m
+            <text x="42" y="214" fontSize="10" fill="#94a3b8" fontFamily="monospace" fontWeight="bold">
+              ◂ TRACK DOWN
+            </text>
+            <text x="38" y="236" fontSize="10" fill="#64748b" fontFamily="monospace">
+              PK 0+000
+            </text>
+            <text x="218" y="236" fontSize="10" fill="#64748b" fontFamily="monospace">
+              PK 0+400
+            </text>
+            <text x="398" y="236" fontSize="10" fill="#64748b" fontFamily="monospace">
+              PK 0+800
+            </text>
+            <text x="548" y="236" fontSize="10" fill="#64748b" fontFamily="monospace">
+              PK 1+200
             </text>
           </svg>
+
+          {(() => {
+            const hovSeg = segments.find((s) => s.id === (hoveredSegmentId ?? selectedSegmentId));
+            if (!hovSeg) return null;
+            return (
+              <div className="liquid-glass-dark animate-fade-up pointer-events-none absolute right-3 top-2.5 flex items-center gap-2.5 rounded-xl px-3 py-1.5 text-[11px] text-slate-100 shadow-xl">
+                <span className="font-mono font-bold text-[#14B8A6]">{hovSeg.segment_code}</span>
+                <span className="tabular-nums text-slate-300">
+                  {formatMm(hovSeg.latest.observed_longitudinal_mm)}
+                </span>
+                <SeverityBadge grade={hovSeg.latest.effective_grade} />
+              </div>
+            );
+          })()}
 
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 bg-slate-900/80 px-3 py-2 text-[11px] text-slate-400">
             <div className="flex flex-wrap items-center gap-3">
@@ -291,11 +335,13 @@ export function SpatialCorridorPanel({
             visibleViolations.map((v) => {
               const Icon =
                 v.category === "vision" ? Camera : v.category === "stale" ? Clock : AlertOctagon;
-              const isSel = v.segmentId === selectedSegmentId;
+              const isSel = v.segmentId === selectedSegmentId || v.segmentId === hoveredSegmentId;
               return (
                 <button
                   key={v.id}
                   type="button"
+                  onMouseEnter={() => onHoverSegment?.(v.segmentId)}
+                  onMouseLeave={() => onHoverSegment?.(null)}
                   onClick={() => onSelectSegment(v.segmentId)}
                   className={`flex w-full items-start justify-between gap-2 rounded-xl border px-3 py-2 text-left text-xs transition ${
                     isSel

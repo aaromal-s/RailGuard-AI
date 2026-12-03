@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import {
@@ -9,6 +9,8 @@ import {
   Download,
   HelpCircle,
   Layers,
+  Maximize2,
+  Minimize2,
   X,
 } from "lucide-react";
 import {
@@ -43,7 +45,9 @@ import { ChartCard } from "../../components/ChartCard";
 import { ErrorState, LoadingState } from "../../components/DataState";
 import { KpiCard } from "../../components/KpiCard";
 import { CorridorToleranceScatter } from "../../components/CorridorToleranceScatter";
+import { RepairDispatchTimeline } from "../../components/RepairDispatchTimeline";
 import { SegmentInspectorDrawer } from "../../components/SegmentInspectorDrawer";
+import { SensorHealthMatrix } from "../../components/SensorHealthMatrix";
 import { SeverityBadge } from "../../components/SeverityBadge";
 import { SpatialCorridorPanel } from "../../components/SpatialCorridorPanel";
 import { StackedHealthChart } from "../../components/StackedHealthChart";
@@ -72,11 +76,23 @@ export function OverviewPage() {
   const { corridor, track, buildQueryString } = useWorkspaceFilters();
   const navigate = useNavigate();
   const [selectedSegId, setSelectedSegId] = useState<number | null>(null);
+  const [hoveredSegId, setHoveredSegId] = useState<number | null>(null);
   const [drawerSegId, setDrawerSegId] = useState<number | null>(null);
   const [gradeFilter, setGradeFilter] = useState<string[] | null>(null);
   const [showArimaForecast, setShowArimaForecast] = useState(true);
   const [telemetryMode, setTelemetryMode] = useState<"tolerance" | "waveform">("tolerance");
   const [trendMode, setTrendMode] = useState<"stacked" | "line">("stacked");
+  const [overviewTab, setOverviewTab] = useState<"operations" | "trends" | "dispatch">("operations");
+  const [focusMode, setFocusMode] = useState(false);
+
+  useEffect(() => {
+    if (!focusMode) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setFocusMode(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [focusMode]);
 
   const qs = buildQueryString();
   const dashQuery = useQuery({
@@ -244,43 +260,184 @@ export function OverviewPage() {
     );
   };
 
+  const priorityAndRecentSection = (
+    <div className="grid gap-4 lg:grid-cols-12">
+      <section className="liquid-glass animate-fade-up overflow-hidden rounded-2xl lg:col-span-7">
+        <div className="flex items-center justify-between border-b border-slate-800 px-4 py-3">
+          <div>
+            <h2 className="text-sm font-bold text-slate-100">High-Priority Maintenance Queue</h2>
+            <p className="text-xs text-slate-400">Top ranked segments for planner intervention</p>
+          </div>
+          <Link to={`/app/maintenance/queue${qs}`} className="text-xs font-semibold text-[#14B8A6] hover:underline">
+            Full Queue →
+          </Link>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-xs">
+            <thead className="border-b border-slate-800 bg-[#070B14] text-[11px] font-semibold uppercase text-slate-400">
+              <tr>
+                <th className="px-4 py-2">Segment</th>
+                <th className="px-3 py-2">Severity</th>
+                <th className="px-3 py-2 text-right">Observed</th>
+                <th className="px-3 py-2 text-right">30d Δ</th>
+                <th className="px-3 py-2">Freshness</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-800/80">
+              {filteredPriorityRows.slice(0, 6).map((row) => (
+                <tr
+                  key={row.segment_id}
+                  onMouseEnter={() => setHoveredSegId(row.segment_id)}
+                  onMouseLeave={() => setHoveredSegId(null)}
+                  onClick={() => {
+                    setSelectedSegId(row.segment_id);
+                    setDrawerSegId(row.segment_id);
+                  }}
+                  className="cursor-pointer hover:bg-slate-900/70"
+                >
+                  <td className="px-4 py-2.5 font-mono font-semibold text-[#14B8A6]">
+                    <Link
+                      to={`/app/segments/${row.segment_id}${qs}`}
+                      onClick={(e) => e.stopPropagation()}
+                      className="hover:underline"
+                    >
+                      {row.segment_code}
+                    </Link>
+                  </td>
+                  <td className="px-3 py-2.5">
+                    <SeverityBadge grade={row.effective_grade} />
+                  </td>
+                  <td className="px-3 py-2.5 text-right font-semibold tabular-nums">
+                    {formatMm(row.observed_longitudinal_mm)}
+                  </td>
+                  <td className="px-3 py-2.5 text-right font-semibold tabular-nums">
+                    {formatMm(row.forecasted_change_mm, true)}
+                  </td>
+                  <td className="px-3 py-2.5">
+                    <ForecastStatusBadge status={row.forecast_status} />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="liquid-glass animate-fade-up overflow-hidden rounded-2xl lg:col-span-5">
+        <div className="flex items-center justify-between border-b border-slate-800 px-4 py-3">
+          <div>
+            <h2 className="text-sm font-bold text-slate-100">Recent Inspections</h2>
+            <p className="text-xs text-slate-400">Latest recorded segment observations</p>
+          </div>
+          <Link to={`/app/inspections${qs}`} className="text-xs font-semibold text-[#14B8A6] hover:underline">
+            Upload CSV →
+          </Link>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-xs">
+            <thead className="border-b border-slate-800 bg-[#070B14] text-[11px] font-semibold uppercase text-slate-400">
+              <tr>
+                <th className="px-4 py-2">Segment</th>
+                <th className="px-3 py-2">Review</th>
+                <th className="px-3 py-2">Observed (UTC)</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-800/80">
+              {[...data.priority_segments]
+                .sort((a, b) => (b.observed_at || "").localeCompare(a.observed_at || ""))
+                .slice(0, 6)
+                .map((row) => (
+                  <tr key={row.segment_id} className="hover:bg-slate-900/70">
+                    <td className="px-4 py-2.5 font-mono font-semibold text-slate-200">
+                      <Link to={`/app/segments/${row.segment_id}${qs}`} className="hover:text-[#14B8A6] hover:underline">
+                        {row.segment_code}
+                      </Link>
+                    </td>
+                    <td className="px-3 py-2.5">
+                      <VerificationBadge status={row.verification_status} />
+                    </td>
+                    <td className="px-3 py-2.5 tabular-nums text-slate-400">
+                      {formatUtcDate(row.observed_at)}
+                    </td>
+                  </tr>
+                ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  );
+
   return (
-    <div className="space-y-5">
-      <div className="liquid-glass animate-fade-up flex flex-wrap items-start justify-between gap-3 rounded-2xl p-4">
+    <div className={focusMode ? "fixed inset-0 z-40 space-y-4 overflow-y-auto bg-[#070B14] p-4 lg:p-6" : "space-y-4"}>
+      <div className="liquid-glass animate-fade-up flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3">
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-xl font-bold tracking-tight text-slate-100">Corridor Operations Overview</h1>
+          <div className="flex flex-wrap items-center gap-2">
+            <h1 className="text-lg font-bold tracking-tight text-slate-100">Corridor Operations Overview</h1>
             <span className="rounded-full border border-teal-500/35 bg-teal-950/50 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#14B8A6]">
               CONTROL ROOM
             </span>
           </div>
-          <p className="mt-0.5 text-xs text-slate-400">{data.provenance_banner}</p>
+          {!focusMode ? <p className="mt-0.5 text-[11px] text-slate-400">{data.provenance_banner}</p> : null}
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          {/* Sub-view navigation tabs */}
           <div className="inline-flex rounded-lg border border-slate-800 bg-slate-900/80 p-0.5 text-xs">
-            <button
-              type="button"
-              onClick={() => setTelemetryMode("tolerance")}
-              className={`rounded-md px-2.5 py-1.5 font-semibold transition ${
-                telemetryMode === "tolerance" ? "bg-[#0D9488] text-white" : "text-slate-400 hover:text-slate-100"
-              }`}
-            >
-              Tolerance Bands
-            </button>
-            <button
-              type="button"
-              onClick={() => setTelemetryMode("waveform")}
-              className={`rounded-md px-2.5 py-1.5 font-semibold transition ${
-                telemetryMode === "waveform" ? "bg-[#0D9488] text-white" : "text-slate-400 hover:text-slate-100"
-              }`}
-            >
-              TRV 4-Channel Trace
-            </button>
+            {[
+              { id: "operations" as const, label: "Live Operations" },
+              { id: "trends" as const, label: "Health & Trends" },
+              { id: "dispatch" as const, label: "Dispatch & Sensors" },
+            ].map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => setOverviewTab(t.id)}
+                className={`rounded-md px-2.5 py-1.5 font-semibold transition ${
+                  overviewTab === t.id ? "bg-[#0D9488] text-white" : "text-slate-400 hover:text-slate-100"
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
           </div>
+
+          {overviewTab === "operations" ? (
+            <div className="inline-flex rounded-lg border border-slate-800 bg-slate-900/80 p-0.5 text-xs">
+              <button
+                type="button"
+                onClick={() => setTelemetryMode("tolerance")}
+                className={`rounded-md px-2.5 py-1.5 font-semibold transition ${
+                  telemetryMode === "tolerance" ? "bg-[#0D9488] text-white" : "text-slate-400 hover:text-slate-100"
+                }`}
+              >
+                Tolerance Bands
+              </button>
+              <button
+                type="button"
+                onClick={() => setTelemetryMode("waveform")}
+                className={`rounded-md px-2.5 py-1.5 font-semibold transition ${
+                  telemetryMode === "waveform" ? "bg-[#0D9488] text-white" : "text-slate-400 hover:text-slate-100"
+                }`}
+              >
+                TRV 4-Channel Trace
+              </button>
+            </div>
+          ) : null}
+
+          <button
+            type="button"
+            onClick={() => setFocusMode((f) => !f)}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900/80 px-2.5 py-1.5 text-xs font-semibold text-slate-200 hover:bg-slate-800"
+            title="Toggle Fullscreen Control Room Mode"
+          >
+            {focusMode ? <Minimize2 className="h-3.5 w-3.5 text-[#14B8A6]" /> : <Maximize2 className="h-3.5 w-3.5 text-[#14B8A6]" />}
+            <span>{focusMode ? "Exit Focus" : "Focus Mode"}</span>
+          </button>
+
           <button
             type="button"
             onClick={handleGenerateReport}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#0D9488] px-3.5 py-2 text-xs font-semibold text-white shadow-sm hover:bg-[#0F766E]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#0D9488] px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-[#0F766E]"
           >
             <Download className="h-3.5 w-3.5" />
             <span>Generate Report</span>
@@ -290,25 +447,25 @@ export function OverviewPage() {
 
       {/* Immediate Action Triage Banner */}
       {kpis.high_awaiting_review > 0 || verifiedHighNeedingWo > 0 ? (
-        <div className="liquid-glass animate-fade-up flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-500/35 px-4 py-2.5 text-xs">
+        <div className="liquid-glass animate-fade-up flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-500/35 px-4 py-2 text-xs">
           <div className="flex flex-wrap items-center gap-3">
             <span className="inline-flex items-center gap-1.5 font-semibold text-slate-100">
-              <AlertTriangle className="h-4 w-4 text-amber-600" />
+              <AlertTriangle className="h-4 w-4 text-amber-500" />
               <span>Needs Immediate Attention:</span>
             </span>
             {kpis.high_awaiting_review > 0 ? (
               <Link
                 to={`/app/maintenance/queue${buildQueryString({ severity: "High", awaiting_review: "true" })}`}
-                className="inline-flex items-center gap-1.5 rounded-full bg-red-950/50 px-2.5 py-1 font-semibold text-red-400 hover:bg-red-950/75"
+                className="inline-flex items-center gap-1.5 rounded-full bg-red-950/50 px-2.5 py-0.5 font-semibold text-red-400 hover:bg-red-950/75"
               >
-                <span className="h-2 w-2 rounded-full bg-red-600 animate-rail-pulse" />
+                <span className="h-2 w-2 rounded-full bg-red-500 animate-rail-pulse" />
                 <span>{kpis.high_awaiting_review} unreviewed High-severity alerts</span>
               </Link>
             ) : null}
             {verifiedHighNeedingWo > 0 ? (
               <Link
                 to={`/app/maintenance/queue${buildQueryString({ severity: "High" })}`}
-                className="inline-flex items-center gap-1.5 rounded-full bg-amber-950/45 px-2.5 py-1 font-semibold text-amber-300 hover:bg-amber-950/75"
+                className="inline-flex items-center gap-1.5 rounded-full bg-amber-950/45 px-2.5 py-0.5 font-semibold text-amber-300 hover:bg-amber-950/75"
               >
                 <span>{verifiedHighNeedingWo} verified High segments without open work order</span>
               </Link>
@@ -318,7 +475,7 @@ export function OverviewPage() {
             <button
               type="button"
               onClick={() => setGradeFilter(null)}
-              className="inline-flex items-center gap-1 rounded-full border border-slate-800 bg-[#0D1424] px-2.5 py-1 font-semibold text-slate-300 hover:bg-slate-900/70"
+              className="inline-flex items-center gap-1 rounded-full border border-slate-800 bg-[#0D1424] px-2.5 py-0.5 font-semibold text-slate-300 hover:bg-slate-900/70"
             >
               <span>Filter: {gradeFilter.join(", ")}</span>
               <X className="h-3 w-3" />
@@ -327,455 +484,386 @@ export function OverviewPage() {
         </div>
       ) : null}
 
-      {/* Hero Split 1: Spatial Corridor Map + Active Violations & AI Alerts Feed */}
-      <SpatialCorridorPanel
-        segments={segments}
-        visionBySegment={visionBySegment}
-        selectedSegmentId={selectedSegId}
-        onSelectSegment={(id) => {
-          setSelectedSegId(id);
-          setDrawerSegId(id);
-        }}
-      />
-
-      {/* Hero Engineering Telemetry: Cemit Tolerance Scatter OR VisioStack 4-Channel TRV Strip */}
-      {telemetryMode === "tolerance" ? (
-        <CorridorToleranceScatter
-          segments={segments}
-          selectedSegmentId={selectedSegId}
-          onSelectSegment={(id) => {
-            setSelectedSegId(id);
-            setDrawerSegId(id);
-          }}
-        />
-      ) : (
-        <TrvWaveformStrip
-          segments={segments}
-          onSelectSegment={(id) => {
-            setSelectedSegId(id);
-            setDrawerSegId(id);
-          }}
-        />
-      )}
-
-      {/* 6 KPI Cards */}
-      <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+      {/* Compact Single-Row KPI Telemetry Ribbon */}
+      <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
         <KpiCard
+          compact
           label="Total Segments"
           value={kpis.total_segments}
           sublabel={`${kpis.assessed_segments} assessed`}
-          deltaLabel={medianDelta?.label}
-          deltaTone={medianDelta && medianDelta.diff > 0 ? "bad" : "good"}
           sparkline={medianSeries}
           icon={Layers}
           tone="primary"
           to={`/app/network${qs}`}
-          linkLabel="View network"
         />
         <KpiCard
+          compact
           label="Normal"
           value={normalCount}
-          deltaLabel={normalDelta?.label}
-          deltaTone={normalDelta && normalDelta.diff >= 0 ? "good" : "bad"}
+          sublabel={normalDelta?.label?.replace(" vs prior period", "")}
           sparkline={normalSeries}
           icon={CheckCircle2}
           tone="normal"
           to={`/app/network${buildQueryString({ severity: "Normal" })}`}
-          linkLabel="Filter normal"
         />
         <KpiCard
-          label="Warning (Low/Mod)"
+          compact
+          label="Warning"
           value={warningCount}
-          deltaLabel={warningDelta?.label}
-          deltaTone={warningDelta && warningDelta.diff > 0 ? "bad" : "neutral"}
+          sublabel={warningDelta?.label?.replace(" vs prior period", "")}
           sparkline={warningSeries}
           icon={AlertTriangle}
           tone="warning"
           to={`/app/network${buildQueryString({ severity: "Moderate" })}`}
-          linkLabel="Filter warning"
         />
         <KpiCard
+          compact
           label="Critical (High)"
           value={criticalCount}
           sublabel={`${kpis.high_awaiting_review} unreviewed`}
-          deltaLabel={highDelta?.label}
-          deltaTone={highDelta && highDelta.diff > 0 ? "bad" : "good"}
           sparkline={highSeries}
           icon={AlertOctagon}
           tone="critical"
           to={`/app/maintenance/queue${buildQueryString({ severity: "High", awaiting_review: "true" })}`}
-          linkLabel="Review in queue"
         />
         <KpiCard
+          compact
           label="Pending Reviews"
           value={pendingInspections}
-          sublabel="human sign-off"
+          sublabel="sign-off"
           icon={ClipboardCheck}
           tone="warning"
           to={`/app/maintenance/queue${buildQueryString({ awaiting_review: "true" })}`}
-          linkLabel="Verify grades"
         />
         <KpiCard
+          compact
           label="High Uncertainty"
           value={highUncertaintyCount}
           sublabel={`${kpis.forecast_coverage_pct.toFixed(0)}% fresh`}
           icon={HelpCircle}
           tone="neutral"
           to={`/app/predictions${qs}`}
-          linkLabel="Inspect certainty"
         />
       </div>
 
-      {/* 4 Charts Row */}
-      <div className="grid gap-4 lg:grid-cols-2">
-        <ChartCard
-          title="Severity Distribution"
-          subtitle="Click a severity slice or row to cross-filter the schematic & queue"
-          actions={
-            gradeFilter ? (
-              <button
-                type="button"
-                onClick={() => setGradeFilter(null)}
-                className="text-xs font-semibold text-[#14B8A6] hover:underline"
-              >
-                Clear ({gradeFilter.join("/")})
-              </button>
-            ) : null
-          }
-        >
-          <div className="grid items-center gap-4 sm:grid-cols-2">
-            <div className="h-48 w-full">
-              <ResponsiveContainer width="100%" height="100%">
-                <PieChart>
-                  <Pie
-                    data={donutData}
-                    dataKey="value"
-                    nameKey="name"
-                    innerRadius={44}
-                    outerRadius={70}
-                    paddingAngle={2}
-                    isAnimationActive={false}
-                    onClick={(entry: { name?: string }) => {
-                      const raw = (entry?.name || "").startsWith("High") ? "High" : entry?.name;
-                      if (raw) toggleGradeFilter([raw]);
-                    }}
-                    className="cursor-pointer"
-                  >
-                    {donutData.map((d) => {
-                      const key = d.name.startsWith("High") ? "High" : d.name;
-                      const active = !gradeFilter || gradeFilter.includes(key);
-                      return <Cell key={d.name} fill={d.color} fillOpacity={active ? 1 : 0.25} />;
-                    })}
-                  </Pie>
-                  <Tooltip />
-                </PieChart>
-              </ResponsiveContainer>
-            </div>
-            <div className="space-y-2 text-xs">
-              {donutData.map((d) => {
-                const key = d.name.startsWith("High") ? "High" : d.name;
-                const isSelected = gradeFilter?.includes(key) ?? false;
-                return (
-                  <button
-                    key={d.name}
-                    type="button"
-                    onClick={() => toggleGradeFilter([key])}
-                    className={`flex w-full items-center justify-between rounded-lg px-3 py-1.5 text-left transition ${
-                      isSelected
-                        ? "border border-[#0D9488] bg-teal-950/50 ring-1 ring-[#0D9488]/30"
-                        : "bg-[#070B14] hover:bg-slate-700/70"
-                    }`}
-                  >
-                    <span className="flex items-center gap-2 font-medium text-slate-300">
-                      <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: d.color }} />
-                      {d.name}
-                    </span>
-                    <span className="font-bold tabular-nums text-slate-100">{d.value}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </ChartCard>
+      {overviewTab === "operations" ? (
+        <>
+          <SpatialCorridorPanel
+            segments={segments}
+            visionBySegment={visionBySegment}
+            selectedSegmentId={selectedSegId}
+            hoveredSegmentId={hoveredSegId}
+            onHoverSegment={setHoveredSegId}
+            onSelectSegment={(id) => {
+              setSelectedSegId(id);
+              setDrawerSegId(id);
+            }}
+          />
 
-        <ChartCard
-          title={trendMode === "stacked" ? "Fleet Health Evolution" : "Track Condition Trend"}
-          subtitle={
-            trendMode === "stacked"
-              ? "Monthly Normal / At-Risk / Poor segment share over time"
-              : "Monthly corridor median deviation vs EN 13848 thresholds"
-          }
-          actions={
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="inline-flex rounded-md border border-slate-800 bg-[#0D1424] p-0.5 text-[10px]">
-                <button
-                  type="button"
-                  onClick={() => setTrendMode("stacked")}
-                  className={`rounded px-2 py-0.5 font-semibold ${
-                    trendMode === "stacked" ? "bg-[#0D9488] text-white" : "text-slate-400"
-                  }`}
-                >
-                  Health %
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setTrendMode("line")}
-                  className={`rounded px-2 py-0.5 font-semibold ${
-                    trendMode === "line" ? "bg-[#0D9488] text-white" : "text-slate-400"
-                  }`}
-                >
-                  Median mm
-                </button>
-              </div>
-              {trendMode === "line" ? (
-                <label className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-medium text-slate-400">
-                  <input
-                    type="checkbox"
-                    checked={showArimaForecast}
-                    onChange={(e) => setShowArimaForecast(e.target.checked)}
-                    className="rounded border-slate-700 text-[#14B8A6]"
-                  />
-                  <span>ARIMA</span>
-                </label>
-              ) : null}
-              <Link to={`/app/analytics/trends${qs}`} className="text-xs font-semibold text-[#14B8A6] hover:underline">
-                Full ARIMA →
-              </Link>
-            </div>
-          }
-        >
-          {trendMode === "stacked" ? (
-            <StackedHealthChart timeline={timeline} />
+          {telemetryMode === "tolerance" ? (
+            <CorridorToleranceScatter
+              segments={segments}
+              selectedSegmentId={selectedSegId}
+              hoveredSegmentId={hoveredSegId}
+              onHoverSegment={setHoveredSegId}
+              onSelectSegment={(id) => {
+                setSelectedSegId(id);
+                setDrawerSegId(id);
+              }}
+            />
           ) : (
-            <div className="h-48 w-full">
-              <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={trendData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-                  <XAxis dataKey="period" tick={{ fontSize: 10 }} />
-                  <YAxis unit=" mm" domain={[0, "auto"]} tick={{ fontSize: 10 }} />
-                  <Tooltip />
-                  <ReferenceLine
-                    y={10}
-                    stroke="#d97706"
-                    strokeDasharray="4 4"
-                    label={{ value: "EN 10mm", position: "insideTopRight", fontSize: 9, fill: "#b45309" }}
-                  />
-                  <ReferenceLine
-                    y={15}
-                    stroke="#dc2626"
-                    strokeDasharray="4 4"
-                    label={{ value: "EN 15mm", position: "insideTopRight", fontSize: 9, fill: "#b91c1c" }}
-                  />
-                  <Line
-                    type="monotone"
-                    dataKey="median_mm"
-                    name="Observed Median (mm)"
-                    stroke="#0D9488"
-                    strokeWidth={2.5}
-                    dot={{ r: 2.5 }}
-                    connectNulls={false}
-                    isAnimationActive={false}
-                  />
-                  {showArimaForecast ? (
-                    <Line
-                      type="monotone"
-                      dataKey="forecast_mm"
-                      name="ARIMA Forecast (mm)"
-                      stroke="#14B8A6"
-                      strokeWidth={2}
-                      strokeDasharray="5 4"
-                      dot={{ r: 2.5 }}
-                      connectNulls={false}
-                      isAnimationActive={false}
-                    />
-                  ) : null}
-                </LineChart>
-              </ResponsiveContainer>
-            </div>
+            <TrvWaveformStrip
+              segments={segments}
+              onHoverSegment={setHoveredSegId}
+              onSelectSegment={(id) => {
+                setSelectedSegId(id);
+                setDrawerSegId(id);
+              }}
+            />
           )}
-        </ChartCard>
 
-        <ChartCard
-          title="Defect Severity & Worsening Profile"
-          subtitle="Click a bar to cross-filter matching segments below"
-        >
-          <div className="h-48 w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart
-                data={defectCategoryData}
-                onClick={(state: { activeLabel?: string }) => {
-                  const lbl = state?.activeLabel || "";
-                  if (lbl.startsWith("Critical")) toggleGradeFilter(["High"]);
-                  else if (lbl.startsWith("Moderate")) toggleGradeFilter(["Moderate"]);
-                  else if (lbl.startsWith("Low")) toggleGradeFilter(["Low"]);
+          <ChartCard
+            title="Corridor Chainage Schematic"
+            subtitle="Click any 100 m segment block to open the quick telemetry drawer"
+            actions={
+              selectedSegId ? (
+                <button
+                  type="button"
+                  onClick={() => navigate(`/app/segments/${selectedSegId}${qs}`)}
+                  className="rounded-lg bg-[#0D9488] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0F766E]"
+                >
+                  Open Selected Segment
+                </button>
+              ) : null
+            }
+          >
+            <ChainageStrip
+              segments={data.chainage_strip}
+              selectedSegmentId={selectedSegId}
+              hoveredSegmentId={hoveredSegId}
+              highlightedGrades={gradeFilter}
+              visionBySegment={visionBySegment}
+              timeline={timeline}
+              onHover={setHoveredSegId}
+              onSelect={(id) => {
+                setSelectedSegId(id);
+                setDrawerSegId(id);
+              }}
+            />
+          </ChartCard>
+
+          {priorityAndRecentSection}
+        </>
+      ) : null}
+
+      {overviewTab === "trends" ? (
+        <>
+          <div className="grid gap-4 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <CorridorToleranceScatter
+                segments={segments}
+                selectedSegmentId={selectedSegId}
+                hoveredSegmentId={hoveredSegId}
+                onHoverSegment={setHoveredSegId}
+                onSelectSegment={(id) => {
+                  setSelectedSegId(id);
+                  setDrawerSegId(id);
                 }}
-              >
-                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-                <XAxis dataKey="category" tick={{ fontSize: 10 }} />
-                <YAxis allowDecimals={false} tick={{ fontSize: 10 }} />
-                <Tooltip />
-                <Bar dataKey="count" fill="#0D9488" radius={[4, 4, 0, 0]} className="cursor-pointer" isAnimationActive={false} />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        </ChartCard>
-
-        <ChartCard
-          title="Maintenance Work-Order Status"
-          subtitle="Persisted intervention lifecycle counts"
-          actions={
-            <Link to={`/app/maintenance/work-orders${qs}`} className="text-xs font-semibold text-[#14B8A6] hover:underline">
-              Work Orders →
-            </Link>
-          }
-        >
-          <div className="h-48 w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={maintenanceStatusData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-                <XAxis dataKey="status" tick={{ fontSize: 11 }} />
-                <YAxis allowDecimals={false} tick={{ fontSize: 10 }} />
-                <Tooltip />
-                <Bar dataKey="count" fill="#38BDF8" radius={[4, 4, 0, 0]} isAnimationActive={false} />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        </ChartCard>
-      </div>
-
-      {/* Corridor Chainage Strip */}
-      <ChartCard
-        title="Corridor Chainage Schematic"
-        subtitle="Click any 100 m segment block to open the quick telemetry drawer"
-        actions={
-          selectedSegId ? (
-            <button
-              type="button"
-              onClick={() => navigate(`/app/segments/${selectedSegId}${qs}`)}
-              className="rounded-lg bg-[#0D9488] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0F766E]"
-            >
-              Open Selected Segment
-            </button>
-          ) : null
-        }
-      >
-        <ChainageStrip
-          segments={data.chainage_strip}
-          selectedSegmentId={selectedSegId}
-          highlightedGrades={gradeFilter}
-          visionBySegment={visionBySegment}
-          timeline={timeline}
-          onSelect={(id) => {
-            setSelectedSegId(id);
-            setDrawerSegId(id);
-          }}
-        />
-      </ChartCard>
-
-      {/* High-Priority Maintenance Queue & Recent Inspections */}
-      <div className="grid gap-4 lg:grid-cols-12">
-        <section className="liquid-glass animate-fade-up overflow-hidden rounded-2xl lg:col-span-7">
-          <div className="flex items-center justify-between border-b border-slate-800 px-4 py-3">
-            <div>
-              <h2 className="text-sm font-bold text-slate-100">High-Priority Maintenance Queue</h2>
-              <p className="text-xs text-slate-400">Top ranked segments for planner intervention</p>
+              />
             </div>
-            <Link to={`/app/maintenance/queue${qs}`} className="text-xs font-semibold text-[#14B8A6] hover:underline">
-              Full Queue →
-            </Link>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="border-b border-slate-800 bg-[#070B14] text-[11px] font-semibold uppercase text-slate-400">
-                <tr>
-                  <th className="px-4 py-2">Segment</th>
-                  <th className="px-3 py-2">Severity</th>
-                  <th className="px-3 py-2 text-right">Observed</th>
-                  <th className="px-3 py-2 text-right">30d Δ</th>
-                  <th className="px-3 py-2">Freshness</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-800/80">
-                {filteredPriorityRows.slice(0, 6).map((row) => (
-                  <tr
-                    key={row.segment_id}
-                    onClick={() => {
-                      setSelectedSegId(row.segment_id);
-                      setDrawerSegId(row.segment_id);
-                    }}
-                    className="cursor-pointer hover:bg-slate-900/70"
-                  >
-                    <td className="px-4 py-2.5 font-mono font-semibold text-[#14B8A6]">
-                      <Link
-                        to={`/app/segments/${row.segment_id}${qs}`}
-                        onClick={(e) => e.stopPropagation()}
-                        className="hover:underline"
+            <div className="lg:col-span-5">
+              <ChartCard
+                title={trendMode === "stacked" ? "Fleet Health Evolution" : "Track Condition Trend"}
+                subtitle={
+                  trendMode === "stacked"
+                    ? "Monthly Normal / At-Risk / Poor segment share over time"
+                    : "Monthly corridor median deviation vs EN 13848 thresholds"
+                }
+                actions={
+                  <div className="flex flex-wrap items-center gap-2">
+                    <div className="inline-flex rounded-md border border-slate-800 bg-[#0D1424] p-0.5 text-[10px]">
+                      <button
+                        type="button"
+                        onClick={() => setTrendMode("stacked")}
+                        className={`rounded px-2 py-0.5 font-semibold ${
+                          trendMode === "stacked" ? "bg-[#0D9488] text-white" : "text-slate-400"
+                        }`}
                       >
-                        {row.segment_code}
-                      </Link>
-                    </td>
-                    <td className="px-3 py-2.5">
-                      <SeverityBadge grade={row.effective_grade} />
-                    </td>
-                    <td className="px-3 py-2.5 text-right font-semibold tabular-nums">
-                      {formatMm(row.observed_longitudinal_mm)}
-                    </td>
-                    <td className="px-3 py-2.5 text-right font-semibold tabular-nums">
-                      {formatMm(row.forecasted_change_mm, true)}
-                    </td>
-                    <td className="px-3 py-2.5">
-                      <ForecastStatusBadge status={row.forecast_status} />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section className="liquid-glass animate-fade-up overflow-hidden rounded-2xl lg:col-span-5">
-          <div className="flex items-center justify-between border-b border-slate-800 px-4 py-3">
-            <div>
-              <h2 className="text-sm font-bold text-slate-100">Recent Inspections</h2>
-              <p className="text-xs text-slate-400">Latest recorded segment observations</p>
+                        Health %
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setTrendMode("line")}
+                        className={`rounded px-2 py-0.5 font-semibold ${
+                          trendMode === "line" ? "bg-[#0D9488] text-white" : "text-slate-400"
+                        }`}
+                      >
+                        Median mm
+                      </button>
+                    </div>
+                    {trendMode === "line" ? (
+                      <label className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-medium text-slate-400">
+                        <input
+                          type="checkbox"
+                          checked={showArimaForecast}
+                          onChange={(e) => setShowArimaForecast(e.target.checked)}
+                          className="rounded border-slate-700 text-[#14B8A6]"
+                        />
+                        <span>ARIMA</span>
+                      </label>
+                    ) : null}
+                    <Link to={`/app/analytics/trends${qs}`} className="text-xs font-semibold text-[#14B8A6] hover:underline">
+                      Full ARIMA →
+                    </Link>
+                  </div>
+                }
+              >
+                {trendMode === "stacked" ? (
+                  <StackedHealthChart timeline={timeline} />
+                ) : (
+                  <div className="h-48 w-full">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart data={trendData}>
+                        <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
+                        <XAxis dataKey="period" tick={{ fontSize: 10 }} />
+                        <YAxis unit=" mm" domain={[0, "auto"]} tick={{ fontSize: 10 }} />
+                        <Tooltip />
+                        <ReferenceLine
+                          y={10}
+                          stroke="#d97706"
+                          strokeDasharray="4 4"
+                          label={{ value: "EN 10mm", position: "insideTopRight", fontSize: 9, fill: "#b45309" }}
+                        />
+                        <ReferenceLine
+                          y={15}
+                          stroke="#dc2626"
+                          strokeDasharray="4 4"
+                          label={{ value: "EN 15mm", position: "insideTopRight", fontSize: 9, fill: "#b91c1c" }}
+                        />
+                        <Line
+                          type="monotone"
+                          dataKey="median_mm"
+                          name="Observed Median (mm)"
+                          stroke="#0D9488"
+                          strokeWidth={2.5}
+                          dot={{ r: 2.5 }}
+                          connectNulls={false}
+                          isAnimationActive={false}
+                        />
+                        {showArimaForecast ? (
+                          <Line
+                            type="monotone"
+                            dataKey="forecast_mm"
+                            name="ARIMA Forecast (mm)"
+                            stroke="#14B8A6"
+                            strokeWidth={2}
+                            strokeDasharray="5 4"
+                            dot={{ r: 2.5 }}
+                            connectNulls={false}
+                            isAnimationActive={false}
+                          />
+                        ) : null}
+                      </LineChart>
+                    </ResponsiveContainer>
+                  </div>
+                )}
+              </ChartCard>
             </div>
-            <Link to={`/app/inspections${qs}`} className="text-xs font-semibold text-[#14B8A6] hover:underline">
-              Upload CSV →
-            </Link>
           </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="border-b border-slate-800 bg-[#070B14] text-[11px] font-semibold uppercase text-slate-400">
-                <tr>
-                  <th className="px-4 py-2">Segment</th>
-                  <th className="px-3 py-2">Review</th>
-                  <th className="px-3 py-2">Observed (UTC)</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-800/80">
-                {[...data.priority_segments]
-                  .sort((a, b) => (b.observed_at || "").localeCompare(a.observed_at || ""))
-                  .slice(0, 6)
-                  .map((row) => (
-                    <tr key={row.segment_id} className="hover:bg-slate-900/70">
-                      <td className="px-4 py-2.5 font-mono font-semibold text-slate-200">
-                        <Link to={`/app/segments/${row.segment_id}${qs}`} className="hover:text-[#14B8A6] hover:underline">
-                          {row.segment_code}
-                        </Link>
-                      </td>
-                      <td className="px-3 py-2.5">
-                        <VerificationBadge status={row.verification_status} />
-                      </td>
-                      <td className="px-3 py-2.5 tabular-nums text-slate-400">
-                        {formatUtcDate(row.observed_at)}
-                      </td>
-                    </tr>
-                  ))}
-              </tbody>
-            </table>
+
+          <div className="grid gap-4 lg:grid-cols-2">
+            <ChartCard
+              title="Severity Distribution"
+              subtitle="Click a severity slice or row to cross-filter"
+              actions={
+                gradeFilter ? (
+                  <button
+                    type="button"
+                    onClick={() => setGradeFilter(null)}
+                    className="text-xs font-semibold text-[#14B8A6] hover:underline"
+                  >
+                    Clear ({gradeFilter.join("/")})
+                  </button>
+                ) : null
+              }
+            >
+              <div className="grid items-center gap-4 sm:grid-cols-2">
+                <div className="h-48 w-full">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <PieChart>
+                      <Pie
+                        data={donutData}
+                        dataKey="value"
+                        nameKey="name"
+                        innerRadius={44}
+                        outerRadius={70}
+                        paddingAngle={2}
+                        isAnimationActive={false}
+                        onClick={(entry: { name?: string }) => {
+                          const raw = (entry?.name || "").startsWith("High") ? "High" : entry?.name;
+                          if (raw) toggleGradeFilter([raw]);
+                        }}
+                        className="cursor-pointer"
+                      >
+                        {donutData.map((d) => {
+                          const key = d.name.startsWith("High") ? "High" : d.name;
+                          const active = !gradeFilter || gradeFilter.includes(key);
+                          return <Cell key={d.name} fill={d.color} fillOpacity={active ? 1 : 0.25} />;
+                        })}
+                      </Pie>
+                      <Tooltip />
+                    </PieChart>
+                  </ResponsiveContainer>
+                </div>
+                <div className="space-y-2 text-xs">
+                  {donutData.map((d) => {
+                    const key = d.name.startsWith("High") ? "High" : d.name;
+                    const isSelected = gradeFilter?.includes(key) ?? false;
+                    return (
+                      <button
+                        key={d.name}
+                        type="button"
+                        onClick={() => toggleGradeFilter([key])}
+                        className={`flex w-full items-center justify-between rounded-lg px-3 py-1.5 text-left transition ${
+                          isSelected
+                            ? "border border-[#0D9488] bg-teal-950/50 ring-1 ring-[#0D9488]/30"
+                            : "bg-[#070B14] hover:bg-slate-700/70"
+                        }`}
+                      >
+                        <span className="flex items-center gap-2 font-medium text-slate-300">
+                          <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: d.color }} />
+                          {d.name}
+                        </span>
+                        <span className="font-bold tabular-nums text-slate-100">{d.value}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </ChartCard>
+
+            <ChartCard
+              title="Defect Severity & Worsening Profile"
+              subtitle="Click a bar to cross-filter matching segments"
+            >
+              <div className="h-48 w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart
+                    data={defectCategoryData}
+                    onClick={(state: { activeLabel?: string }) => {
+                      const lbl = state?.activeLabel || "";
+                      if (lbl.startsWith("Critical")) toggleGradeFilter(["High"]);
+                      else if (lbl.startsWith("Moderate")) toggleGradeFilter(["Moderate"]);
+                      else if (lbl.startsWith("Low")) toggleGradeFilter(["Low"]);
+                    }}
+                  >
+                    <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
+                    <XAxis dataKey="category" tick={{ fontSize: 10 }} />
+                    <YAxis allowDecimals={false} tick={{ fontSize: 10 }} />
+                    <Tooltip />
+                    <Bar dataKey="count" fill="#0D9488" radius={[4, 4, 0, 0]} className="cursor-pointer" isAnimationActive={false} />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            </ChartCard>
           </div>
-        </section>
-      </div>
+
+          {priorityAndRecentSection}
+        </>
+      ) : null}
+
+      {overviewTab === "dispatch" ? (
+        <>
+          <RepairDispatchTimeline workOrders={woItems} />
+          <SensorHealthMatrix segments={segments} />
+          <div className="grid gap-4 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <ChartCard
+                title="Maintenance Work-Order Status"
+                subtitle="Persisted intervention lifecycle counts"
+                actions={
+                  <Link to={`/app/maintenance/work-orders${qs}`} className="text-xs font-semibold text-[#14B8A6] hover:underline">
+                    Work Orders →
+                  </Link>
+                }
+              >
+                <div className="h-52 w-full">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart data={maintenanceStatusData}>
+                      <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
+                      <XAxis dataKey="status" tick={{ fontSize: 11 }} />
+                      <YAxis allowDecimals={false} tick={{ fontSize: 10 }} />
+                      <Tooltip />
+                      <Bar dataKey="count" fill="#38BDF8" radius={[4, 4, 0, 0]} isAnimationActive={false} />
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
+              </ChartCard>
+            </div>
+            <div className="lg:col-span-8">{priorityAndRecentSection}</div>
+          </div>
+        </>
+      ) : null}
 
       <SegmentInspectorDrawer
         segment={drawerSegment}

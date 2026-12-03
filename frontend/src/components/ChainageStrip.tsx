@@ -42,24 +42,37 @@ const CELL_STYLES: Record<string, { bg: string; bar: string; ring: string }> = {
 export function ChainageStrip({
   segments,
   selectedSegmentId,
+  hoveredSegmentId,
   onSelect,
+  onHover,
   highlightedGrades,
   visionBySegment,
   timeline,
 }: {
   segments: ChainageSegmentNode[];
   selectedSegmentId?: number | null;
+  hoveredSegmentId?: number | null;
   onSelect: (segmentId: number) => void;
+  onHover?: (segmentId: number | null) => void;
   highlightedGrades?: string[] | null;
   visionBySegment?: Record<string, RecentVisionSummary>;
   timeline?: CorridorTimelineResponse | null;
 }) {
   const [hoveredSeg, setHoveredSeg] = useState<ChainageSegmentNode | null>(null);
   const [isScanning, setIsScanning] = useState(false);
+  const [scanTick, setScanTick] = useState(0);
   const [activePeriodIdx, setActivePeriodIdx] = useState<number | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
 
   const periods = timeline?.periods || [];
+  useEffect(() => {
+    if (!isScanning) return;
+    const t = window.setInterval(() => {
+      setScanTick((prev) => (prev + 1) % 12);
+    }, 280);
+    return () => window.clearInterval(t);
+  }, [isScanning]);
+
   useEffect(() => {
     if (!isPlaying || periods.length === 0) return;
     const timer = window.setInterval(() => {
@@ -97,7 +110,14 @@ export function ChainageStrip({
   if (trackKeys.length === 0) return null;
 
   const activePreview =
-    hoveredSeg || displaySegments.find((s) => s.segment_id === selectedSegmentId) || null;
+    hoveredSeg ||
+    displaySegments.find((s) => s.segment_id === (hoveredSegmentId ?? selectedSegmentId)) ||
+    null;
+
+  const lidarChainage = scanTick * 100;
+  const lidarMatch = isScanning
+    ? displaySegments.filter((s) => Math.round(s.start_chainage_m) === lidarChainage)
+    : [];
 
   return (
     <div className="space-y-4">
@@ -109,6 +129,12 @@ export function ChainageStrip({
           {activePeriod ? (
             <span className="rounded-full bg-[#0D9488]/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#14B8A6]">
               Replay: {activePeriod}
+            </span>
+          ) : null}
+          {isScanning && lidarMatch.length > 0 ? (
+            <span className="rounded-full border border-teal-500/35 bg-teal-950/60 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#14B8A6]">
+              LiDAR {lidarChainage}m:{" "}
+              {lidarMatch.map((m) => `${m.track_code} ${formatMm(m.observed_longitudinal_mm)}`).join(" · ")}
             </span>
           ) : null}
         </div>
@@ -206,7 +232,8 @@ export function ChainageStrip({
               />
               <div className="relative z-10 grid grid-cols-4 gap-1.5 sm:grid-cols-6 md:grid-cols-12">
                 {list.map((seg) => {
-                  const isSelected = selectedSegmentId === seg.segment_id;
+                  const isSelected = selectedSegmentId === seg.segment_id || hoveredSegmentId === seg.segment_id;
+                  const isLidarHit = isScanning && Math.round(seg.start_chainage_m) === lidarChainage;
                   const st = CELL_STYLES[seg.effective_grade] || CELL_STYLES.Normal;
                   const awaiting = seg.verification_status === "awaiting_review";
                   const vision = visionBySegment?.[seg.segment_code];
@@ -221,12 +248,20 @@ export function ChainageStrip({
                     <button
                       key={seg.segment_id}
                       type="button"
-                      onMouseEnter={() => setHoveredSeg(seg)}
-                      onMouseLeave={() => setHoveredSeg(null)}
+                      onMouseEnter={() => {
+                        setHoveredSeg(seg);
+                        onHover?.(seg.segment_id);
+                      }}
+                      onMouseLeave={() => {
+                        setHoveredSeg(null);
+                        onHover?.(null);
+                      }}
                       onClick={() => onSelect(seg.segment_id)}
                       title={`${seg.segment_code} (${seg.start_chainage_m}–${seg.end_chainage_m}m) • ${seg.effective_grade} • ${formatMm(seg.observed_longitudinal_mm)}${vision ? ` • Vision: ${vision.overall_condition} (${vision.detections_count} defects)` : ""}`}
                       className={`group relative overflow-hidden rounded-lg border px-2 py-2 text-left transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-teal-500 ${st.bg} ${
-                        isSelected ? "ring-2 ring-teal-400 ring-offset-2 -translate-y-0.5 shadow-md" : ""
+                        isSelected || isLidarHit
+                          ? "ring-2 ring-teal-400 ring-offset-2 -translate-y-0.5 shadow-md"
+                          : ""
                       } ${isDimmed ? "opacity-30 scale-[0.98]" : ""}`}
                     >
                       <div className="flex items-center justify-between gap-1 font-mono text-[10px] font-semibold tabular-nums">
@@ -237,7 +272,7 @@ export function ChainageStrip({
                           ) : null}
                           {awaiting && seg.effective_grade === "High" ? (
                             <span
-                              className="h-2 w-2 rounded-full bg-[#0D1424] animate-rail-pulse"
+                              className="h-2 w-2 rounded-full bg-white animate-rail-pulse"
                               title="High awaiting review"
                             />
                           ) : (
