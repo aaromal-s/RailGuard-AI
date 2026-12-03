@@ -1,6 +1,9 @@
 from __future__ import annotations
 
-from pathlib import Path
+import logging
+import threading
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI, HTTPException, Request, status
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -10,11 +13,27 @@ from backend.app.api.v1 import api_router
 from backend.app.core.config import ROOT_DIR, get_settings
 from backend.app.db.session import SessionLocal
 
+logger = logging.getLogger(__name__)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    settings = get_settings()
+    if settings.embedded_worker:
+        from backend.app.worker import run_worker_loop
+
+        logger.info("Starting embedded scoring worker daemon thread")
+        t = threading.Thread(target=run_worker_loop, name="embedded-scoring-worker", daemon=True)
+        t.start()
+    yield
+
+
 app = FastAPI(
-    title="AI-Based Adaptive Railway Track Defect Severity Assessment & Predictive Maintenance Prioritization System",
+    title="RailGuard AI — Adaptive Railway Track Integrity & Predictive Maintenance System",
     version="1.0.0",
     openapi_url="/api/v1/openapi.json",
     docs_url="/api/v1/docs",
+    lifespan=lifespan,
 )
 
 app.include_router(api_router)
@@ -51,8 +70,8 @@ def readiness():
         )
 
 
-# Serve built frontend SPA if present (for single-origin packaged deployment)
-FRONTEND_DIST = ROOT_DIR / "frontend" / "dist"
+# Serve built frontend SPA if present (for single-origin packaged / Render cloud deployment)
+FRONTEND_DIST = (ROOT_DIR / "frontend" / "dist").resolve()
 if FRONTEND_DIST.exists() and (FRONTEND_DIST / "index.html").exists():
     assets_dir = FRONTEND_DIST / "assets"
     if assets_dir.exists():
@@ -62,7 +81,8 @@ if FRONTEND_DIST.exists() and (FRONTEND_DIST / "index.html").exists():
     def serve_spa(full_path: str):
         if full_path.startswith("api/"):
             raise HTTPException(status_code=404, detail="API endpoint not found")
-        target = FRONTEND_DIST / full_path
-        if target.is_file():
-            return FileResponse(target)
+        if full_path:
+            candidate = (FRONTEND_DIST / full_path).resolve()
+            if str(candidate).startswith(str(FRONTEND_DIST)) and candidate.is_file():
+                return FileResponse(candidate)
         return FileResponse(FRONTEND_DIST / "index.html")

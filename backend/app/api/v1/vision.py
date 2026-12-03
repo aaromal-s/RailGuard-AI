@@ -13,7 +13,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from backend.app.api.deps import get_current_user, require_roles
-from backend.app.core.config import get_settings
+from backend.app.core.config import ROOT_DIR, get_settings
 from backend.app.db.models import AuditEvent, User
 from backend.app.db.session import get_db
 from backend.app.services.audit import log_audit_event
@@ -60,9 +60,16 @@ def get_vision_dataset_metrics(user: User = Depends(get_current_user)):
     return {"dataset_report": report, "version_tag": None}
 
 
+def _get_samples_root() -> Path:
+    full_root = get_dataset_root()
+    if full_root.exists():
+        return full_root
+    return ROOT_DIR / "data" / "vision_samples"
+
+
 @functools.lru_cache(maxsize=1)
 def _collect_vision_samples() -> tuple[bool, tuple[dict[str, Any], ...]]:
-    root = get_dataset_root()
+    root = _get_samples_root()
     if not root.exists():
         return False, ()
 
@@ -134,7 +141,7 @@ def get_vision_sample_image(
     safe_name = Path(filename).name
     if safe_name != filename:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid filename")
-    root = get_dataset_root()
+    root = _get_samples_root()
     target = (root / split / "images" / safe_name).resolve()
     if not str(target).startswith(str((root / split / "images").resolve())) or not target.is_file():
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Sample image not found")
@@ -170,7 +177,7 @@ async def detect_image_defects(
         if sample_split not in {"train", "valid", "test"}:
             raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid sample_split")
         safe_name = Path(sample_filename).name
-        root = get_dataset_root()
+        root = _get_samples_root()
         img_path = root / sample_split / "images" / safe_name
         if not img_path.is_file():
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Dataset sample image not found")

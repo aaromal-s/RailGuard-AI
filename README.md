@@ -23,6 +23,16 @@ An operational decision-support platform for railway track inspectors, maintenan
 - [Data Dictionary & Provenance](docs/data_dictionary.md)
 - [Model Card & Syllabus Coverage](docs/model_card.md)
 
+## Cloud Deployment (Render.com Blueprint — 1 Click)
+
+This repository includes a production multi-stage [Dockerfile](Dockerfile) and [render.yaml](render.yaml) Blueprint configuring:
+- **Managed PostgreSQL 16** (`railguard-db`, free tier)
+- **Unified Web Service** (`railguard-ai`): serves the built React/Vite SPA bundle, FastAPI `/api/v1/*`, `/readyz` healthcheck, trained `demo-v1.0.0` + `vision-v1.0.0` models, bundled `data/vision_samples`, and an embedded background scoring worker (`EMBEDDED_WORKER=true`) on one HTTPS origin.
+
+Deploy directly from GitHub:
+1. Open **[Deploy RailGuard AI to Render](https://render.com/deploy?repo=https://github.com/aaromal-s/RailGuard-AI)** (or Render Dashboard → **New +** → **Blueprint** → select `aaromal-s/RailGuard-AI`).
+2. Click **Apply** — Render provisions PostgreSQL, builds the container, runs Alembic migrations + demo seeding automatically, and exposes your live HTTPS URL.
+
 ## Quick Start (Docker Compose)
 
 1. Copy environment settings:

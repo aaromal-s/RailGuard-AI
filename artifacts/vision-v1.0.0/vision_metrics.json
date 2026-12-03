@@ -1,0 +1,399 @@
+{
+  "version_tag": "vision-v1.0.0",
+  "selected_model": "HistGradientBoostingClassifier",
+  "train_patches": 3860,
+  "valid_patches": 2837,
+  "test_patches": 1492,
+  "candidate_validation": {
+    "RandomForestClassifier": {
+      "val_accuracy": 0.7363,
+      "val_macro_f1": 0.7134
+    },
+    "ExtraTreesClassifier": {
+      "val_accuracy": 0.7363,
+      "val_macro_f1": 0.6337
+    },
+    "HistGradientBoostingClassifier": {
+      "val_accuracy": 0.7557,
+      "val_macro_f1": 0.7502
+    }
+  },
+  "test_accuracy": 0.7761,
+  "test_macro_f1": 0.739,
+  "critical_severity_recall": 0.8885,
+  "present_test_classes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "per_class_test": {
+    "1": {
+      "name": "Rail Head Flaking / Gauge Spalling",
+      "severity": "Warning",
+      "precision": 0.9401,
+      "recall": 0.896,
+      "f1": 0.9175,
+      "support": 298
+    },
+    "2": {
+      "name": "Minor Surface Pitting",
+      "severity": "Warning",
+      "precision": 0.6926,
+      "recall": 0.7639,
+      "f1": 0.7265,
+      "support": 233
+    },
+    "3": {
+      "name": "Surface Corrosion / Rust Patch",
+      "severity": "Warning",
+      "precision": 0.7391,
+      "recall": 0.758,
+      "f1": 0.7484,
+      "support": 157
+    },
+    "4": {
+      "name": "Rail Joint Gap / Bolt Defect",
+      "severity": "Critical",
+      "precision": 0.5789,
+      "recall": 1.0,
+      "f1": 0.7333,
+      "support": 11
+    },
+    "5": {
+      "name": "Missing Fastener / Clip",
+      "severity": "Critical",
+      "precision": 0.5455,
+      "recall": 0.75,
+      "f1": 0.6316,
+      "support": 8
+    },
+    "6": {
+      "name": "Rail Head Squat / Shelling",
+      "severity": "Critical",
+      "precision": 0.9059,
+      "recall": 0.8619,
+      "f1": 0.8834,
+      "support": 268
+    },
+    "7": {
+      "name": "Running-Band Spalling / Wear",
+      "severity": "Warning",
+      "precision": 0.5415,
+      "recall": 0.6425,
+      "f1": 0.5877,
+      "support": 193
+    },
+    "8": {
+      "name": "Edge Chipping / Battering",
+      "severity": "Warning",
+      "precision": 0.6667,
+      "recall": 0.4823,
+      "f1": 0.5597,
+      "support": 141
+    },
+    "9": {
+      "name": "Head Check / Longitudinal Groove",
+      "severity": "Warning",
+      "precision": 0.8851,
+      "recall": 0.8415,
+      "f1": 0.8627,
+      "support": 183
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "matrix": [
+      [
+        267,
+        2,
+        8,
+        2,
+        1,
+        1,
+        2,
+        3,
+        12
+      ],
+      [
+        0,
+        178,
+        12,
+        2,
+        0,
+        11,
+        24,
+        6,
+        0
+      ],
+      [
+        0,
+        15,
+        119,
+        0,
+        0,
+        0,
+        19,
+        2,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        11,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        6,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        2,
+        17,
+        0,
+        2,
+        4,
+        231,
+        8,
+        2,
+        2
+      ],
+      [
+        4,
+        30,
+        11,
+        1,
+        0,
+        6,
+        124,
+        16,
+        1
+      ],
+      [
+        2,
+        10,
+        6,
+        0,
+        0,
+        3,
+        50,
+        68,
+        2
+      ],
+      [
+        9,
+        5,
+        5,
+        0,
+        0,
+        3,
+        2,
+        5,
+        154
+      ]
+    ]
+  },
+  "dataset_report": {
+    "available": true,
+    "dataset_path": "dataset\\Multi-class defects in railway tracks\\rail defects detection.yolov8\\rail defects detection.v18i.yolov8",
+    "image_resolution": "640x640",
+    "total_images": 7697,
+    "total_boxes": 35549,
+    "splits": {
+      "train": {
+        "image_files": 6781,
+        "label_files": 6691,
+        "paired_samples": 6681,
+        "images_without_label": 100,
+        "orphan_labels_without_image": 10,
+        "empty_label_files": 25,
+        "total_boxes": 31217,
+        "avg_boxes_per_paired_image": 4.67,
+        "median_box_area_ratio": 0.0068,
+        "class_box_counts": {
+          "0": 138,
+          "1": 5241,
+          "2": 4199,
+          "3": 4190,
+          "4": 363,
+          "5": 480,
+          "6": 5501,
+          "7": 4336,
+          "8": 3208,
+          "9": 3561
+        }
+      },
+      "valid": {
+        "image_files": 606,
+        "label_files": 616,
+        "paired_samples": 606,
+        "images_without_label": 0,
+        "orphan_labels_without_image": 10,
+        "empty_label_files": 6,
+        "total_boxes": 2838,
+        "avg_boxes_per_paired_image": 4.68,
+        "median_box_area_ratio": 0.0052,
+        "class_box_counts": {
+          "0": 0,
+          "1": 489,
+          "2": 422,
+          "3": 390,
+          "4": 22,
+          "5": 22,
+          "6": 476,
+          "7": 416,
+          "8": 305,
+          "9": 296
+        }
+      },
+      "test": {
+        "image_files": 310,
+        "label_files": 310,
+        "paired_samples": 300,
+        "images_without_label": 10,
+        "orphan_labels_without_image": 10,
+        "empty_label_files": 3,
+        "total_boxes": 1494,
+        "avg_boxes_per_paired_image": 4.98,
+        "median_box_area_ratio": 0.0056,
+        "class_box_counts": {
+          "0": 0,
+          "1": 298,
+          "2": 234,
+          "3": 157,
+          "4": 11,
+          "5": 8,
+          "6": 268,
+          "7": 193,
+          "8": 141,
+          "9": 184
+        }
+      }
+    },
+    "class_distribution": [
+      {
+        "class_id": 0,
+        "name": "Broken Rail / Weld Fracture",
+        "severity": "Critical",
+        "train_boxes": 138,
+        "valid_boxes": 0,
+        "test_boxes": 0,
+        "total_boxes": 138
+      },
+      {
+        "class_id": 1,
+        "name": "Rail Head Flaking / Gauge Spalling",
+        "severity": "Warning",
+        "train_boxes": 5241,
+        "valid_boxes": 489,
+        "test_boxes": 298,
+        "total_boxes": 6028
+      },
+      {
+        "class_id": 2,
+        "name": "Minor Surface Pitting",
+        "severity": "Warning",
+        "train_boxes": 4199,
+        "valid_boxes": 422,
+        "test_boxes": 234,
+        "total_boxes": 4855
+      },
+      {
+        "class_id": 3,
+        "name": "Surface Corrosion / Rust Patch",
+        "severity": "Warning",
+        "train_boxes": 4190,
+        "valid_boxes": 390,
+        "test_boxes": 157,
+        "total_boxes": 4737
+      },
+      {
+        "class_id": 4,
+        "name": "Rail Joint Gap / Bolt Defect",
+        "severity": "Critical",
+        "train_boxes": 363,
+        "valid_boxes": 22,
+        "test_boxes": 11,
+        "total_boxes": 396
+      },
+      {
+        "class_id": 5,
+        "name": "Missing Fastener / Clip",
+        "severity": "Critical",
+        "train_boxes": 480,
+        "valid_boxes": 22,
+        "test_boxes": 8,
+        "total_boxes": 510
+      },
+      {
+        "class_id": 6,
+        "name": "Rail Head Squat / Shelling",
+        "severity": "Critical",
+        "train_boxes": 5501,
+        "valid_boxes": 476,
+        "test_boxes": 268,
+        "total_boxes": 6245
+      },
+      {
+        "class_id": 7,
+        "name": "Running-Band Spalling / Wear",
+        "severity": "Warning",
+        "train_boxes": 4336,
+        "valid_boxes": 416,
+        "test_boxes": 193,
+        "total_boxes": 4945
+      },
+      {
+        "class_id": 8,
+        "name": "Edge Chipping / Battering",
+        "severity": "Warning",
+        "train_boxes": 3208,
+        "valid_boxes": 305,
+        "test_boxes": 141,
+        "total_boxes": 3654
+      },
+      {
+        "class_id": 9,
+        "name": "Head Check / Longitudinal Groove",
+        "severity": "Warning",
+        "train_boxes": 3561,
+        "valid_boxes": 296,
+        "test_boxes": 184,
+        "total_boxes": 4041
+      }
+    ],
+    "data_quality_notes": [
+      "No data.yaml class-name file was included in the folder; class IDs 0-9 are documented from visual inspection and source filenames (e.g. Broken_rail_weld).",
+      "Train split has 100 images without matching label files and 10 orphan label files.",
+      "Valid split has 10 orphan label files; Test split has 10 unlabeled images and 10 orphan labels.",
+      "Class imbalance is pronounced: Class 0 (Broken Rail) has 138 train boxes and 0 in valid/test, while Class 6 has 5,501 train boxes."
+    ]
+  }
+}

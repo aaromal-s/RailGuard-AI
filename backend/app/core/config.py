@@ -2,6 +2,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 import yaml
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -33,6 +34,17 @@ class Settings(BaseSettings):
     worker_poll_interval_seconds: float = 1.5
     worker_lease_seconds: int = 60
     worker_max_attempts: int = 3
+    embedded_worker: bool = False
+
+    @field_validator("database_url", mode="before")
+    @classmethod
+    def _normalize_postgres_driver(cls, v: Any) -> Any:
+        if isinstance(v, str):
+            if v.startswith("postgres://"):
+                return "postgresql+psycopg://" + v[len("postgres://") :]
+            if v.startswith("postgresql://") and "+psycopg" not in v:
+                return "postgresql+psycopg://" + v[len("postgresql://") :]
+        return v
 
     @property
     def artifacts_path(self) -> Path:

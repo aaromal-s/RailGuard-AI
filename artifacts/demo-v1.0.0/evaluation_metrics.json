@@ -1,0 +1,953 @@
+{
+  "version_tag": "demo-v1.0.0",
+  "eda_summary": {
+    "total_rows": 457,
+    "class_distribution": {
+      "Normal": 65,
+      "Low": 132,
+      "Moderate": 113,
+      "High": 147
+    },
+    "missingness_rates": {
+      "gauge_deviation_mm": 0.0832,
+      "longitudinal_level_abs_max_mm": 0.0,
+      "alignment_deviation_mm": 0.0635,
+      "cross_level_mm": 0.081,
+      "twist_mm": 0.0832,
+      "twist_base_m": 0.0832,
+      "segment_length_m": 0.0,
+      "traffic_exposure_value": 0.0,
+      "prev_longitudinal_mm": 0.0547,
+      "recent_longitudinal_change_mm": 0.0547,
+      "observation_gap_days": 0.0547,
+      "days_since_last_maintenance": 0.0088,
+      "measurement_basis": 0.0,
+      "track_type": 0.0
+    },
+    "geometry_summary_and_outliers": {
+      "longitudinal_level_abs_max_mm": {
+        "count": 457,
+        "mean": 12.05,
+        "std": 5.702,
+        "min": 3.21,
+        "max": 30.27,
+        "iqr_outlier_count": 0
+      },
+      "gauge_deviation_mm": {
+        "count": 419,
+        "mean": 1.369,
+        "std": 6.293,
+        "min": -14.84,
+        "max": 12.96,
+        "iqr_outlier_count": 0
+      },
+      "alignment_deviation_mm": {
+        "count": 428,
+        "mean": -0.624,
+        "std": 9.662,
+        "min": -22.29,
+        "max": 18.13,
+        "iqr_outlier_count": 0
+      },
+      "cross_level_mm": {
+        "count": 420,
+        "mean": 0.072,
+        "std": 7.037,
+        "min": -13.76,
+        "max": 16.25,
+        "iqr_outlier_count": 0
+      },
+      "twist_mm": {
+        "count": 419,
+        "mean": -0.169,
+        "std": 6.069,
+        "min": -13.13,
+        "max": 12.6,
+        "iqr_outlier_count": 0
+      }
+    },
+    "repeat_visit_intervals": {
+      "count": 432,
+      "median_days": 29.0,
+      "min_days": 27.0,
+      "max_days": 36.0
+    },
+    "top_longitudinal_correlations": {
+      "gauge_deviation_mm": 0.06,
+      "longitudinal_level_abs_max_mm": 1.0,
+      "alignment_deviation_mm": -0.111,
+      "cross_level_mm": -0.016,
+      "twist_mm": -0.018,
+      "twist_base_m": 0.0,
+      "segment_length_m": 0.0,
+      "traffic_exposure_value": -0.006,
+      "prev_longitudinal_mm": 0.79,
+      "recent_longitudinal_change_mm": 0.351,
+      "observation_gap_days": 0.058,
+      "days_since_last_maintenance": 0.357
+    }
+  },
+  "classification": {
+    "selected_model": "BaggingClassifier",
+    "rule_agreement_on_test": 0.9882,
+    "test_support_total": 85,
+    "models": {
+      "MajorityBaseline": {
+        "accuracy": 0.2235,
+        "macro_f1": 0.0913,
+        "high_recall": 0.0,
+        "high_underpredicted_count": 54,
+        "ovr_roc_auc": 0.5,
+        "roc_auc_note": "Computed (one-vs-rest macro)",
+        "per_class": {
+          "Normal": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          },
+          "Low": {
+            "precision": 0.2235,
+            "recall": 1.0,
+            "f1": 0.3654,
+            "support": 19
+          },
+          "Moderate": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          },
+          "High": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 54
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "Normal",
+            "Low",
+            "Moderate",
+            "High"
+          ],
+          "matrix": [
+            [
+              0,
+              4,
+              0,
+              0
+            ],
+            [
+              0,
+              19,
+              0,
+              0
+            ],
+            [
+              0,
+              8,
+              0,
+              0
+            ],
+            [
+              0,
+              54,
+              0,
+              0
+            ]
+          ]
+        },
+        "val_macro_f1": 0.0927
+      },
+      "RuleBaseline": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "high_recall": 1.0,
+        "high_underpredicted_count": 0,
+        "ovr_roc_auc": null,
+        "roc_auc_note": "Unavailable for deterministic/non-probabilistic baseline",
+        "per_class": {
+          "Normal": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "Low": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 19
+          },
+          "Moderate": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "High": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 54
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "Normal",
+            "Low",
+            "Moderate",
+            "High"
+          ],
+          "matrix": [
+            [
+              4,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              19,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              8,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              54
+            ]
+          ]
+        },
+        "val_macro_f1": 0.9954
+      },
+      "LogisticRegression": {
+        "accuracy": 0.9176,
+        "macro_f1": 0.8533,
+        "high_recall": 0.9444,
+        "high_underpredicted_count": 3,
+        "ovr_roc_auc": 0.5034,
+        "roc_auc_note": "Computed (one-vs-rest macro)",
+        "per_class": {
+          "Normal": {
+            "precision": 0.6667,
+            "recall": 1.0,
+            "f1": 0.8,
+            "support": 4
+          },
+          "Low": {
+            "precision": 1.0,
+            "recall": 0.8421,
+            "f1": 0.9143,
+            "support": 19
+          },
+          "Moderate": {
+            "precision": 0.6364,
+            "recall": 0.875,
+            "f1": 0.7368,
+            "support": 8
+          },
+          "High": {
+            "precision": 0.9808,
+            "recall": 0.9444,
+            "f1": 0.9623,
+            "support": 54
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "Normal",
+            "Low",
+            "Moderate",
+            "High"
+          ],
+          "matrix": [
+            [
+              4,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              16,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              7,
+              1
+            ],
+            [
+              0,
+              0,
+              3,
+              51
+            ]
+          ]
+        },
+        "val_macro_f1": 0.7493,
+        "best_params": {
+          "classifier__C": 10.0
+        }
+      },
+      "DecisionTree": {
+        "accuracy": 0.9882,
+        "macro_f1": 0.9655,
+        "high_recall": 1.0,
+        "high_underpredicted_count": 0,
+        "ovr_roc_auc": 0.6398,
+        "roc_auc_note": "Computed (one-vs-rest macro)",
+        "per_class": {
+          "Normal": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1": 0.8889,
+            "support": 4
+          },
+          "Low": {
+            "precision": 1.0,
+            "recall": 0.9474,
+            "f1": 0.973,
+            "support": 19
+          },
+          "Moderate": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "High": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 54
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "Normal",
+            "Low",
+            "Moderate",
+            "High"
+          ],
+          "matrix": [
+            [
+              4,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              18,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              8,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              54
+            ]
+          ]
+        },
+        "val_macro_f1": 0.7794,
+        "best_params": {
+          "classifier__max_depth": 6,
+          "classifier__min_samples_leaf": 4
+        }
+      },
+      "BaggingClassifier": {
+        "accuracy": 0.9882,
+        "macro_f1": 0.9655,
+        "high_recall": 1.0,
+        "high_underpredicted_count": 0,
+        "ovr_roc_auc": 0.6399,
+        "roc_auc_note": "Computed (one-vs-rest macro)",
+        "per_class": {
+          "Normal": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1": 0.8889,
+            "support": 4
+          },
+          "Low": {
+            "precision": 1.0,
+            "recall": 0.9474,
+            "f1": 0.973,
+            "support": 19
+          },
+          "Moderate": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "High": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 54
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "Normal",
+            "Low",
+            "Moderate",
+            "High"
+          ],
+          "matrix": [
+            [
+              4,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              18,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              8,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              54
+            ]
+          ]
+        },
+        "val_macro_f1": 0.807,
+        "best_params": {
+          "classifier__n_estimators": 25,
+          "classifier__max_samples": 0.7,
+          "classifier__estimator__min_samples_leaf": 2,
+          "classifier__estimator__max_depth": 6
+        }
+      }
+    },
+    "selected_metrics": {
+      "accuracy": 0.9882,
+      "macro_f1": 0.9655,
+      "high_recall": 1.0,
+      "high_underpredicted_count": 0,
+      "ovr_roc_auc": 0.6399,
+      "roc_auc_note": "Computed (one-vs-rest macro)",
+      "per_class": {
+        "Normal": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8889,
+          "support": 4
+        },
+        "Low": {
+          "precision": 1.0,
+          "recall": 0.9474,
+          "f1": 0.973,
+          "support": 19
+        },
+        "Moderate": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 8
+        },
+        "High": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 54
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "Normal",
+          "Low",
+          "Moderate",
+          "High"
+        ],
+        "matrix": [
+          [
+            4,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            18,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            54
+          ]
+        ]
+      },
+      "val_macro_f1": 0.807,
+      "best_params": {
+        "classifier__n_estimators": 25,
+        "classifier__max_samples": 0.7,
+        "classifier__estimator__min_samples_leaf": 2,
+        "classifier__estimator__max_depth": 6
+      }
+    },
+    "permutation_importance": [
+      {
+        "feature": "longitudinal_level_abs_max_mm",
+        "label": "Longitudinal level abs max (mm)",
+        "importance_mean": 0.6985,
+        "importance_std": 0.0336
+      },
+      {
+        "feature": "alignment_deviation_mm",
+        "label": "Alignment deviation (mm)",
+        "importance_mean": 0.0238,
+        "importance_std": 0.0114
+      },
+      {
+        "feature": "gauge_deviation_mm",
+        "label": "Gauge deviation (mm)",
+        "importance_mean": 0.0,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "cross_level_mm",
+        "label": "Cross level (mm)",
+        "importance_mean": 0.0,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "twist_mm",
+        "label": "Track twist (mm)",
+        "importance_mean": 0.0,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "twist_base_m",
+        "label": "Twist measurement base (m)",
+        "importance_mean": 0.0,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "segment_length_m",
+        "label": "Segment length (m)",
+        "importance_mean": 0.0,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "traffic_exposure_value",
+        "label": "Traffic exposure (MGT/yr)",
+        "importance_mean": 0.0,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "prev_longitudinal_mm",
+        "label": "Previous comparable longitudinal level (mm)",
+        "importance_mean": 0.0,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "recent_longitudinal_change_mm",
+        "label": "Recent longitudinal change (mm)",
+        "importance_mean": 0.0,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "observation_gap_days",
+        "label": "Days since previous inspection",
+        "importance_mean": 0.0,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "days_since_last_maintenance",
+        "label": "Days since last geometry repair",
+        "importance_mean": 0.0,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "measurement_basis",
+        "label": "Measurement basis",
+        "importance_mean": 0.0,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "track_type",
+        "label": "Track type",
+        "importance_mean": 0.0,
+        "importance_std": 0.0
+      }
+    ],
+    "learning_curve": [
+      {
+        "train_fraction": 0.35,
+        "train_rows": 130,
+        "train_macro_f1": 0.9775,
+        "test_macro_f1": 0.5196
+      },
+      {
+        "train_fraction": 0.55,
+        "train_rows": 204,
+        "train_macro_f1": 0.9679,
+        "test_macro_f1": 0.8906
+      },
+      {
+        "train_fraction": 0.75,
+        "train_rows": 279,
+        "train_macro_f1": 0.9745,
+        "test_macro_f1": 0.9655
+      },
+      {
+        "train_fraction": 1.0,
+        "train_rows": 372,
+        "train_macro_f1": 0.9759,
+        "test_macro_f1": 0.9655
+      }
+    ],
+    "validation_curve": [
+      {
+        "param_name": "max_depth",
+        "param_value": 2,
+        "train_macro_f1": 0.6494,
+        "val_macro_f1": 0.6114
+      },
+      {
+        "param_name": "max_depth",
+        "param_value": 3,
+        "train_macro_f1": 0.9628,
+        "val_macro_f1": 0.7638
+      },
+      {
+        "param_name": "max_depth",
+        "param_value": 4,
+        "train_macro_f1": 0.9727,
+        "val_macro_f1": 0.7675
+      },
+      {
+        "param_name": "max_depth",
+        "param_value": 6,
+        "train_macro_f1": 0.9883,
+        "val_macro_f1": 0.7824
+      },
+      {
+        "param_name": "max_depth",
+        "param_value": 8,
+        "train_macro_f1": 1.0,
+        "val_macro_f1": 0.7824
+      },
+      {
+        "param_name": "max_depth",
+        "param_value": 10,
+        "train_macro_f1": 1.0,
+        "val_macro_f1": 0.7824
+      }
+    ]
+  },
+  "regression": {
+    "eligible_pair_count": 412,
+    "train_pair_count": 334,
+    "test_pair_count": 55,
+    "horizon_days": 30,
+    "window_days": [
+      23,
+      37
+    ],
+    "selected_model": "RidgeRegression",
+    "selected_metrics": {
+      "pair_count": 55,
+      "mae_mm": 3.2423,
+      "rmse_mm": 3.8272,
+      "worsening_pair_count": 55,
+      "worsening_mae_mm": 3.2423,
+      "val_mae_mm": 2.1576,
+      "best_params": {
+        "regressor__alpha": 0.5
+      }
+    },
+    "models": {
+      "LastMeasurementBaseline": {
+        "pair_count": 55,
+        "mae_mm": 1.6562,
+        "rmse_mm": 1.9967,
+        "worsening_pair_count": 55,
+        "worsening_mae_mm": 1.6562,
+        "val_mae_mm": 2.4255
+      },
+      "RidgeRegression": {
+        "pair_count": 55,
+        "mae_mm": 3.2423,
+        "rmse_mm": 3.8272,
+        "worsening_pair_count": 55,
+        "worsening_mae_mm": 3.2423,
+        "val_mae_mm": 2.1576,
+        "best_params": {
+          "regressor__alpha": 0.5
+        }
+      },
+      "RandomForestRegressor": {
+        "pair_count": 55,
+        "mae_mm": 5.2175,
+        "rmse_mm": 9.4363,
+        "worsening_pair_count": 55,
+        "worsening_mae_mm": 5.2175,
+        "val_mae_mm": 2.5836,
+        "best_params": {
+          "regressor__n_estimators": 80,
+          "regressor__min_samples_leaf": 4,
+          "regressor__max_depth": 6
+        }
+      }
+    }
+  },
+  "corridor_timeseries": {
+    "status": "available",
+    "status_reason": "Corridor forecast generated with ARIMA over 18 contiguous covered months.",
+    "observed_periods": 18,
+    "coverage_ratio": 0.9931,
+    "observed_series": [
+      {
+        "period": "2025-06",
+        "period_start": "2025-06-01T00:00:00Z",
+        "median_mm": 4.47,
+        "p90_mm": 5.811,
+        "observed_segments": 24,
+        "coverage_ratio": 1.0
+      },
+      {
+        "period": "2025-07",
+        "period_start": "2025-07-01T00:00:00Z",
+        "median_mm": 5.885,
+        "p90_mm": 7.415,
+        "observed_segments": 24,
+        "coverage_ratio": 1.0
+      },
+      {
+        "period": "2025-08",
+        "period_start": "2025-08-01T00:00:00Z",
+        "median_mm": 7.18,
+        "p90_mm": 8.675,
+        "observed_segments": 24,
+        "coverage_ratio": 1.0
+      },
+      {
+        "period": "2025-09",
+        "period_start": "2025-09-01T00:00:00Z",
+        "median_mm": 8.355,
+        "p90_mm": 9.964,
+        "observed_segments": 24,
+        "coverage_ratio": 1.0
+      },
+      {
+        "period": "2025-10",
+        "period_start": "2025-10-01T00:00:00Z",
+        "median_mm": 10.04,
+        "p90_mm": 12.678,
+        "observed_segments": 24,
+        "coverage_ratio": 1.0
+      },
+      {
+        "period": "2025-11",
+        "period_start": "2025-11-01T00:00:00Z",
+        "median_mm": 11.73,
+        "p90_mm": 17.22,
+        "observed_segments": 21,
+        "coverage_ratio": 0.875
+      },
+      {
+        "period": "2025-12",
+        "period_start": "2025-12-01T00:00:00Z",
+        "median_mm": 13.475,
+        "p90_mm": 18.836,
+        "observed_segments": 24,
+        "coverage_ratio": 1.0
+      },
+      {
+        "period": "2026-01",
+        "period_start": "2026-01-01T00:00:00Z",
+        "median_mm": 13.765,
+        "p90_mm": 19.273,
+        "observed_segments": 24,
+        "coverage_ratio": 1.0
+      },
+      {
+        "period": "2026-02",
+        "period_start": "2026-02-01T00:00:00Z",
+        "median_mm": 14.58,
+        "p90_mm": 20.509,
+        "observed_segments": 24,
+        "coverage_ratio": 1.0
+      },
+      {
+        "period": "2026-03",
+        "period_start": "2026-03-01T00:00:00Z",
+        "median_mm": 12.51,
+        "p90_mm": 19.125,
+        "observed_segments": 24,
+        "coverage_ratio": 1.0
+      },
+      {
+        "period": "2026-04",
+        "period_start": "2026-04-01T00:00:00Z",
+        "median_mm": 13.52,
+        "p90_mm": 20.228,
+        "observed_segments": 24,
+        "coverage_ratio": 1.0
+      },
+      {
+        "period": "2026-05",
+        "period_start": "2026-05-01T00:00:00Z",
+        "median_mm": 14.885,
+        "p90_mm": 21.87,
+        "observed_segments": 24,
+        "coverage_ratio": 1.0
+      },
+      {
+        "period": "2026-06",
+        "period_start": "2026-06-01T00:00:00Z",
+        "median_mm": 14.445,
+        "p90_mm": 19.914,
+        "observed_segments": 24,
+        "coverage_ratio": 1.0
+      },
+      {
+        "period": "2026-07",
+        "period_start": "2026-07-01T00:00:00Z",
+        "median_mm": 13.695,
+        "p90_mm": 19.961,
+        "observed_segments": 24,
+        "coverage_ratio": 1.0
+      },
+      {
+        "period": "2026-08",
+        "period_start": "2026-08-01T00:00:00Z",
+        "median_mm": 14.335,
+        "p90_mm": 21.101,
+        "observed_segments": 24,
+        "coverage_ratio": 1.0
+      },
+      {
+        "period": "2026-09",
+        "period_start": "2026-09-01T00:00:00Z",
+        "median_mm": 16.32,
+        "p90_mm": 22.219,
+        "observed_segments": 24,
+        "coverage_ratio": 1.0
+      },
+      {
+        "period": "2026-10",
+        "period_start": "2026-10-01T00:00:00Z",
+        "median_mm": 17.61,
+        "p90_mm": 23.273,
+        "observed_segments": 24,
+        "coverage_ratio": 1.0
+      },
+      {
+        "period": "2026-11",
+        "period_start": "2026-11-01T00:00:00Z",
+        "median_mm": 18.885,
+        "p90_mm": 24.698,
+        "observed_segments": 24,
+        "coverage_ratio": 1.0
+      }
+    ],
+    "forecast_series": [
+      {
+        "period": "2026-12",
+        "period_start": "2026-12-01T00:00:00Z",
+        "forecast_mm": 19.526,
+        "ci_lower_mm": 17.269,
+        "ci_upper_mm": 21.782,
+        "model": "ARIMA"
+      },
+      {
+        "period": "2027-01",
+        "period_start": "2027-01-01T00:00:00Z",
+        "forecast_mm": 19.848,
+        "ci_lower_mm": 15.775,
+        "ci_upper_mm": 23.92,
+        "model": "ARIMA"
+      },
+      {
+        "period": "2027-02",
+        "period_start": "2027-02-01T00:00:00Z",
+        "forecast_mm": 20.009,
+        "ci_lower_mm": 14.329,
+        "ci_upper_mm": 25.69,
+        "model": "ARIMA"
+      }
+    ],
+    "backtest_metrics": {
+      "selected_model": "ARIMA",
+      "arima_order": [
+        1,
+        1,
+        0
+      ],
+      "backtest_origins": [
+        "2026-06",
+        "2026-07",
+        "2026-08",
+        "2026-09",
+        "2026-10",
+        "2026-11"
+      ],
+      "trailing_ma_3": {
+        "mae_mm": 1.5311,
+        "rmse_mm": 1.8921
+      },
+      "arima": {
+        "mae_mm": 0.9058,
+        "rmse_mm": 1.0045
+      },
+      "sarima": null,
+      "sarima_note": "SARIMA skipped: fewer than 24 consecutive seasonal months available."
+    }
+  },
+  "queue_replay": {
+    "capacity_k": 6,
+    "waves_evaluated": 4,
+    "outcome_definition": "Capture of later-verified High or Moderate segments within top-K per monthly review wave",
+    "total_verified_priority_cases": 62,
+    "total_verified_high_cases": 54,
+    "policy_priority_captured": 24,
+    "severity_only_priority_captured": 24,
+    "policy_capture_rate": 0.3871,
+    "severity_only_capture_rate": 0.3871,
+    "policy_high_captured": 24,
+    "severity_only_high_captured": 24
+  }
+}

@@ -23,5 +23,9 @@ test-results/
 # Generated binary model artifacts & private/large datasets
 artifacts/*
 !artifacts/.gitkeep
+!artifacts/demo-v1.0.0/
+!artifacts/demo-v1.0.0/*
+!artifacts/vision-v1.0.0/
+!artifacts/vision-v1.0.0/*
 data/private/
 dataset/

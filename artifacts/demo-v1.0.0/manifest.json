@@ -1,0 +1,51 @@
+  {
+    "version_tag": "demo-v1.0.0",
+    "schema_version": "1.0.0",
+    "classifier_name": "BaggingClassifier",
+    "regressor_name": "RidgeRegression",
+    "timeseries_name": "ARIMA",
+    "feature_list": [
+      "gauge_deviation_mm",
+      "longitudinal_level_abs_max_mm",
+      "alignment_deviation_mm",
+      "cross_level_mm",
+      "twist_mm",
+      "twist_base_m",
+      "segment_length_m",
+      "traffic_exposure_value",
+      "prev_longitudinal_mm",
+      "recent_longitudinal_change_mm",
+      "observation_gap_days",
+      "days_since_last_maintenance",
+      "measurement_basis",
+      "track_type"
+    ],
+    "class_order": [
+      "Normal",
+      "Low",
+      "Moderate",
+      "High"
+    ],
+    "horizon_days": 30,
+    "training_period_start": "2025-06-08T00:00:00+00:00",
+    "training_period_end": "2026-08-17T00:00:00+00:00",
+    "test_period_start": "2026-08-18T00:00:00+00:00",
+    "test_period_end": "2026-11-19T00:00:00+00:00",
+    "provenance": {
+      "data_source": "synthetic_academic_demo",
+      "label_source": "Documented rule-seeded and inspector-verified severity labels",
+      "rule_agreement_on_test": 0.9882,
+      "snapshot_row_count": 457,
+      "labeled_row_count": 457,
+      "train_rows": 372,
+      "test_rows": 85
+    },
+    "library_versions": {
+      "python": "3.14.4",
+      "scikit_learn": "1.8.0",
+      "pandas": "2.3.3",
+      "numpy": "2.4.4",
+      "statsmodels": "0.14.6",
+      "shap": "0.54.1"
+    }
+  }
