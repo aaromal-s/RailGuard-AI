@@ -107,3 +107,80 @@ export function computeCompositeRiskIndex(
 
   return { score, geometryPts, visionPts, tier };
 }
+
+export interface ProjectedSegmentLine {
+  segment: SegmentSummary;
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+  midX: number;
+  midY: number;
+  lonLatMid: [number, number];
+}
+
+/**
+ * Projects real segment LineString GeoJSON coordinates ([lon, lat]) cleanly into SVG space.
+ */
+export function projectSegmentsGeoJson(
+  segments: SegmentSummary[],
+  width: number,
+  height: number,
+  padding = 36
+): { lines: ProjectedSegmentLine[]; minLon: number; maxLon: number; minLat: number; maxLat: number } {
+  const coords: Array<[number, number]> = [];
+  segments.forEach((seg) => {
+    const pts = seg.geometry_geojson?.coordinates;
+    if (pts && pts.length >= 2) {
+      coords.push([pts[0][0], pts[0][1]], [pts[pts.length - 1][0], pts[pts.length - 1][1]]);
+    }
+  });
+
+  if (coords.length === 0) {
+    return { lines: [], minLon: 0, maxLon: 1, minLat: 0, maxLat: 1 };
+  }
+
+  let minLon = Infinity;
+  let maxLon = -Infinity;
+  let minLat = Infinity;
+  let maxLat = -Infinity;
+  coords.forEach(([lon, lat]) => {
+    if (lon < minLon) minLon = lon;
+    if (lon > maxLon) maxLon = lon;
+    if (lat < minLat) minLat = lat;
+    if (lat > maxLat) maxLat = lat;
+  });
+
+  const lonSpan = Math.max(0.0001, maxLon - minLon);
+  const latSpan = Math.max(0.0001, maxLat - minLat);
+  const innerW = width - padding * 2;
+  const innerH = height - padding * 2;
+
+  const project = ([lon, lat]: [number, number]): [number, number] => [
+    padding + ((lon - minLon) / lonSpan) * innerW,
+    padding + ((maxLat - lat) / latSpan) * innerH,
+  ];
+
+  const lines: ProjectedSegmentLine[] = segments.flatMap((seg) => {
+    const pts = seg.geometry_geojson?.coordinates;
+    if (!pts || pts.length < 2) return [];
+    const start = pts[0] as [number, number];
+    const end = pts[pts.length - 1] as [number, number];
+    const [x1, y1] = project(start);
+    const [x2, y2] = project(end);
+    return [
+      {
+        segment: seg,
+        x1,
+        y1,
+        x2,
+        y2,
+        midX: (x1 + x2) / 2,
+        midY: (y1 + y2) / 2,
+        lonLatMid: [(start[0] + end[0]) / 2, (start[1] + end[1]) / 2],
+      },
+    ];
+  });
+
+  return { lines, minLon, maxLon, minLat, maxLat };
+}

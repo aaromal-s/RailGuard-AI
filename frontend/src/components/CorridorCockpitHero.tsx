@@ -12,7 +12,6 @@ import {
   Eye,
   ExternalLink,
   Gauge,
-  Layers,
   Map as MapIcon,
   Pause,
   Play,
@@ -25,6 +24,10 @@ import {
 import {
   Area,
   AreaChart,
+  CartesianGrid,
+  Line,
+  LineChart,
+  ReferenceLine,
   ResponsiveContainer,
   Tooltip as RechartsTooltip,
   XAxis,
@@ -41,19 +44,22 @@ import {
 import {
   railguardService,
   type CorridorTimelineResponse,
+  type ImageDefectBox,
   type RecentVisionSummary,
+  type VisionSampleItem,
 } from "../lib/railguardService";
 import {
   computeCompositeRiskIndex,
   computeTqiScore,
   computeTsrAdvisory,
   formatPeriodShort,
+  projectSegmentsGeoJson,
 } from "../lib/trackEngineering";
 import { QuickWorkOrderModal } from "./QuickWorkOrderModal";
 import { SeverityBadge } from "./SeverityBadge";
 import { VerificationBadge } from "./StatusBadge";
 
-type CockpitMode = "exceptions" | "map" | "aerial";
+type CockpitMode = "exceptions" | "map" | "tqi";
 
 interface Props {
   segments: SegmentSummary[];
@@ -67,14 +73,12 @@ interface Props {
   onOpenDrawer: (segmentId: number) => void;
 }
 
-const PIN_POSITIONS: Array<{ x: number; y: number }> = [
-  { x: 38, y: 66 },
-  { x: 46, y: 48 },
-  { x: 56, y: 31 },
-  { x: 65, y: 22 },
-  { x: 75, y: 44 },
-  { x: 84, y: 58 },
-];
+function gradeStroke(grade: string | null | undefined): string {
+  if (grade === "High") return "#dc2626";
+  if (grade === "Moderate") return "#F97316";
+  if (grade === "Low") return "#3b82f6";
+  return "#16a34a";
+}
 
 function buildBurstWaveformSamples(
   amplitudeMm: number,
@@ -163,7 +167,6 @@ function MicroWaveformChannel({ label, value, seed, criticalLimit }: WaveformCha
         }}
         onMouseLeave={() => setHoverIdx(null)}
       >
-        {/* EN Alert & Intervention subtle guide bands */}
         <line x1="0" y1="6" x2="240" y2="6" stroke="#ef4444" strokeWidth="0.5" strokeDasharray="3 4" strokeOpacity="0.45" />
         <line x1="0" y1="14" x2="240" y2="14" stroke="#292524" strokeWidth="0.7" strokeDasharray="2 3" />
         <line x1="0" y1="22" x2="240" y2="22" stroke="#ef4444" strokeWidth="0.5" strokeDasharray="3 4" strokeOpacity="0.45" />
@@ -187,6 +190,65 @@ function MicroWaveformChannel({ label, value, seed, criticalLimit }: WaveformCha
   );
 }
 
+function DatasetImageWithBoxes({
+  sample,
+  showBoxes,
+  zoom,
+  compact = false,
+}: {
+  sample?: VisionSampleItem;
+  showBoxes: boolean;
+  zoom?: boolean;
+  compact?: boolean;
+}) {
+  if (!sample) {
+    return (
+      <div className="flex h-full w-full items-center justify-center bg-[#080706] text-xs text-slate-400">
+        Loading dataset inspection frame...
+      </div>
+    );
+  }
+  const boxes: ImageDefectBox[] = sample.ground_truth_boxes || [];
+
+  return (
+    <div className="relative h-full w-full overflow-hidden bg-[#080706]">
+      <img
+        src={sample.image_url}
+        alt={`${sample.split} dataset sample ${sample.filename}`}
+        className={`h-full w-full object-cover transition duration-300 ${zoom ? "scale-150" : ""}`}
+      />
+      {showBoxes &&
+        boxes.map((box, idx) => {
+          const isCrit = box.severity === "Critical";
+          return (
+            <div
+              key={box.id || idx}
+              style={{
+                left: `${Math.max(0, Math.min(96, box.xPct))}%`,
+                top: `${Math.max(0, Math.min(96, box.yPct))}%`,
+                width: `${Math.max(4, Math.min(100 - box.xPct, box.wPct))}%`,
+                height: `${Math.max(4, Math.min(100 - box.yPct, box.hPct))}%`,
+              }}
+              className={`pointer-events-none absolute rounded-sm border-2 ${
+                isCrit ? "border-red-500 bg-red-500/15" : "border-[#FACC15] bg-[#FACC15]/15"
+              }`}
+            >
+              {!compact && idx < 3 ? (
+                <span
+                  className={`absolute -top-4 left-0 whitespace-nowrap rounded px-1 py-0.5 font-mono text-[9px] font-bold shadow ${
+                    isCrit ? "bg-red-600 text-white" : "bg-[#FACC15] text-[#0C0A09]"
+                  }`}
+                >
+                  {box.category}
+                </span>
+              ) : null}
+            </div>
+          );
+        })}
+    </div>
+  );
+}
+
 export function CorridorCockpitHero({
   segments,
   prioritySegments,
@@ -201,6 +263,7 @@ export function CorridorCockpitHero({
   const navigate = useNavigate();
   const [mode, setMode] = useState<CockpitMode>("exceptions");
   const [exceptionCursor, setExceptionCursor] = useState(0);
+  const [manualSampleIdx, setManualSampleIdx] = useState<number | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [playSpeed, setPlaySpeed] = useState<1 | 2>(1);
   const [showRoiBoxes, setShowRoiBoxes] = useState(true);
@@ -224,16 +287,19 @@ export function CorridorCockpitHero({
   }, [segments]);
 
   const chainageOrderedSegments = useMemo(
-    () => [...segments].sort((a, b) => a.start_chainage_m - b.start_chainage_m || a.track_code.localeCompare(b.track_code)),
+    () =>
+      [...segments].sort(
+        (a, b) => a.start_chainage_m - b.start_chainage_m || a.track_code.localeCompare(b.track_code)
+      ),
     [segments]
   );
 
-  // Cab-ride auto-playback across chainage segments
   useEffect(() => {
     if (!isPlaying || chainageOrderedSegments.length === 0) return;
     const timer = window.setInterval(() => {
       const currentIdx = chainageOrderedSegments.findIndex((s) => s.id === selectedSegmentId);
       const nextIdx = currentIdx >= 0 ? (currentIdx + 1) % chainageOrderedSegments.length : 0;
+      setManualSampleIdx(null);
       onSelectSegment(chainageOrderedSegments[nextIdx].id);
     }, playSpeed === 2 ? 950 : 1750);
     return () => window.clearInterval(timer);
@@ -256,13 +322,15 @@ export function CorridorCockpitHero({
 
   const stepException = (delta: number) => {
     setIsPlaying(false);
+    setManualSampleIdx(null);
     if (flaggedSegments.length === 0) return;
     const nextIdx = (activeIndex + delta + flaggedSegments.length) % flaggedSegments.length;
     setExceptionCursor(nextIdx);
     onSelectSegment(flaggedSegments[nextIdx].id);
   };
 
-  const mapPins = useMemo(() => flaggedSegments.slice(0, PIN_POSITIONS.length), [flaggedSegments]);
+  const miniMapProjection = useMemo(() => projectSegmentsGeoJson(segments, 280, 150, 18), [segments]);
+  const mainMapProjection = useMemo(() => projectSegmentsGeoJson(segments, 900, 340, 48), [segments]);
 
   const avgCorridorLong = useMemo(() => {
     const vals = segments
@@ -299,12 +367,38 @@ export function CorridorCockpitHero({
     });
   }, [timeline, activeSegment, avgCorridorLong]);
 
+  const chainageTqiData = useMemo(() => {
+    const byChainage = new Map<number, { chainage: string; upTqi?: number; downTqi?: number }>();
+    segments.forEach((seg) => {
+      const key = seg.start_chainage_m;
+      const existing = byChainage.get(key) || { chainage: `${key}m` };
+      const tqi = computeTqiScore(seg.latest.observed_longitudinal_mm);
+      if (seg.track_code === "UP") existing.upTqi = tqi;
+      else existing.downTqi = tqi;
+      byChainage.set(key, existing);
+    });
+    return [...byChainage.entries()].sort((a, b) => a[0] - b[0]).map((e) => e[1]);
+  }, [segments]);
+
   if (!activeSegment) return null;
 
   const visionSamples = samplesQuery.data?.samples || [];
-  const topSample = visionSamples[activeIndex % Math.max(1, visionSamples.length)];
-  const secondSample = visionSamples[(activeIndex + 2) % Math.max(1, visionSamples.length)];
   const activeVision = visionBySegment[activeSegment.segment_code];
+
+  // Match linked real vision sample if run previously on this segment, otherwise pick deterministic dataset frame
+  const linkedSampleIdx = activeVision?.source
+    ? visionSamples.findIndex((s) => `${s.split}/${s.filename}` === activeVision.source)
+    : -1;
+  const primarySampleIdx =
+    manualSampleIdx !== null && visionSamples[manualSampleIdx]
+      ? manualSampleIdx
+      : linkedSampleIdx >= 0
+        ? linkedSampleIdx
+        : visionSamples.length > 0
+          ? activeIndex % visionSamples.length
+          : 0;
+  const primarySample = visionSamples[primarySampleIdx];
+  const secondarySamples = visionSamples.filter((_, idx) => idx !== primarySampleIdx).slice(0, 2);
 
   const longVal = activeSegment.latest.observed_longitudinal_mm ?? 11.4;
   const alignVal = activeSegment.latest.observed_alignment_mm ?? Number((longVal * 0.62).toFixed(2));
@@ -320,7 +414,10 @@ export function CorridorCockpitHero({
   const activeWoCount = workOrders.filter((w) => w.segment_id === activeSegment.id && w.status !== "Closed").length;
   const closedWoCount = workOrders.filter((w) => w.segment_id === activeSegment.id && w.status === "Closed").length;
 
-  // Compute Tamping Recovery ROI stats from historical Aerial series
+  const activeLineProj = miniMapProjection.lines.find((l) => l.segment.id === activeSegment.id);
+  const coordLat = activeLineProj ? activeLineProj.lonLatMid[1].toFixed(5) : "51.50670";
+  const coordLon = activeLineProj ? activeLineProj.lonLatMid[0].toFixed(5) : "-0.11280";
+
   const tqiPeak = aerialTrendSeries.reduce((m, pt) => Math.max(m, pt.tqi), currentTqi);
   const tqiLow = aerialTrendSeries.reduce((m, pt) => Math.min(m, pt.tqi), currentTqi);
 
@@ -330,7 +427,7 @@ export function CorridorCockpitHero({
         aria-label="Corridor Interactive Visual Cockpit"
         className="liquid-glass-dark animate-fade-up overflow-hidden rounded-2xl border border-stone-800/90 shadow-2xl"
       >
-        {/* Top Floating Pill Switcher + Cab-Ride Playback Controls */}
+        {/* Top Mode Switcher + Cab-Ride Playback Controls */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-800/90 bg-[#080706]/90 px-4 py-2.5">
           <div className="flex flex-wrap items-center gap-2">
             <div className="inline-flex items-center gap-1 rounded-full border border-stone-700/80 bg-[#14110F] p-1 text-xs">
@@ -360,15 +457,15 @@ export function CorridorCockpitHero({
               </button>
               <button
                 type="button"
-                onClick={() => setMode("aerial")}
+                onClick={() => setMode("tqi")}
                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-semibold transition ${
-                  mode === "aerial"
+                  mode === "tqi"
                     ? "bg-[#F97316] text-white shadow-sm"
                     : "text-slate-300 hover:text-[#F8FAFC]"
                 }`}
               >
                 <Compass className="h-3.5 w-3.5" />
-                <span>Aerial TQI Twin</span>
+                <span>Dataset TQI Twin</span>
               </button>
             </div>
 
@@ -383,7 +480,6 @@ export function CorridorCockpitHero({
           </div>
 
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            {/* Cab-Ride Playback Switcher */}
             <div className="inline-flex items-center gap-1 rounded-lg border border-stone-700 bg-[#14110F] p-0.5">
               <button
                 type="button"
@@ -429,153 +525,137 @@ export function CorridorCockpitHero({
           </div>
         </div>
 
-        {/* MODE 1: Forward Track Inspection Camera HUD + 3-Panel Dock */}
+        {/* MODE 1: Original Dataset YOLOv8 Image HUD + True GeoJSON Minimap + 3-Panel Dock */}
         {mode === "exceptions" ? (
           <div>
-            <div className="relative h-[300px] w-full overflow-hidden sm:h-[340px]">
-              <img
-                src="/track-inspection-cam.jpg"
-                alt="Forward-facing TRV track inspection feed"
-                className="h-full w-full object-cover object-center"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0C0A09] via-[#0C0A09]/20 to-[#0C0A09]/60" />
+            <div className="grid bg-[#080706] lg:grid-cols-12">
+              {/* Primary Authentic YOLOv8 Dataset Viewport */}
+              <div className="relative h-[300px] overflow-hidden sm:h-[340px] lg:col-span-8">
+                <DatasetImageWithBoxes sample={primarySample} showBoxes={showRoiBoxes} />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0C0A09]/90 via-transparent to-[#0C0A09]/55" />
 
-              {/* Perspective red/amber defect highlight overlay along right railhead */}
-              <svg
-                viewBox="0 0 1000 340"
-                className="pointer-events-none absolute inset-0 h-full w-full"
-                preserveAspectRatio="none"
-              >
-                <polygon
-                  points="555,212 580,212 652,302 612,302"
-                  fill={tsr.tone === "critical" ? "#ef4444" : "#F97316"}
-                  fillOpacity="0.52"
-                  stroke="#FACC15"
-                  strokeWidth="2"
-                />
-                <line x1="600" y1="228" x2="646" y2="176" stroke="#FACC15" strokeWidth="1.5" strokeDasharray="4 3" />
-                <circle cx="600" cy="228" r="5" fill="#F97316" stroke="#F8FAFC" strokeWidth="1.5" />
-              </svg>
-
-              {/* Top-Left TSR & Composite Risk Pill Strip */}
-              <div className="absolute left-4 top-4 flex flex-wrap items-center gap-2">
-                <span
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[11px] font-bold backdrop-blur-md shadow ${
-                    tsr.tone === "critical"
-                      ? "border-red-500/60 bg-red-950/80 text-red-200"
-                      : tsr.tone === "warning"
-                        ? "border-amber-500/60 bg-amber-950/80 text-[#FACC15]"
-                        : "border-emerald-500/50 bg-emerald-950/75 text-emerald-300"
-                  }`}
-                >
-                  <Gauge className="h-3.5 w-3.5" />
-                  <span>{tsr.label}</span>
-                </span>
-
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-500/45 bg-[#0C0A09]/85 px-3 py-1 font-mono text-[11px] font-semibold text-[#FACC15] backdrop-blur-md">
-                  <ShieldAlert className="h-3.5 w-3.5 text-[#F97316]" />
-                  <span>CTRI {ctri.score}/100 · {ctri.tier}</span>
-                </span>
-              </div>
-
-              {/* Mid-Left Floating Locomotive / TRV Card */}
-              <div className="absolute left-4 top-[54%] -translate-y-1/2 rounded-xl border border-emerald-400/35 bg-[#0C0A09]/82 px-3.5 py-2.5 backdrop-blur-md shadow-lg">
-                <div className="flex items-center gap-2 text-xs font-bold text-emerald-300">
-                  <Radar className="h-3.5 w-3.5" />
-                  <span>TRV-CAR-02 · {activeSegment.corridor_code}</span>
-                </div>
-                <div className="mt-1 space-y-0.5 font-mono text-[10px] text-slate-200">
-                  <div>Chainage: {formatChainage(activeSegment.start_chainage_m, activeSegment.end_chainage_m)}</div>
-                  <div>Track: {activeSegment.track_code} · {activeSegment.track_type}</div>
-                  <div>Line Speed: {tsr.lineSpeedKmh} km/h → {tsr.label}</div>
-                </div>
-              </div>
-
-              {/* Center-Right Defect Callout HUD Card */}
-              <div className="absolute right-4 bottom-5 sm:right-[24%] sm:bottom-[36%] rounded-xl border border-stone-600/80 bg-[#0C0A09]/88 px-3.5 py-2.5 backdrop-blur-md shadow-xl">
-                <div className="flex items-center gap-2">
-                  <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-red-600 text-[11px] font-bold text-white">
-                    {activeIndex + 1}
+                {/* Top-Left TSR, CTRI & Dataset Provenance Badges */}
+                <div className="absolute left-3 top-3 flex flex-wrap items-center gap-2">
+                  <span
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[11px] font-bold backdrop-blur-md shadow ${
+                      tsr.tone === "critical"
+                        ? "border-red-500/60 bg-red-950/85 text-red-200"
+                        : tsr.tone === "warning"
+                          ? "border-amber-500/60 bg-amber-950/85 text-[#FACC15]"
+                          : "border-emerald-500/50 bg-emerald-950/80 text-emerald-300"
+                    }`}
+                  >
+                    <Gauge className="h-3.5 w-3.5" />
+                    <span>{tsr.label}</span>
                   </span>
-                  <span className="text-xs font-bold text-[#F8FAFC]">
-                    {activeVision?.detections_count
-                      ? `Vision Linked (${activeVision.detections_count} det.)`
-                      : "EN 13848 Defect Alert"}
+
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-500/45 bg-[#0C0A09]/85 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#FACC15] backdrop-blur-md">
+                    <ShieldAlert className="h-3.5 w-3.5 text-[#F97316]" />
+                    <span>CTRI {ctri.score}/100 · {ctri.tier}</span>
                   </span>
+
+                  {primarySample ? (
+                    <span className="rounded-full border border-stone-700/80 bg-[#0C0A09]/85 px-2.5 py-1 font-mono text-[10px] text-slate-300 backdrop-blur-md">
+                      YOLOv8 v18i ({primarySample.split}) · {primarySample.ground_truth_count} GT boxes
+                    </span>
+                  ) : null}
                 </div>
-                <div className="mt-1 font-mono text-[10px] text-slate-300">
-                  <div>{activeSegment.segment_code} · Peak {formatMm(longVal)}</div>
-                  <div>{tsr.reason}</div>
+
+                {/* Bottom-Left Authentic GeoJSON Telemetry Card */}
+                <div className="absolute bottom-3 left-3 rounded-xl border border-emerald-400/35 bg-[#0C0A09]/85 px-3 py-2 backdrop-blur-md shadow-lg">
+                  <div className="flex items-center gap-2 text-xs font-bold text-emerald-300">
+                    <Radar className="h-3.5 w-3.5" />
+                    <span>{activeSegment.segment_code} · GeoJSON Anchored</span>
+                  </div>
+                  <div className="mt-0.5 font-mono text-[10px] text-slate-200">
+                    Coords: {coordLat}°N, {coordLon}°E · Chainage {formatChainage(activeSegment.start_chainage_m, activeSegment.end_chainage_m)}
+                  </div>
                 </div>
+
+                {/* Bottom-Right Authentic Dataset Defect Caption */}
+                {primarySample ? (
+                  <div className="hidden sm:block absolute bottom-3 right-3 max-w-xs rounded-xl border border-stone-700/80 bg-[#0C0A09]/88 px-3 py-2 backdrop-blur-md shadow-xl">
+                    <div className="text-[11px] font-bold text-[#F8FAFC]">
+                      {primarySample.classes.slice(0, 2).join(" · ")}
+                    </div>
+                    <div className="mt-0.5 truncate font-mono text-[10px] text-slate-400">
+                      Source: {primarySample.filename}
+                    </div>
+                  </div>
+                ) : null}
               </div>
 
-              {/* Top-Right Floating Corridor Minimap */}
-              <div className="hidden sm:block absolute right-4 top-4 w-56 rounded-xl border border-stone-700/80 bg-[#0C0A09]/88 p-2.5 backdrop-blur-md shadow-xl">
-                <div className="flex items-center justify-between text-[10px]">
-                  <span className="font-bold text-[#F8FAFC]">{activeSegment.corridor_code} Minimap</span>
-                  <span className="font-mono text-[#FACC15]">{isPlaying ? "PLAYING" : "GPS Twin"}</span>
-                </div>
-                <div className="mt-1.5 relative h-24 w-full overflow-hidden rounded-lg border border-stone-800 bg-[#080706]">
-                  <svg viewBox="0 0 220 96" className="h-full w-full">
-                    <defs>
-                      <pattern id="miniGrid" width="22" height="22" patternUnits="userSpaceOnUse">
-                        <path d="M 22 0 L 0 0 0 22" fill="none" stroke="#1c1917" strokeWidth="0.7" />
-                      </pattern>
-                    </defs>
-                    <rect width="220" height="96" fill="url(#miniGrid)" />
-                    <path
-                      d="M 16 74 Q 72 64 114 44 T 204 22"
-                      fill="none"
-                      stroke="#F97316"
-                      strokeWidth="2.5"
-                      strokeOpacity="0.85"
-                    />
-                    {mapPins.slice(0, 4).map((seg, i) => {
-                      const cx = 36 + i * 48;
-                      const cy = 68 - i * 14;
-                      const selected = seg.id === activeSegment.id;
-                      const fill =
-                        seg.latest.effective_grade === "High"
-                          ? "#dc2626"
-                          : seg.latest.effective_grade === "Moderate"
-                            ? "#F97316"
-                            : "#16a34a";
-                      return (
-                        <g
-                          key={seg.id}
-                          className="cursor-pointer"
-                          onClick={() => onSelectSegment(seg.id)}
-                        >
-                          {selected ? (
-                            <circle cx={cx} cy={cy} r="11" fill="#FACC15" fillOpacity="0.28" />
-                          ) : null}
-                          <circle
-                            cx={cx}
-                            cy={cy}
-                            r="7.5"
-                            fill={fill}
-                            stroke={selected ? "#FACC15" : "#0C0A09"}
-                            strokeWidth="1.5"
-                          />
-                          <text
-                            x={cx}
-                            y={cy + 3}
-                            textAnchor="middle"
-                            fontSize="8.5"
-                            fontWeight="700"
-                            fill="#ffffff"
+              {/* Right Column inside Hero: True GeoJSON Corridor Minimap */}
+              <div className="flex flex-col justify-between border-t border-stone-800/90 bg-[#0C0A09] p-4 lg:col-span-4 lg:border-l lg:border-t-0">
+                <div>
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-bold text-[#F8FAFC]">{activeSegment.corridor_code} True GeoJSON Alignment</span>
+                    <span className="font-mono text-[10px] text-[#FACC15]">{isPlaying ? "PLAYING" : "segments.json"}</span>
+                  </div>
+                  <p className="mt-0.5 font-mono text-[10px] text-slate-400">
+                    {miniMapProjection.minLat.toFixed(4)}°N – {miniMapProjection.maxLat.toFixed(4)}°N · Click any segment vector
+                  </p>
+
+                  <div className="mt-2.5 overflow-hidden rounded-xl border border-stone-800 bg-[#080706] p-1">
+                    <svg viewBox="0 0 280 150" className="h-40 w-full">
+                      <defs>
+                        <pattern id="miniGeoGrid" width="28" height="25" patternUnits="userSpaceOnUse">
+                          <path d="M 28 0 L 0 0 0 25" fill="none" stroke="#1c1917" strokeWidth="0.7" />
+                        </pattern>
+                      </defs>
+                      <rect width="280" height="150" fill="url(#miniGeoGrid)" />
+                      {miniMapProjection.lines.map((line) => {
+                        const isSel = line.segment.id === activeSegment.id;
+                        const stroke = gradeStroke(line.segment.latest.effective_grade);
+                        return (
+                          <g
+                            key={line.segment.id}
+                            className="cursor-pointer"
+                            onClick={() => {
+                              setManualSampleIdx(null);
+                              onSelectSegment(line.segment.id);
+                            }}
                           >
-                            {i + 1}
-                          </text>
-                        </g>
-                      );
-                    })}
-                  </svg>
+                            <line
+                              x1={line.x1}
+                              y1={line.y1}
+                              x2={line.x2}
+                              y2={line.y2}
+                              stroke={isSel ? "#FACC15" : stroke}
+                              strokeWidth={isSel ? 5.5 : 3.5}
+                              strokeLinecap="round"
+                            />
+                            <circle
+                              cx={line.midX}
+                              cy={line.midY}
+                              r={isSel ? 4.5 : 2.5}
+                              fill={isSel ? "#FACC15" : stroke}
+                              stroke="#0C0A09"
+                              strokeWidth="1"
+                            />
+                          </g>
+                        );
+                      })}
+                    </svg>
+                  </div>
+                </div>
+
+                <div className="mt-3 rounded-xl border border-stone-800 bg-[#14110F] p-2.5 text-[11px]">
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono font-bold text-[#FACC15]">{activeSegment.segment_code}</span>
+                    <SeverityBadge grade={activeSegment.latest.effective_grade} />
+                  </div>
+                  <div className="mt-1 flex items-center justify-between font-mono text-[10px] text-slate-400">
+                    <span>Peak {formatMm(longVal)} · {tsr.label}</span>
+                    <Link to={`/app/inspections${queryString}`} className="font-semibold text-[#F97316] hover:underline">
+                      Run Vision Detector →
+                    </Link>
+                  </div>
                 </div>
               </div>
             </div>
 
-            {/* Bottom 3-Column Bento Dock (Exception Summary + 7-Ch Waveforms + Vision AI Crops) */}
+            {/* Bottom 3-Column Bento Dock (Exception Summary + 7-Ch Waveforms + Original Dataset Gallery) */}
             <div className="grid divide-y divide-stone-800/90 border-t border-stone-800/90 bg-[#0C0A09]/95 lg:grid-cols-12 lg:divide-x lg:divide-y-0">
               {/* Col 1: Active Exception Card */}
               <div className="flex flex-col justify-between p-4 lg:col-span-4">
@@ -596,23 +676,14 @@ export function CorridorCockpitHero({
                       : "Elevated Track Geometry Drift"}
                   </h3>
 
-                  {/* Composite Track Risk Fusion Micro-Bar */}
                   <div className="mt-2.5 rounded-xl border border-stone-800 bg-[#14110F] p-2.5">
                     <div className="flex items-center justify-between text-[11px]">
                       <span className="font-semibold text-slate-300">Composite Track Risk (CTRI)</span>
                       <span className="font-mono font-bold text-[#F97316]">{ctri.score}/100</span>
                     </div>
                     <div className="mt-1.5 flex h-1.5 w-full overflow-hidden rounded-full bg-stone-800">
-                      <div
-                        className="bg-[#F97316]"
-                        style={{ width: `${ctri.geometryPts}%` }}
-                        title={`Geometry: ${ctri.geometryPts} pts`}
-                      />
-                      <div
-                        className="bg-[#FACC15]"
-                        style={{ width: `${ctri.visionPts}%` }}
-                        title={`Vision AI: ${ctri.visionPts} pts`}
-                      />
+                      <div className="bg-[#F97316]" style={{ width: `${ctri.geometryPts}%` }} />
+                      <div className="bg-[#FACC15]" style={{ width: `${ctri.visionPts}%` }} />
                     </div>
                     <div className="mt-1 flex justify-between font-mono text-[10px] text-slate-400">
                       <span>Geometry: {ctri.geometryPts} pts</span>
@@ -685,11 +756,11 @@ export function CorridorCockpitHero({
                 </div>
               </div>
 
-              {/* Col 3: Per-Segment Linked Vision Stills + BBox/Zoom Controls */}
+              {/* Col 3: Authentic Dataset Gallery Frames with Real Ground-Truth Bounding Boxes */}
               <div className="flex flex-col justify-between gap-2.5 p-4 lg:col-span-3">
                 <div className="flex flex-wrap items-center justify-between gap-1.5">
                   <span className="text-xs font-bold uppercase tracking-wider text-slate-300">
-                    Vision AI Crops
+                    Dataset Vision Frames
                   </span>
                   <div className="flex items-center gap-1">
                     <button
@@ -721,145 +792,108 @@ export function CorridorCockpitHero({
                   </div>
                 ) : null}
 
-                {[topSample, secondSample].map((sample, idx) => (
-                  <Link
-                    key={idx}
-                    to={`/app/inspections${queryString}`}
-                    className="group relative block h-28 w-full overflow-hidden rounded-xl border border-stone-800 bg-[#080706]"
-                  >
-                    <img
-                      src={sample?.image_url || "/track-inspection-cam.jpg"}
-                      alt={sample?.classes?.[0] || "Rail surface inspection capture"}
-                      className={`h-full w-full object-cover opacity-85 transition duration-300 group-hover:opacity-100 ${
-                        zoomCrops ? "scale-150" : "group-hover:scale-105"
-                      }`}
-                    />
-                    {showRoiBoxes ? (
-                      <div
-                        className={`absolute rounded border-2 shadow-sm ${
-                          idx === 0
-                            ? "left-[28%] top-[24%] h-10 w-16 border-red-500 bg-red-500/15"
-                            : "left-[46%] top-[30%] h-10 w-16 border-[#FACC15] bg-[#FACC15]/15"
-                        }`}
-                      />
-                    ) : null}
-                    <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-[#0C0A09] via-[#0C0A09]/80 to-transparent px-2.5 py-1.5 text-[10px]">
-                      <span className="truncate font-semibold text-[#F8FAFC]">
-                        {sample?.classes?.[0] || (idx === 0 ? "Fastener & Railhead ROI" : "Ballast & Sleeper Scan")}
-                      </span>
-                      <span className="rounded bg-[#F97316]/90 px-1.5 py-0.5 font-mono text-[9px] font-bold text-white">
-                        {sample ? `${sample.ground_truth_count} GT` : "CAM"}
-                      </span>
-                    </div>
-                  </Link>
-                ))}
+                {secondarySamples.map((sample) => {
+                  const sampleGlobalIdx = visionSamples.findIndex((s) => s.filename === sample.filename);
+                  return (
+                    <button
+                      key={sample.filename}
+                      type="button"
+                      onClick={() => setManualSampleIdx(sampleGlobalIdx)}
+                      className="group relative block h-28 w-full overflow-hidden rounded-xl border border-stone-800 bg-[#080706] text-left transition hover:border-[#F97316]/70"
+                    >
+                      <DatasetImageWithBoxes sample={sample} showBoxes={showRoiBoxes} zoom={zoomCrops} compact />
+                      <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-[#0C0A09] via-[#0C0A09]/85 to-transparent px-2.5 py-1.5 text-[10px]">
+                        <span className="truncate font-semibold text-[#F8FAFC]">{sample.classes[0]}</span>
+                        <span className="rounded bg-[#F97316]/90 px-1.5 py-0.5 font-mono text-[9px] font-bold text-white">
+                          {sample.split} · {sample.ground_truth_count} GT
+                        </span>
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>
         ) : null}
 
-        {/* MODE 2: Geospatial Track Network Map + Inline Dispatch Modal + Defect Schedule */}
+        {/* MODE 2: True GeoJSON Corridor Map + Inline Dispatch Modal + Defect Schedule */}
         {mode === "map" ? (
           <div>
             <div className="grid divide-y divide-stone-800/90 lg:grid-cols-12 lg:divide-x lg:divide-y-0">
               <div className="relative h-[340px] overflow-hidden bg-[#080706] lg:col-span-9">
-                <svg viewBox="0 0 900 360" className="h-full w-full" preserveAspectRatio="xMidYMid slice">
+                <svg viewBox="0 0 900 340" className="h-full w-full" preserveAspectRatio="xMidYMid meet">
                   <defs>
-                    <pattern id="geoGrid" width="45" height="45" patternUnits="userSpaceOnUse">
-                      <path d="M 45 0 L 0 0 0 45" fill="none" stroke="#1c1917" strokeWidth="0.8" />
+                    <pattern id="trueGeoGrid" width="60" height="42.5" patternUnits="userSpaceOnUse">
+                      <path d="M 60 0 L 0 0 0 42.5" fill="none" stroke="#1c1917" strokeWidth="0.8" />
                     </pattern>
                   </defs>
-                  <rect width="900" height="360" fill="#0A0908" />
-                  <rect width="900" height="360" fill="url(#geoGrid)" />
+                  <rect width="900" height="340" fill="#0A0908" />
+                  <rect width="900" height="340" fill="url(#trueGeoGrid)" />
 
-                  <path
-                    d="M 110 360 C 170 280, 210 215, 290 190 C 370 165, 450 110, 560 0"
-                    fill="none"
-                    stroke="#172554"
-                    strokeOpacity="0.45"
-                    strokeWidth="12"
-                  />
-                  <path
-                    d="M 640 0 C 660 110, 740 165, 860 220"
-                    fill="none"
-                    stroke="#292524"
-                    strokeWidth="1.4"
-                    strokeDasharray="6 6"
-                  />
+                  {/* Authentic Latitude / Longitude Axis Ticks from segments.json */}
+                  <text x="52" y="325" fontSize="10" fontFamily="monospace" fill="#78716c">
+                    {mainMapProjection.minLat.toFixed(4)}°N, {mainMapProjection.minLon.toFixed(4)}°E (PK 0+000)
+                  </text>
+                  <text x="640" y="28" fontSize="10" fontFamily="monospace" fill="#78716c">
+                    {mainMapProjection.maxLat.toFixed(4)}°N, {mainMapProjection.maxLon.toFixed(4)}°E (PK 1+200)
+                  </text>
 
-                  <path
-                    d="M 45 148 Q 210 155 340 94 T 590 36"
-                    fill="none"
-                    stroke="#FACC15"
-                    strokeOpacity="0.85"
-                    strokeWidth="3.2"
-                  />
-                  <path
-                    d="M 185 332 Q 335 245 450 138 T 612 24"
-                    fill="none"
-                    stroke="#F97316"
-                    strokeWidth="3.8"
-                  />
-                  <path
-                    d="M 548 54 Q 635 162 790 225"
-                    fill="none"
-                    stroke="#F97316"
-                    strokeOpacity="0.8"
-                    strokeWidth="3"
-                  />
-
-                  <text x="120" y="96" fontSize="11" fill="#57534e" fontWeight="600">WEST JUNCTION · PK 0+000</text>
-                  <text x="275" y="295" fontSize="11" fill="#57534e" fontWeight="600">SOUTH FREIGHT SIDING</text>
-                  <text x="645" y="138" fontSize="11" fill="#57534e" fontWeight="600">RIVER CORRIDOR CORR-01</text>
-
-                  {mapPins.map((seg, i) => {
-                    const pos = PIN_POSITIONS[i];
-                    const cx = (pos.x / 100) * 900;
-                    const cy = (pos.y / 100) * 360;
-                    const isSelected = seg.id === activeSegment.id;
-                    const pinColor =
-                      seg.latest.effective_grade === "High"
-                        ? "#dc2626"
-                        : seg.latest.effective_grade === "Moderate"
-                          ? "#F97316"
-                          : "#FACC15";
+                  {/* Real GeoJSON Track Vectors */}
+                  {mainMapProjection.lines.map((line) => {
+                    const seg = line.segment;
+                    const isSel = seg.id === activeSegment.id;
+                    const stroke = gradeStroke(seg.latest.effective_grade);
                     return (
                       <g
                         key={seg.id}
                         className="cursor-pointer"
-                        onClick={() => onSelectSegment(seg.id)}
+                        onClick={() => {
+                          setManualSampleIdx(null);
+                          onSelectSegment(seg.id);
+                        }}
                       >
-                        {isSelected ? (
-                          <circle cx={cx} cy={cy} r="22" fill="#FACC15" fillOpacity="0.22" />
+                        {isSel ? (
+                          <line
+                            x1={line.x1}
+                            y1={line.y1}
+                            x2={line.x2}
+                            y2={line.y2}
+                            stroke="#FACC15"
+                            strokeWidth="12"
+                            strokeOpacity="0.28"
+                            strokeLinecap="round"
+                          />
                         ) : null}
-                        <circle
-                          cx={cx}
-                          cy={cy}
-                          r="14"
-                          fill={pinColor}
-                          stroke={isSelected ? "#F8FAFC" : "#0C0A09"}
-                          strokeWidth="2.5"
+                        <line
+                          x1={line.x1}
+                          y1={line.y1}
+                          x2={line.x2}
+                          y2={line.y2}
+                          stroke={stroke}
+                          strokeWidth={isSel ? 6 : 4.5}
+                          strokeLinecap="round"
                         />
-                        <text
-                          x={cx}
-                          y={cy + 4}
-                          textAnchor="middle"
-                          fontSize="11"
-                          fontWeight="700"
-                          fill={pinColor === "#FACC15" ? "#0C0A09" : "#ffffff"}
-                        >
-                          {i + 1}
-                        </text>
-                        <text
-                          x={cx}
-                          y={cy + 27}
-                          textAnchor="middle"
-                          fontSize="10"
-                          fontFamily="monospace"
-                          fill="#e2e8f0"
-                        >
-                          {seg.segment_code.replace("CORR-01-", "")}
-                        </text>
+                        <circle
+                          cx={line.midX}
+                          cy={line.midY}
+                          r={isSel ? 9 : 6}
+                          fill={stroke}
+                          stroke={isSel ? "#FACC15" : "#0C0A09"}
+                          strokeWidth="2"
+                        />
+                        {isSel || seg.latest.effective_grade === "High" ? (
+                          <text
+                            x={line.midX + (seg.track_code === "UP" ? -12 : 12)}
+                            y={line.midY + (seg.track_code === "UP" ? -10 : 14)}
+                            textAnchor={seg.track_code === "UP" ? "end" : "start"}
+                            fontSize="9.5"
+                            fontFamily="monospace"
+                            fontWeight={isSel ? "700" : "500"}
+                            fill={isSel ? "#FACC15" : "#a8a29e"}
+                          >
+                            {seg.segment_code.replace("CORR-01-", "")}
+                          </text>
+                        ) : null}
                       </g>
                     );
                   })}
@@ -867,7 +901,9 @@ export function CorridorCockpitHero({
 
                 <div className="absolute left-4 top-3 rounded-lg border border-stone-800 bg-[#0C0A09]/85 px-3 py-1.5 text-xs backdrop-blur-md">
                   <span className="font-bold text-[#F8FAFC]">Corridor Geospatial Cluster View</span>
-                  <span className="ml-2 text-slate-400">· Click any numbered severity cluster pin</span>
+                  <span className="ml-2 font-mono text-[11px] text-[#FACC15]">
+                    True GeoJSON · {segments.length} segments (UP & DOWN)
+                  </span>
                 </div>
               </div>
 
@@ -968,54 +1004,82 @@ export function CorridorCockpitHero({
           </div>
         ) : null}
 
-        {/* MODE 3: 3D Aerial Corridor Twin + TQI + Tamping Reset ROI */}
-        {mode === "aerial" ? (
-          <div className="relative min-h-[480px] w-full overflow-hidden">
-            <img
-              src="/corridor-aerial.jpg"
-              alt="Aerial corridor 3D twin view"
-              className="h-[480px] w-full object-cover object-center"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0C0A09]/45 via-transparent to-[#0C0A09]/75" />
-
-            <svg
-              viewBox="0 0 1000 480"
-              className="pointer-events-none absolute inset-0 h-full w-full"
-              preserveAspectRatio="none"
-            >
-              <line
-                x1="286"
-                y1="480"
-                x2="778"
-                y2="52"
-                stroke="#F97316"
-                strokeWidth="10"
-                strokeOpacity="0.45"
-                strokeLinecap="round"
-              />
-              <line
-                x1="286"
-                y1="480"
-                x2="778"
-                y2="52"
-                stroke="#ef4444"
-                strokeWidth="3.5"
-                strokeOpacity="0.95"
-                strokeLinecap="round"
-              />
-            </svg>
-
-            <div className="absolute bottom-4 left-4 flex items-center gap-2 rounded-xl border border-stone-700/80 bg-[#0C0A09]/85 px-3 py-2 text-xs backdrop-blur-md">
-              <Layers className="h-4 w-4 text-[#FACC15]" />
-              <div>
-                <div className="font-bold text-[#F8FAFC]">{activeSegment.corridor_code} Aerial Twin</div>
-                <div className="font-mono text-[10px] text-slate-400">
-                  {activeSegment.segment_code} · Open WOs: {activeWoCount} · Closed Repairs: {closedWoCount}
+        {/* MODE 3: Dataset TQI Twin (Real Chainage TQI Profile + Real Dataset Frame + Selected Location HUD) */}
+        {mode === "tqi" ? (
+          <div className="grid divide-y divide-stone-800/90 bg-[#080706] lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+            {/* Left Canvas: Real Corridor TQI Profile + Real Dataset Evidence */}
+            <div className="flex flex-col justify-between gap-4 p-5 lg:col-span-8">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 className="text-sm font-bold text-[#F8FAFC]">
+                    Corridor Chainage Track Quality Index (UP vs DOWN)
+                  </h3>
+                  <p className="text-xs text-slate-400">
+                    Computed from real CORR-01 segment observations (0–1200 m, 25 m chord basis)
+                  </p>
                 </div>
+                <span className="rounded-full border border-stone-700 bg-[#14110F] px-2.5 py-1 font-mono text-[10px] text-[#FACC15]">
+                  GeoJSON Bounds: {coordLat}°N, {coordLon}°E
+                </span>
+              </div>
+
+              <div className="h-56 w-full rounded-xl border border-stone-800 bg-[#0C0A09] p-3">
+                <ResponsiveContainer width="100%" height="100%">
+                  <LineChart data={chainageTqiData}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#292524" />
+                    <XAxis dataKey="chainage" tick={{ fontSize: 10, fill: "#94a3b8" }} />
+                    <YAxis domain={[0, 10]} tick={{ fontSize: 10, fill: "#94a3b8" }} />
+                    <RechartsTooltip />
+                    <ReferenceLine
+                      y={6.4}
+                      stroke="#dc2626"
+                      strokeDasharray="4 4"
+                      label={{ value: "Intervention TQI 6.4", position: "insideTopRight", fontSize: 9, fill: "#f87171" }}
+                    />
+                    <Line
+                      type="monotone"
+                      dataKey="upTqi"
+                      name="Track UP TQI"
+                      stroke="#F97316"
+                      strokeWidth={2.5}
+                      dot={{ r: 3 }}
+                      isAnimationActive={false}
+                    />
+                    <Line
+                      type="monotone"
+                      dataKey="downTqi"
+                      name="Track DOWN TQI"
+                      stroke="#FACC15"
+                      strokeWidth={2}
+                      dot={{ r: 3 }}
+                      isAnimationActive={false}
+                    />
+                  </LineChart>
+                </ResponsiveContainer>
+              </div>
+
+              {/* Linked Real Dataset Photograph Thumbnail Strip */}
+              <div className="grid gap-3 sm:grid-cols-3">
+                {visionSamples.slice(0, 3).map((sample, idx) => (
+                  <Link
+                    key={sample.filename}
+                    to={`/app/inspections${queryString}`}
+                    className="group relative h-28 overflow-hidden rounded-xl border border-stone-800 bg-[#0C0A09]"
+                  >
+                    <DatasetImageWithBoxes sample={sample} showBoxes={showRoiBoxes} compact />
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0C0A09] via-[#0C0A09]/85 to-transparent px-2.5 py-1.5 text-[10px]">
+                      <div className="truncate font-semibold text-[#F8FAFC]">{sample.classes[0]}</div>
+                      <div className="font-mono text-[9px] text-[#FACC15]">
+                        Frame #{idx + 1} · {sample.split} · {sample.ground_truth_count} GT
+                      </div>
+                    </div>
+                  </Link>
+                ))}
               </div>
             </div>
 
-            <div className="relative m-4 rounded-2xl border border-stone-700/85 bg-[#0C0A09]/90 p-4 backdrop-blur-xl shadow-2xl lg:absolute lg:right-4 lg:top-4 lg:m-0 lg:w-80">
+            {/* Right Selected Location TQI Glass Panel */}
+            <div className="bg-[#0C0A09]/95 p-5 lg:col-span-4">
               <div className="flex items-center justify-between border-b border-stone-800 pb-2.5">
                 <div>
                   <h3 className="text-sm font-bold text-[#F8FAFC]">Selected Location</h3>
@@ -1053,18 +1117,23 @@ export function CorridorCockpitHero({
                 </div>
               </div>
 
-              {/* Maintenance ROI / Tamping Reset Comparison */}
               <div className="mt-3 rounded-xl border border-stone-800 bg-[#14110F] p-2.5">
                 <div className="flex items-center justify-between text-[10px] font-semibold uppercase text-slate-400">
                   <span className="inline-flex items-center gap-1 text-[#FACC15]">
                     <TrendingUp className="h-3 w-3" />
                     <span>Tamping Reset ROI</span>
                   </span>
-                  <span className="font-mono">{closedWoCount > 0 ? "Geometry Reset" : "Baseline Span"}</span>
+                  <span className="font-mono">
+                    {closedWoCount > 0 ? "Geometry Reset" : `Open WOs: ${activeWoCount}`}
+                  </span>
                 </div>
                 <div className="mt-1.5 flex items-center justify-between font-mono text-[11px]">
-                  <span className="text-slate-400">Pre-Repair Trough: <strong className="text-red-400">{tqiLow}</strong></span>
-                  <span className="text-slate-400">Peak Recovery: <strong className="text-emerald-400">{tqiPeak}</strong></span>
+                  <span className="text-slate-400">
+                    Pre-Repair Trough: <strong className="text-red-400">{tqiLow}</strong>
+                  </span>
+                  <span className="text-slate-400">
+                    Peak Recovery: <strong className="text-emerald-400">{tqiPeak}</strong>
+                  </span>
                 </div>
               </div>
 

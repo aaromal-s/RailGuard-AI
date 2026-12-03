@@ -106,6 +106,7 @@ def _collect_vision_samples() -> tuple[bool, tuple[dict[str, Any], ...]]:
                             "image_url": f"/api/v1/vision/samples/{split}/{img_p.name}",
                             "ground_truth_count": len(boxes),
                             "classes": sorted({b["category"] for b in boxes}),
+                            "ground_truth_boxes": boxes,
                         }
                     )
                 if len(samples) >= 8:

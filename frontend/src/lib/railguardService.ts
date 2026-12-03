@@ -30,6 +30,7 @@ export interface VisionSampleItem {
   image_url: string;
   ground_truth_count: number;
   classes: string[];
+  ground_truth_boxes?: ImageDefectBox[];
 }
 
 export interface VisionDatasetMetricsResponse {

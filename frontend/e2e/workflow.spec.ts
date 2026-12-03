@@ -36,17 +36,19 @@ test.describe("RailGuard AI end-to-end verification", () => {
     }
     await page.getByRole("button", { name: /Geospatial Map/i }).click();
     await expect(page.getByText(/Corridor Geospatial Cluster View/i)).toBeVisible();
+    await expect(page.getByText(/True GeoJSON/i)).toBeVisible();
     await page.getByRole("button", { name: /CREATE SCHEDULE \/ WORK ORDER/i }).click();
     await expect(page.getByRole("dialog", { name: /Quick Work Order Dispatch/i })).toBeVisible();
     await page.getByLabel("Close dispatch modal").click();
     if (SCREENSHOT_DIR) {
       await page.screenshot({ path: path.join(SCREENSHOT_DIR, "09_railguard_cockpit_map.png"), fullPage: true });
     }
-    await page.getByRole("button", { name: /Aerial TQI Twin/i }).click();
+    await page.getByRole("button", { name: /Dataset TQI Twin/i }).click();
+    await expect(page.getByText(/Corridor Chainage Track Quality Index/i)).toBeVisible();
     await expect(page.getByText(/RailGuard Track Quality Index/i)).toBeVisible();
     await expect(page.getByText(/Tamping Reset ROI/i)).toBeVisible();
     if (SCREENSHOT_DIR) {
-      await page.screenshot({ path: path.join(SCREENSHOT_DIR, "10_railguard_cockpit_aerial.png"), fullPage: true });
+      await page.screenshot({ path: path.join(SCREENSHOT_DIR, "10_railguard_cockpit_tqi.png"), fullPage: true });
     }
     await page.getByRole("button", { name: /Track Camera & Exceptions/i }).click();
     await page.getByRole("button", { name: /Shift Brief \/ PDF/i }).click();
