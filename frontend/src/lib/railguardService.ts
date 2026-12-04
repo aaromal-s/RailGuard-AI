@@ -113,6 +113,125 @@ export interface UncertaintyAssessment {
   sensorReliability: "Nominal" | "Degraded (Missing Channels)" | "Flagged (Extreme Value)";
 }
 
+export type SimulationStrategy = "risk_reduction" | "speed_recovery" | "prevent_drift";
+
+export interface PossessionSimulationRequest {
+  corridor?: string;
+  track?: string;
+  possession_hours: number;
+  max_budget_k: number;
+  strategy: SimulationStrategy;
+  include_with_open_wo: boolean;
+  selected_segment_ids?: number[] | null;
+}
+
+export interface SimulatedSegment {
+  segment_id: number;
+  segment_code: string;
+  corridor_code: string;
+  track_code: string;
+  start_chainage_m: number;
+  end_chainage_m: number;
+  length_m: number;
+  track_type: string;
+  traffic_exposure_value: number | null;
+  effective_grade: string;
+  after_grade: string;
+  forecast_status: string | null;
+  forecasted_change_mm: number | null;
+  vision_condition: string | null;
+  intervention_type: string;
+  estimated_hours: number;
+  estimated_cost_k: number;
+  before_longitudinal_mm: number;
+  after_longitudinal_mm: number;
+  before_tqi: number;
+  after_tqi: number;
+  tqi_gain: number;
+  before_speed_kmh: number;
+  after_speed_kmh: number;
+  line_speed_kmh: number;
+  tsr_lifted: boolean;
+  before_ctri: number;
+  after_ctri: number;
+  ctri_reduction: number;
+  delay_saved_min: number;
+  priority_score: number;
+  selected: boolean;
+  selection_mode: "auto" | "manual";
+  open_work_order_id: number | null;
+  open_work_order_status: string | null;
+}
+
+export interface SimulationCorridorMetrics {
+  segment_count: number;
+  avg_tqi: number;
+  avg_ctri: number;
+  avg_longitudinal_mm: number;
+  projected_30d_mean_mm: number;
+  high_risk_count: number;
+  restricted_segments_count: number;
+  min_speed_kmh: number;
+  total_delay_minutes_per_run: number;
+}
+
+export interface SimulationSummaryDelta {
+  selected_count: number;
+  hours_used: number;
+  possession_hours_limit: number;
+  hours_utilization_pct: number;
+  budget_used_k: number;
+  max_budget_k: number;
+  budget_utilization_pct: number;
+  tqi_lift: number;
+  ctri_reduction_pct: number;
+  delay_minutes_saved_per_run: number;
+  tsrs_lifted_count: number;
+  high_risk_resolved_count: number;
+  drift_prevented_mm_total: number;
+}
+
+export interface ChainageProfilePoint {
+  segment_id: number;
+  segment_code: string;
+  track_code: string;
+  chainage_label: string;
+  start_chainage_m: number;
+  before_speed_kmh: number;
+  after_speed_kmh: number;
+  before_longitudinal_mm: number;
+  after_longitudinal_mm: number;
+  selected: boolean;
+}
+
+export interface PossessionSimulationResponse {
+  corridor_code: string;
+  track_filter: string | null;
+  strategy: SimulationStrategy;
+  manual_override: boolean;
+  baseline: SimulationCorridorMetrics;
+  projected: SimulationCorridorMetrics;
+  delta: SimulationSummaryDelta;
+  segments: SimulatedSegment[];
+  chainage_profile: ChainageProfilePoint[];
+}
+
+export interface PossessionDispatchRequest {
+  segment_ids: number[];
+  strategy: SimulationStrategy;
+  possession_hours: number;
+  due_date?: string | null;
+  assigned_to_id?: number | null;
+  note?: string | null;
+}
+
+export interface PossessionDispatchResponse {
+  created_count: number;
+  skipped_count: number;
+  skipped_segment_codes: string[];
+  created_work_orders: Array<{ id: number; segment_code: string; title: string; status: string }>;
+}
+
 export const railguardService = {
   listCorridors: () => apiRequest<Corridor[]>("/corridors"),
 
@@ -131,6 +250,18 @@ export const railguardService = {
     apiRequest<{ items: Record<string, RecentVisionSummary> }>("/vision/recent-by-segment"),
 
   listVisionSamples: () => apiRequest<{ available: boolean; samples: VisionSampleItem[] }>("/vision/samples"),
+
+  simulatePossessionPlan: (payload: PossessionSimulationRequest) =>
+    apiRequest<PossessionSimulationResponse>("/maintenance/simulate", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+
+  dispatchPossessionPlan: (payload: PossessionDispatchRequest) =>
+    apiRequest<PossessionDispatchResponse>("/maintenance/dispatch-plan", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
 
   detectImageDefects: (params: {
     segmentCode: string;

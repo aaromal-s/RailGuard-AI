@@ -301,9 +301,14 @@ export function OverviewPage() {
             <h2 className="text-sm font-bold text-[#F8FAFC]">High-Priority Maintenance Queue</h2>
             <p className="text-xs text-slate-400">Top ranked segments for planner intervention</p>
           </div>
-          <Link to={`/app/maintenance/queue${qs}`} className="text-xs font-semibold text-[#FACC15] hover:underline">
-            Full Queue →
-          </Link>
+          <div className="flex items-center gap-3">
+            <Link to={`/app/maintenance/simulator${qs}`} className="text-xs font-semibold text-sky-400 hover:underline">
+              Tamping Simulator →
+            </Link>
+            <Link to={`/app/maintenance/queue${qs}`} className="text-xs font-semibold text-[#FACC15] hover:underline">
+              Full Queue →
+            </Link>
+          </div>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">

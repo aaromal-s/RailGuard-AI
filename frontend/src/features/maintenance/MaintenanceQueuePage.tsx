@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Wrench } from "lucide-react";
+import { SlidersHorizontal, Wrench } from "lucide-react";
 import {
   apiRequest,
   ApiError,
@@ -103,7 +103,14 @@ export function MaintenanceQueuePage() {
             Displays condition-risk priority separately from verification priority, ordered by severity, 30-day deterioration, and traffic exposure.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            to={`/app/maintenance/simulator${buildQueryString()}`}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-sky-500/35 bg-sky-950/50 px-3 py-1.5 text-xs font-semibold text-[#FACC15] hover:bg-sky-900/50"
+          >
+            <SlidersHorizontal className="h-3.5 w-3.5" />
+            <span>Open Tamping Simulator</span>
+          </Link>
           <div className="inline-flex rounded-lg border border-slate-800 bg-[#0F172A] p-0.5 text-xs">
             <button
               type="button"

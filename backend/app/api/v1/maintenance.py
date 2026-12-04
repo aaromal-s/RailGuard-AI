@@ -9,12 +9,17 @@ from backend.app.db.models import Corridor, TrackSegment, User, WorkOrder
 from backend.app.db.session import get_db
 from backend.app.schemas.maintenance import (
     MaintenanceQueueItemOut,
+    PossessionDispatchRequest,
+    PossessionDispatchResponse,
+    PossessionSimulationRequest,
+    PossessionSimulationResponse,
     WorkOrderCreateRequest,
     WorkOrderEventOut,
     WorkOrderOut,
     WorkOrderUpdateRequest,
 )
 from backend.app.services.queries import build_ranked_maintenance_queue
+from backend.app.services.simulator import dispatch_possession_plan, simulate_possession_plan
 from backend.app.services.work_orders import create_work_order, update_work_order
 
 router = APIRouter(tags=["maintenance-work-orders"])
@@ -180,3 +185,45 @@ def patch_work_order(
         code = status.HTTP_404_NOT_FOUND if "not found" in msg.lower() else status.HTTP_422_UNPROCESSABLE_ENTITY
         raise HTTPException(status_code=code, detail=msg) from exc
     return _serialize_work_order(db, wo)
+
+
+@router.post("/maintenance/simulate", response_model=PossessionSimulationResponse)
+def simulate_maintenance_possession(
+    payload: PossessionSimulationRequest,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    return simulate_possession_plan(db, payload)
+
+
+@router.post(
+    "/maintenance/dispatch-plan",
+    response_model=PossessionDispatchResponse,
+    status_code=status.HTTP_201_CREATED,
+)
+def dispatch_maintenance_possession_plan(
+    payload: PossessionDispatchRequest,
+    user: User = Depends(require_roles("planner", "admin")),
+    db: Session = Depends(get_db),
+):
+    if not payload.segment_ids:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="Select at least one segment to dispatch work orders.",
+        )
+    created, skipped = dispatch_possession_plan(
+        db,
+        segment_ids=payload.segment_ids,
+        strategy=payload.strategy,
+        possession_hours=payload.possession_hours,
+        actor_id=user.id,
+        due_date=payload.due_date,
+        assigned_to_id=payload.assigned_to_id,
+        note=payload.note,
+    )
+    return PossessionDispatchResponse(
+        created_count=len(created),
+        skipped_count=len(skipped),
+        skipped_segment_codes=skipped,
+        created_work_orders=[_serialize_work_order(db, wo) for wo in created],
+    )

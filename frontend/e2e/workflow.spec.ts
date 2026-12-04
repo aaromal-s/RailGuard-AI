@@ -161,8 +161,13 @@ test.describe("RailGuard AI end-to-end verification", () => {
       await page.screenshot({ path: path.join(SCREENSHOT_DIR, "04_railguard_mobile_390.png"), fullPage: true });
     }
 
-    // 7. Planner creates & closes Work Order
+    // 6b. Possession & Tamping Simulator check
     await page.setViewportSize({ width: 1440, height: 900 });
+    await page.getByRole("link", { name: "Tamping Simulator", exact: true }).click();
+    await expect(page.getByRole("heading", { name: /Possession & Tamping Simulator/i })).toBeVisible();
+    await page.getByRole("button", { name: /Recover Line Speed/i }).click();
+
+    // 7. Planner creates & closes Work Order
     await page.getByRole("button", { name: /Sign out/i }).click();
     await page.getByRole("button", { name: /Planner/i }).click();
     await page.getByRole("link", { name: "Priority Queue", exact: true }).click();

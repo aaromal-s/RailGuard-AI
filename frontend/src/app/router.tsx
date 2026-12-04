@@ -22,6 +22,9 @@ const ImportDetailPage = lazy(() =>
 const MaintenanceQueuePage = lazy(() =>
   import("../features/maintenance/MaintenanceQueuePage").then((m) => ({ default: m.MaintenanceQueuePage }))
 );
+const PossessionSimulatorPage = lazy(() =>
+  import("../features/maintenance/PossessionSimulatorPage").then((m) => ({ default: m.PossessionSimulatorPage }))
+);
 const WorkOrdersPage = lazy(() =>
   import("../features/maintenance/WorkOrdersPage").then((m) => ({ default: m.WorkOrdersPage }))
 );
@@ -98,6 +101,7 @@ export function AppRouter() {
                     <Route path="inspections" element={<InspectionsPage />} />
                     <Route path="inspections/:importId" element={<ImportDetailPage />} />
                     <Route path="maintenance/queue" element={<MaintenanceQueuePage />} />
+                    <Route path="maintenance/simulator" element={<PossessionSimulatorPage />} />
                     <Route path="maintenance/work-orders" element={<WorkOrdersPage />} />
                     <Route path="maintenance/work-orders/:id" element={<WorkOrderDetailPage />} />
                     <Route path="analytics" element={<ModelsPage />} />

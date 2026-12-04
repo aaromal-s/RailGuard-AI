@@ -258,3 +258,49 @@ def test_admin_model_retrain_activation_and_rollback(client):
     audits = client.get("/api/v1/admin/audit-events").json()
     actions = [ev["action"] for ev in audits["items"]]
     assert "model_version_activated" in actions
+
+
+def test_possession_simulator_and_batch_dispatch_rbac(client):
+    # Inspector can run simulation read-only, but cannot dispatch work orders
+    insp_hdr = login_as(client, "inspector")
+    sim_res = client.post(
+        "/api/v1/maintenance/simulate",
+        json={"possession_hours": 5.0, "max_budget_k": 50.0, "strategy": "speed_recovery"},
+        headers=insp_hdr,
+    )
+    assert sim_res.status_code == 200, sim_res.text
+    sim_body = sim_res.json()
+    assert sim_body["delta"]["hours_used"] <= 5.0
+    assert sim_body["delta"]["selected_count"] >= 1
+    assert len(sim_body["chainage_profile"]) >= 1
+
+    target_ids = [s["segment_id"] for s in sim_body["segments"] if s["selected"] and not s["open_work_order_id"]]
+    assert target_ids, "Expected at least one simulated dispatchable segment"
+
+    forbidden_dispatch = client.post(
+        "/api/v1/maintenance/dispatch-plan",
+        json={"segment_ids": target_ids[:2], "strategy": "speed_recovery", "possession_hours": 5.0},
+        headers=insp_hdr,
+    )
+    assert forbidden_dispatch.status_code == 403
+
+    # Planner can batch-dispatch and duplicate dispatch skips existing open WOs
+    planner_hdr = login_as(client, "planner")
+    ok_dispatch = client.post(
+        "/api/v1/maintenance/dispatch-plan",
+        json={"segment_ids": target_ids[:2], "strategy": "speed_recovery", "possession_hours": 5.0, "note": "Night gang A"},
+        headers=planner_hdr,
+    )
+    assert ok_dispatch.status_code == 201, ok_dispatch.text
+    d1 = ok_dispatch.json()
+    assert d1["created_count"] == len(target_ids[:2])
+    assert d1["skipped_count"] == 0
+
+    repeat_dispatch = client.post(
+        "/api/v1/maintenance/dispatch-plan",
+        json={"segment_ids": target_ids[:2], "strategy": "speed_recovery", "possession_hours": 5.0},
+        headers=planner_hdr,
+    )
+    assert repeat_dispatch.status_code == 201
+    assert repeat_dispatch.json()["created_count"] == 0
+    assert repeat_dispatch.json()["skipped_count"] == len(target_ids[:2])
