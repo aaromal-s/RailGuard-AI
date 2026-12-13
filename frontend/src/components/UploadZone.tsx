@@ -45,6 +45,7 @@ export function UploadZone({
         onChange={(e) => {
           const f = e.target.files?.[0];
           if (f) onFileSelect(f);
+          e.target.value = "";
         }}
         className="sr-only"
       />

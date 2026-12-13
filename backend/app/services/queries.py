@@ -25,6 +25,7 @@ from backend.app.services.priority import compute_priority_ranking
 def build_segment_summaries(
     db: Session,
     *,
+    segment_id: int | None = None,
     corridor_code: str | None = None,
     track_code: str | None = None,
     severity: str | None = None,
@@ -32,6 +33,8 @@ def build_segment_summaries(
     max_chainage_m: float | None = None,
 ) -> list[SegmentSummaryOut]:
     stmt = select(TrackSegment, Corridor).join(Corridor, TrackSegment.corridor_id == Corridor.id)
+    if segment_id is not None:
+        stmt = stmt.where(TrackSegment.id == segment_id)
     if corridor_code:
         stmt = stmt.where(Corridor.code == corridor_code)
     if track_code:

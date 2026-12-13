@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from backend.app.api.deps import get_current_user, require_roles
@@ -38,16 +38,12 @@ def list_corridors(
     db: Session = Depends(get_db),
 ):
     corridors = db.scalars(select(Corridor).order_by(Corridor.code.asc())).all()
+    tracks_by_corridor: dict[int, set[str]] = {}
+    for cid, track_code in db.execute(select(TrackSegment.corridor_id, TrackSegment.track_code).distinct()).all():
+        tracks_by_corridor.setdefault(cid, set()).add(track_code)
     result = []
     for c in corridors:
-        tracks = sorted(
-            {
-                t
-                for t in db.scalars(
-                    select(TrackSegment.track_code).where(TrackSegment.corridor_id == c.id)
-                ).all()
-            }
-        )
+        tracks = sorted(tracks_by_corridor.get(c.id, set()))
         result.append(
             CorridorOut(
                 id=c.id,
@@ -100,8 +96,8 @@ def get_segment_detail(
     if seg is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Segment not found")
 
-    all_summaries = build_segment_summaries(db)
-    summary = next((s for s in all_summaries if s.id == segment_id), None)
+    all_summaries = build_segment_summaries(db, segment_id=segment_id)
+    summary = all_summaries[0] if all_summaries else None
     if summary is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Segment summary not found")
 
@@ -170,14 +166,17 @@ def get_segment_history(
     if seg is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Segment not found")
 
-    all_insps = db.scalars(
+    total = int(
+        db.scalar(select(func.count(Inspection.id)).where(Inspection.segment_id == segment_id)) or 0
+    )
+    offset = (page - 1) * page_size
+    page_insps = db.scalars(
         select(Inspection)
         .where(Inspection.segment_id == segment_id)
         .order_by(Inspection.observed_at.desc(), Inspection.id.desc())
+        .offset(offset)
+        .limit(page_size)
     ).all()
-    total = len(all_insps)
-    start = (page - 1) * page_size
-    page_insps = all_insps[start : start + page_size]
 
     insp_ids = [i.id for i in page_insps]
     assessments_by_insp = {}
@@ -191,13 +190,19 @@ def get_segment_history(
                 assessments_by_insp[a.inspection_id] = a
 
     reviews_by_insp: dict[int, list[dict]] = {}
-    users_by_id = {u.id: u.full_name for u in db.scalars(select(User)).all()}
     if insp_ids:
-        for r in db.scalars(
+        raw_reviews = db.scalars(
             select(SeverityReview)
             .where(SeverityReview.inspection_id.in_(insp_ids))
             .order_by(SeverityReview.reviewed_at.desc(), SeverityReview.id.desc())
-        ).all():
+        ).all()
+        reviewer_ids = {r.reviewer_id for r in raw_reviews}
+        users_by_id = (
+            {u.id: u.full_name for u in db.scalars(select(User).where(User.id.in_(reviewer_ids))).all()}
+            if reviewer_ids
+            else {}
+        )
+        for r in raw_reviews:
             reviews_by_insp.setdefault(r.inspection_id, []).append(
                 {
                     "id": r.id,

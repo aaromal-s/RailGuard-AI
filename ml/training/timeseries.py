@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import warnings
 from typing import Any
 
 import numpy as np
@@ -70,8 +71,10 @@ def _fit_arima_forecast(train_values: np.ndarray, steps: int = 1) -> tuple[np.nd
 
     for order in candidate_orders:
         try:
-            model = ARIMA(train_values, order=order)
-            res = model.fit()
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                model = ARIMA(train_values, order=order)
+                res = model.fit()
             if np.isfinite(res.aic) and res.aic < best_aic:
                 best_aic = float(res.aic)
                 best_res = res
@@ -200,7 +203,9 @@ def backtest_and_forecast_corridor(
         sarima_preds = []
         for split_idx in range(min_train, len(values)):
             try:
-                res = SARIMAX(values[:split_idx], order=(1, 1, 0), seasonal_order=(1, 0, 0, 12)).fit(disp=False)
+                with warnings.catch_warnings():
+                    warnings.simplefilter("ignore")
+                    res = SARIMAX(values[:split_idx], order=(1, 1, 0), seasonal_order=(1, 0, 0, 12)).fit(disp=False)
                 sarima_preds.append(float(res.forecast(steps=1)[0]))
             except Exception:
                 sarima_preds.append(_trailing_ma_forecast(values[:split_idx], window=3))

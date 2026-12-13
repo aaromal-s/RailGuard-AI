@@ -4,24 +4,32 @@
   "train_patches": 3860,
   "valid_patches": 2837,
   "test_patches": 1492,
+  "background_gate": {
+    "train_background_patches": 3800,
+    "valid_background_patches": 1020,
+    "val_accuracy": 0.9642,
+    "defect_recall": 0.9746,
+    "background_false_positive_rate": 0.0647
+  },
   "candidate_validation": {
     "RandomForestClassifier": {
-      "val_accuracy": 0.7363,
-      "val_macro_f1": 0.7134
+      "val_accuracy": 0.6243,
+      "val_macro_f1": 0.524
     },
     "ExtraTreesClassifier": {
-      "val_accuracy": 0.7363,
-      "val_macro_f1": 0.6337
+      "val_accuracy": 0.6257,
+      "val_macro_f1": 0.5319
     },
     "HistGradientBoostingClassifier": {
-      "val_accuracy": 0.7557,
-      "val_macro_f1": 0.7502
+      "val_accuracy": 0.6486,
+      "val_macro_f1": 0.6339
     }
   },
-  "test_accuracy": 0.7761,
-  "test_macro_f1": 0.739,
-  "critical_severity_recall": 0.8885,
+  "test_accuracy": 0.6515,
+  "test_macro_f1": 0.5589,
+  "critical_severity_recall": 0.8467,
   "present_test_classes": [
+    0,
     1,
     2,
     3,
@@ -33,81 +41,90 @@
     9
   ],
   "per_class_test": {
+    "0": {
+      "name": "Broken Rail / Weld Fracture",
+      "severity": "Critical",
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 0
+    },
     "1": {
       "name": "Rail Head Flaking / Gauge Spalling",
       "severity": "Warning",
-      "precision": 0.9401,
-      "recall": 0.896,
-      "f1": 0.9175,
+      "precision": 0.838,
+      "recall": 0.7987,
+      "f1": 0.8179,
       "support": 298
     },
     "2": {
       "name": "Minor Surface Pitting",
       "severity": "Warning",
-      "precision": 0.6926,
-      "recall": 0.7639,
-      "f1": 0.7265,
+      "precision": 0.599,
+      "recall": 0.5322,
+      "f1": 0.5636,
       "support": 233
     },
     "3": {
       "name": "Surface Corrosion / Rust Patch",
       "severity": "Warning",
-      "precision": 0.7391,
-      "recall": 0.758,
-      "f1": 0.7484,
+      "precision": 0.6108,
+      "recall": 0.7197,
+      "f1": 0.6608,
       "support": 157
     },
     "4": {
       "name": "Rail Joint Gap / Bolt Defect",
       "severity": "Critical",
-      "precision": 0.5789,
-      "recall": 1.0,
-      "f1": 0.7333,
+      "precision": 0.4737,
+      "recall": 0.8182,
+      "f1": 0.6,
       "support": 11
     },
     "5": {
       "name": "Missing Fastener / Clip",
       "severity": "Critical",
-      "precision": 0.5455,
-      "recall": 0.75,
-      "f1": 0.6316,
+      "precision": 0.5,
+      "recall": 0.875,
+      "f1": 0.6364,
       "support": 8
     },
     "6": {
       "name": "Rail Head Squat / Shelling",
       "severity": "Critical",
-      "precision": 0.9059,
-      "recall": 0.8619,
-      "f1": 0.8834,
+      "precision": 0.8807,
+      "recall": 0.7985,
+      "f1": 0.8376,
       "support": 268
     },
     "7": {
       "name": "Running-Band Spalling / Wear",
       "severity": "Warning",
-      "precision": 0.5415,
-      "recall": 0.6425,
-      "f1": 0.5877,
+      "precision": 0.4585,
+      "recall": 0.544,
+      "f1": 0.4976,
       "support": 193
     },
     "8": {
       "name": "Edge Chipping / Battering",
       "severity": "Warning",
-      "precision": 0.6667,
-      "recall": 0.4823,
-      "f1": 0.5597,
+      "precision": 0.3465,
+      "recall": 0.3121,
+      "f1": 0.3284,
       "support": 141
     },
     "9": {
       "name": "Head Check / Longitudinal Groove",
       "severity": "Warning",
-      "precision": 0.8851,
-      "recall": 0.8415,
-      "f1": 0.8627,
+      "precision": 0.6484,
+      "recall": 0.6448,
+      "f1": 0.6466,
       "support": 183
     }
   },
   "confusion_matrix": {
     "labels": [
+      0,
       1,
       2,
       3,
@@ -120,43 +137,59 @@
     ],
     "matrix": [
       [
-        267,
-        2,
-        8,
-        2,
-        1,
-        1,
-        2,
-        3,
-        12
-      ],
-      [
         0,
-        178,
-        12,
-        2,
         0,
-        11,
-        24,
-        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
         0
       ],
       [
         0,
+        238,
         15,
-        119,
-        0,
-        0,
-        0,
-        19,
+        7,
+        3,
         2,
-        2
+        8,
+        6,
+        13,
+        6
       ],
       [
         0,
+        7,
+        124,
+        31,
         0,
         0,
-        11,
+        3,
+        37,
+        14,
+        17
+      ],
+      [
+        0,
+        2,
+        12,
+        113,
+        0,
+        0,
+        1,
+        21,
+        5,
+        3
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        9,
         0,
         0,
         0,
@@ -167,56 +200,61 @@
         0,
         0,
         0,
+        0,
+        0,
+        7,
+        0,
+        0,
         1,
-        6,
-        0,
-        0,
-        0,
-        1
+        0
       ],
       [
-        2,
-        17,
         0,
-        2,
-        4,
-        231,
-        8,
-        2,
-        2
-      ],
-      [
-        4,
-        30,
-        11,
-        1,
-        0,
-        6,
-        124,
-        16,
-        1
-      ],
-      [
-        2,
+        13,
         10,
+        0,
+        7,
+        4,
+        214,
         6,
-        0,
-        0,
-        3,
-        50,
-        68,
-        2
+        6,
+        8
       ],
       [
-        9,
-        5,
-        5,
+        0,
+        13,
+        21,
+        14,
         0,
         0,
-        3,
-        2,
+        6,
+        105,
+        27,
+        7
+      ],
+      [
+        0,
         5,
-        154
+        13,
+        6,
+        0,
+        1,
+        5,
+        44,
+        44,
+        23
+      ],
+      [
+        0,
+        6,
+        12,
+        14,
+        0,
+        0,
+        6,
+        10,
+        17,
+        118
       ]
     ]
   },

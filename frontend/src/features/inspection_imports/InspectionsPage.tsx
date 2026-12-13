@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Camera, Download, FileSpreadsheet, FileUp, Sparkles, ZoomIn } from "lucide-react";
@@ -155,7 +155,24 @@ export function InspectionsPage() {
     }
   };
 
+  useEffect(() => {
+    return () => {
+      if (imagePreviewUrl && imagePreviewUrl.startsWith("blob:")) {
+        URL.revokeObjectURL(imagePreviewUrl);
+      }
+    };
+  }, [imagePreviewUrl]);
+
   const handleImagePicked = (file: File) => {
+    const ext = file.name.split(".").pop()?.toLowerCase() || "";
+    if (file.size === 0) {
+      setImgError("Selected image file is empty (0 bytes).");
+      return;
+    }
+    if (["heic", "heif", "svg"].includes(ext)) {
+      setImgError(`Unsupported image format (.${ext}). Please upload a JPG, PNG, or WEBP image.`);
+      return;
+    }
     setImageFile(file);
     setSelectedSample(null);
     setImgResult(null);
@@ -461,9 +478,9 @@ export function InspectionsPage() {
                   </div>
 
                   <UploadZone
-                    accept="image/*"
+                    accept=".jpg,.jpeg,.png,.webp,.bmp,.tif,.tiff,.jfif,image/jpeg,image/png,image/webp"
                     label="Drop a track-bed or railhead image, or click to select"
-                    hint="Supports 640×640 JPG/PNG inspection imagery"
+                    hint="Supports JPG, PNG, or WEBP railway inspection imagery (any aspect ratio)"
                     inputAriaLabel="Track inspection image"
                     onFileSelect={handleImagePicked}
                   />
@@ -599,13 +616,14 @@ export function InspectionsPage() {
                               transform: `scale(${zoomLevel})`,
                               transformOrigin: `${zoomOrigin.x}% ${zoomOrigin.y}%`,
                             }}
-                            className="relative transition-transform duration-150"
+                            className="flex justify-center transition-transform duration-150"
                           >
-                            <img
-                              src={imagePreviewUrl}
-                              alt="Track inspection preview"
-                              className="aspect-square w-full object-contain"
-                            />
+                            <div className="relative inline-block">
+                              <img
+                                src={imagePreviewUrl}
+                                alt="Track inspection preview"
+                                className="block max-h-[440px] max-w-full h-auto w-auto"
+                              />
                             {showGroundTruth &&
                               imgResult?.ground_truth_boxes?.map((gt) => (
                                 <div
@@ -657,6 +675,7 @@ export function InspectionsPage() {
                                 </div>
                               );
                             })}
+                            </div>
                           </div>
                           {imgRunning ? (
                             <div

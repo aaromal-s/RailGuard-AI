@@ -182,7 +182,7 @@ def patch_work_order(
         )
     except ValueError as exc:
         msg = str(exc)
-        code = status.HTTP_404_NOT_FOUND if "not found" in msg.lower() else status.HTTP_422_UNPROCESSABLE_ENTITY
+        code = status.HTTP_404_NOT_FOUND if "not found" in msg.lower() else status.HTTP_422_UNPROCESSABLE_CONTENT
         raise HTTPException(status_code=code, detail=msg) from exc
     return _serialize_work_order(db, wo)
 

@@ -18,7 +18,7 @@ from backend.app.db.models import AuditEvent, User
 from backend.app.db.session import get_db
 from backend.app.services.audit import log_audit_event
 from ml.vision.dataset_analyzer import VISION_CLASS_MAP, analyze_vision_dataset, get_dataset_root
-from ml.vision.train_vision import detect_defects_in_image
+from ml.vision.train_vision import detect_defects_in_image, prepare_rgb_image
 
 router = APIRouter(tags=["vision-dataset"])
 
@@ -188,21 +188,36 @@ async def detect_image_defects(
         raw = await file.read()
         if not raw:
             raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Uploaded image is empty")
+        if len(raw) > 20 * 1024 * 1024:
+            raise HTTPException(
+                status_code=status.HTTP_413_CONTENT_TOO_LARGE,
+                detail="Uploaded image exceeds 20 MB size limit",
+            )
         try:
-            im = Image.open(io.BytesIO(raw))
+            opened = Image.open(io.BytesIO(raw))
+            im = prepare_rgb_image(opened, max_side=1024)
         except Exception as exc:
-            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=f"Invalid image file: {exc}") from exc
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail=f"Could not read uploaded image (use JPG, PNG, or WEBP): {exc}",
+            ) from exc
         source_name = file.filename or "uploaded_image.jpg"
     else:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Provide an image file or sample reference")
 
-    result = detect_defects_in_image(im, bundle_path=bundle_path)
+    try:
+        result = detect_defects_in_image(im, bundle_path=bundle_path)
+    except Exception as exc:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail=f"Visual defect analysis could not process image: {exc}",
+        ) from exc
     log_audit_event(
         db,
         actor_id=user.id,
         action="vision_defect_detection_run",
         entity_type="track_segment",
-        entity_id=segment_code,
+        entity_id=(segment_code or "CORR-01-UP-0300")[:64],
         details={
             "source": source_name,
             "inspected_at": inspected_at,

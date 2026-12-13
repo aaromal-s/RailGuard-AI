@@ -36,7 +36,7 @@ def submit_severity_review(
     is_correction = baseline_grade is not None and payload.grade != baseline_grade
     if is_correction and not (payload.correction_reason or "").strip():
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail="correction_reason is required when correcting the predicted severity grade.",
         )
 

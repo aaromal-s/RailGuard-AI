@@ -182,7 +182,7 @@ def activate_model_version(
     artifact_path = Path(target.artifact_dir)
     if not (artifact_path / "manifest.json").exists() or not (artifact_path / "classifier_pipeline.joblib").exists():
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail="Model bundle artifacts are missing or invalid",
         )
 

@@ -56,3 +56,60 @@ def test_provided_vision_dataset_analysis_and_api(client):
         assert tl_res.status_code == 200
         tl = tl_res.json()
         assert "periods" in tl and "snapshots" in tl
+
+
+def test_vision_custom_image_upload_and_error_handling(client):
+    import io
+    from pathlib import Path
+    from PIL import Image
+
+    insp_hdr = login_as(client, "inspector")
+
+    # 1. Empty upload returns clean 400
+    empty_res = client.post(
+        "/api/v1/vision/detect",
+        data={"segment_code": "CORR-01-UP-0300", "inspected_at": "2026-12-01"},
+        files={"file": ("empty.jpg", b"", "image/jpeg")},
+        headers=insp_hdr,
+    )
+    assert empty_res.status_code == 400
+
+    # 2. Corrupt non-image bytes return clean 400 (never 500)
+    bad_res = client.post(
+        "/api/v1/vision/detect",
+        data={"segment_code": "CORR-01-UP-0300", "inspected_at": "2026-12-01"},
+        files={"file": ("corrupt.jpg", b"not-a-valid-image", "image/jpeg")},
+        headers=insp_hdr,
+    )
+    assert bad_res.status_code == 400
+
+    # 3. Non-square RGBA PNG clean image should not trigger false defect alerts
+    im_clean = Image.new("RGBA", (1024, 640), color=(110, 125, 138, 255))
+    buf = io.BytesIO()
+    im_clean.save(buf, format="PNG")
+    buf.seek(0)
+    clean_res = client.post(
+        "/api/v1/vision/detect",
+        data={"segment_code": "CORR-01-UP-0300", "inspected_at": "2026-12-01"},
+        files={"file": ("clean_track.png", buf, "image/png")},
+        headers=insp_hdr,
+    )
+    assert clean_res.status_code == 200, clean_res.text
+    clean_body = clean_res.json()
+    assert clean_body["overall_condition"] == "Normal"
+    assert clean_body["defects"] == []
+
+    # 4. Bundled real test defect image uploaded as raw file works cleanly
+    sample_imgs = sorted(Path("data/vision_samples/test/images").glob("*.jpg"))
+    if sample_imgs:
+        with sample_imgs[0].open("rb") as f:
+            up_res = client.post(
+                "/api/v1/vision/detect",
+                data={"segment_code": "CORR-01-UP-0300", "inspected_at": "2026-12-01"},
+                files={"file": (sample_imgs[0].name, f, "image/jpeg")},
+                headers=insp_hdr,
+            )
+        assert up_res.status_code == 200, up_res.text
+        up_body = up_res.json()
+        assert up_body["model_version"] == "vision-v1.0.0"
+        assert up_body["overall_condition"] in {"Normal", "Warning", "Critical"}
